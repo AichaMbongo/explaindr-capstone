@@ -62,6 +62,14 @@ def queries():
         q=row['question'].casefold()
         eye='left' if 'left eye' in q else 'right' if 'right eye' in q else 'other' if 'other eye' in q or 'opposite eye' in q else None
         result[normalise(q)]=(row['id'],kind,eye)
+    # The same bounded grade question must work for either eye. These software
+    # variants do not alter the approved training inventory or its labels.
+    for question, (query_id, kind, eye) in tuple(result.items()):
+        if kind != 'grade' or eye not in {'left', 'right'}:
+            continue
+        other = 'right' if eye == 'left' else 'left'
+        variant = question.replace(f'{eye} eye', f'{other} eye')
+        result.setdefault(variant, (f'eye-variant:{query_id}', kind, other))
     return result
 
 

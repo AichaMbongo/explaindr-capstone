@@ -1,6 +1,6 @@
 # ExplainDR assistant data card
 
-Version 1.0, 2 December 2026. This card covers the approved question inventory, frozen development pilot and implemented answer collection. It supersedes the October starter description for this submission.
+Version 1.1, 2 December 2026. This card covers the approved question inventory, frozen development pilot and implemented answer collection. It supersedes the October starter description for this submission.
 
 ## Purpose and provenance
 
@@ -28,7 +28,9 @@ Authorised stored-result answers are produced separately from the saved screenin
 
 Saved Gemma experiments report development routing accuracy, macro-F1, category errors and guarded answer coverage. These measure distinct things and do not establish clinical answer accuracy. Neither trained candidate controls the live assistant.
 
-The current software regression suite checks all 100 approved development questions against intended supported responses/refusals with synthetic context: 89 supported and 11 refused. It also checks follow-up scope, multipart boundaries, stale selections and source drift. These checks reuse development examples and explicit fixtures; they are not an independent evaluation or a user study.
+The current 41-test software regression suite checks all 100 approved development questions against intended supported responses/refusals with synthetic context: 89 supported and 11 refused. It also checks follow-up scope, multipart boundaries, stale selections and source drift. These checks reuse development examples and explicit fixtures; they are not an independent evaluation or a user study.
+
+During the real network-restricted workflow test, a symmetric wording gap was found in stored-grade queries. Mirrored left/right-eye variants of existing bounded queries are now accepted in the software and marked `eye-variant:` in provenance. The frozen approved inventory, pilot split and training labels were not expanded or changed. The actual right-eye stored answer, a sourced definition and a treatment refusal passed the local API test; the stored answer was also checked in the browser. This is a functional check, not new independent NLP accuracy or clinical validation.
 
 ## Privacy, access and limitations
 

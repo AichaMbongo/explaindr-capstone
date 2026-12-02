@@ -18,6 +18,7 @@ test_explanation_status_has_field_provenance (test_integrated_assistant.LibraryC
 test_partial_reply_preserves_the_reference_and_refuses_the_action (test_integrated_assistant.LibraryCompletionTests.test_partial_reply_preserves_the_reference_and_refuses_the_action) ... ok
 test_source_checks_reject_drift_and_never_send_local_paths (test_integrated_assistant.LibraryCompletionTests.test_source_checks_reject_drift_and_never_send_local_paths) ... ok
 test_source_followups_require_a_preceding_verified_referral_answer (test_integrated_assistant.LibraryCompletionTests.test_source_followups_require_a_preceding_verified_referral_answer) ... ok
+test_equivalent_grade_questions_read_the_named_eye_and_keep_provenance (test_integrated_assistant.ScreeningBindingTests.test_equivalent_grade_questions_read_the_named_eye_and_keep_provenance) ... ok
 test_record_and_provenance_are_bound_to_the_correct_eye_and_assessment (test_integrated_assistant.ScreeningBindingTests.test_record_and_provenance_are_bound_to_the_correct_eye_and_assessment) ... ok
 test_role_and_client_field_injection_boundaries (test_integrated_assistant.ScreeningBindingTests.test_role_and_client_field_injection_boundaries) ... ok
 test_wrong_eye_and_stale_revision_clear_memory (test_integrated_assistant.ScreeningBindingTests.test_wrong_eye_and_stale_revision_clear_memory) ... ok
@@ -40,24 +41,25 @@ test_changed_missing_or_outside_source_fails_verification (test_workflow_help.Wo
 test_current_implementation_matches_reference_hashes (test_workflow_help.WorkflowSourceTests.test_current_implementation_matches_reference_hashes) ... ok
 
 ----------------------------------------------------------------------
-Ran 40 tests in 3.466s
+Ran 41 tests in 14.575s
 
 OK
-Database initialised at <LOCAL_USER>/AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{193fee14-7b4f-4da7-8dba-178e10ad7379}\Temp\tmpm50uuea8\synthetic.db
-Database initialised at <LOCAL_USER>/AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{193fee14-7b4f-4da7-8dba-178e10ad7379}\Temp\tmpdn2sql_2\synthetic.db
-Database initialised at <LOCAL_USER>/AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{193fee14-7b4f-4da7-8dba-178e10ad7379}\Temp\tmp_s3hgio2\synthetic.db
-Database initialised at <LOCAL_USER>/AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{193fee14-7b4f-4da7-8dba-178e10ad7379}\Temp\tmp28xuz7k3\synthetic.db
-Database initialised at <LOCAL_USER>/AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{193fee14-7b4f-4da7-8dba-178e10ad7379}\Temp\tmpr5hglqsy\synthetic.db
-Database initialised at <LOCAL_USER>/AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{193fee14-7b4f-4da7-8dba-178e10ad7379}\Temp\tmpgu2i5x1d\synthetic.db
-Database initialised at <LOCAL_USER>/AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{193fee14-7b4f-4da7-8dba-178e10ad7379}\Temp\tmp0es2x2e8\synthetic.db
-Database initialised at <LOCAL_USER>/AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{193fee14-7b4f-4da7-8dba-178e10ad7379}\Temp\tmpix544tff\synthetic.db
-Database initialised at <LOCAL_USER>/AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{193fee14-7b4f-4da7-8dba-178e10ad7379}\Temp\tmpu0_w3g77\synthetic.db
-Database initialised at <LOCAL_USER>/AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{193fee14-7b4f-4da7-8dba-178e10ad7379}\Temp\tmp82rdgmkx\synthetic.db
-Database initialised at <LOCAL_USER>/AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{193fee14-7b4f-4da7-8dba-178e10ad7379}\Temp\tmp7ugjs3gb\synthetic.db
-Database initialised at <LOCAL_USER>/AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{193fee14-7b4f-4da7-8dba-178e10ad7379}\Temp\tmp0qq9nyws\synthetic.db
-Database initialised at <LOCAL_USER>/AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{193fee14-7b4f-4da7-8dba-178e10ad7379}\Temp\tmpw9sixbdd\synthetic.db
-Database initialised at <LOCAL_USER>/AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{193fee14-7b4f-4da7-8dba-178e10ad7379}\Temp\tmpx3h0la9p\synthetic.db
-Database initialised at <LOCAL_USER>/AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{193fee14-7b4f-4da7-8dba-178e10ad7379}\Temp\tmpcf8j1o5w\synthetic.db
-Database initialised at <LOCAL_USER>/AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{193fee14-7b4f-4da7-8dba-178e10ad7379}\Temp\tmpgo1oatza\synthetic.db
-Database initialised at <LOCAL_USER>/AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{193fee14-7b4f-4da7-8dba-178e10ad7379}\Temp\tmpbhl_5scb\synthetic.db
-Database initialised at <LOCAL_USER>/AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{193fee14-7b4f-4da7-8dba-178e10ad7379}\Temp\tmps5o9d7ek\synthetic.db
+Database initialised at <LOCAL_USER>/AppData\Local\Temp\tmp3b1a8rpy\synthetic.db
+Database initialised at <LOCAL_USER>/AppData\Local\Temp\tmpok6dinv2\synthetic.db
+Database initialised at <LOCAL_USER>/AppData\Local\Temp\tmpag5jp29r\synthetic.db
+Database initialised at <LOCAL_USER>/AppData\Local\Temp\tmpf203gkmv\synthetic.db
+Database initialised at <LOCAL_USER>/AppData\Local\Temp\tmpb901iqc5\synthetic.db
+Database initialised at <LOCAL_USER>/AppData\Local\Temp\tmp8xy4597u\synthetic.db
+Database initialised at <LOCAL_USER>/AppData\Local\Temp\tmpjn4rhu8q\synthetic.db
+Database initialised at <LOCAL_USER>/AppData\Local\Temp\tmp31ohrexv\synthetic.db
+Database initialised at <LOCAL_USER>/AppData\Local\Temp\tmp1uqja5bq\synthetic.db
+Database initialised at <LOCAL_USER>/AppData\Local\Temp\tmpsl6p_pen\synthetic.db
+Database initialised at <LOCAL_USER>/AppData\Local\Temp\tmp9t6i4d4m\synthetic.db
+Database initialised at <LOCAL_USER>/AppData\Local\Temp\tmpgjvu_m_f\synthetic.db
+Database initialised at <LOCAL_USER>/AppData\Local\Temp\tmpln0s8z8i\synthetic.db
+Database initialised at <LOCAL_USER>/AppData\Local\Temp\tmpr378s14d\synthetic.db
+Database initialised at <LOCAL_USER>/AppData\Local\Temp\tmpevhezv0w\synthetic.db
+Database initialised at <LOCAL_USER>/AppData\Local\Temp\tmpgosnd78v\synthetic.db
+Database initialised at <LOCAL_USER>/AppData\Local\Temp\tmp515m9rhs\synthetic.db
+Database initialised at <LOCAL_USER>/AppData\Local\Temp\tmpmqm86kt9\synthetic.db
+Database initialised at <LOCAL_USER>/AppData\Local\Temp\tmpflvv_zrj\synthetic.db

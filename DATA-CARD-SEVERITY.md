@@ -1,6 +1,6 @@
 # ExplainDR severity-grading data card
 
-Version 0.3, 2 December 2026. Original APTOS acquisition/audit completed; split blocked for review. This revision distinguishes the fresh preparation pipeline from the historical demonstration model. Not a claim of a cleaned or approved training dataset.
+Version 0.4, 2 December 2026. Original APTOS acquisition/audit completed; split blocked for review. This revision distinguishes the fresh preparation pipeline from the historical demonstration model and records the functional offline test. Not a claim of a cleaned or approved training dataset.
 
 ## Purpose, task and people
 
@@ -26,7 +26,7 @@ Grades 0–4 contain 1,805 / 370 / 999 / 193 / 295 images respectively. All 3,66
 
 The demonstration includes an existing `weighted_best_model.pth` checkpoint. It predates this fresh official-APTOS audit. The historical notebook used a community APTOS mirror and earlier IDRiD experiments; the final training partitions, exact checkpoint lineage and prior evaluation exposure still need reconciliation. The October preparation notebook did not create a clean split or train this checkpoint. Do not attribute the historical model's saved scores to the fresh audit or call them a new independent evaluation.
 
-The submission includes small audit CSV/JSON files, selected research code and sanitised notebooks. Raw retinal datasets are excluded. One existing local image was supplied for the attempted December startup verification, without public redistribution; that run was blocked before inference by a Windows native-library control. This technical attempt is not a grading-performance result.
+The submission includes small audit CSV/JSON files, selected research code and sanitised notebooks. Raw retinal datasets are excluded. One existing local image was supplied without public redistribution for December functional verification. The first startup was blocked by a Windows native-library control; a subsequent clean Python 3.12 environment completed the real grading/explanation/assistant/persistence workflow with external application connections blocked. This is a single-image functionality check, not a grading-performance result or independent dataset evaluation. See the submission verification record for scope and the unverified browser-print action.
 
 ## Observed local IDRiD-labelled distribution
 

@@ -18,23 +18,23 @@
     },
     {
       "path": "ASSEMBLY-NOTES.md",
-      "bytes": 2938,
-      "sha256": "6de6cd8081a19efc052ab8e459df19ac2af49449f8fbb0f2904d292fe8b9a3d1"
+      "bytes": 3637,
+      "sha256": "7efc64bff68c47e1a6f8d0fb1ba3018c3dbf395290e6b68169eae1b5e239f1f1"
     },
     {
       "path": "DATA-CARD-ASSISTANT.md",
-      "bytes": 4864,
-      "sha256": "640663eec1629975333efd8b6f4a4a762f3dd649e4b812d9af67085e0a0eb6fb"
+      "bytes": 5454,
+      "sha256": "e9db2dc9a42ee355981ec917d475a2ee2f66f17b9c77169ae7a72240d79d6e09"
     },
     {
       "path": "DATA-CARD-SEVERITY.md",
-      "bytes": 7598,
-      "sha256": "28b951542280d5a539f64a8770e741e79557b76c1a5401b7c30aef1e9791bb85"
+      "bytes": 7920,
+      "sha256": "e0ec0b0de90877958a8b3773f292ac06c45c9301db1969df78bf30add7f7869e"
     },
     {
       "path": "MODEL-CARD.md",
-      "bytes": 7432,
-      "sha256": "3503e3b35cd7cb157be70c230f6fdb11453316c2f61852eb5a9b8372a9a9a0cb"
+      "bytes": 7924,
+      "sha256": "572cb2432df80e2233af5b553664e31991b7da7770e5597d60838a3ccc6af88f"
     },
     {
       "path": "NOTICE.txt",
@@ -43,8 +43,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 5552,
-      "sha256": "128832036de4e3816a5b7944efd4babf2a7790f10decf3fa6c7a7d7313ec8785"
+      "bytes": 5833,
+      "sha256": "6fdd9a1f953a6aa30c773ed37f740fd3f2d53b7ea267d150ab7016d006c28f4b"
     },
     {
       "path": "SEVERITY-DATA-PREPARATION.md",
@@ -58,8 +58,8 @@
     },
     {
       "path": "VERIFICATION.md",
-      "bytes": 3775,
-      "sha256": "5bebb4bf098679c251fd85090755e5a992b9afb9a5964a687aac1df2a3029a1e"
+      "bytes": 6069,
+      "sha256": "e82dd5277cc32fe08a6bad3d9c3c0f6f54e8625a49d489652105a090dc4d9654"
     },
     {
       "path": "app/backend/access_control.py",
@@ -113,8 +113,8 @@
     },
     {
       "path": "app/backend/chatbot/record_adapter.py",
-      "bytes": 8230,
-      "sha256": "ba0d4932f9835cc690d3db4d9c4def6eaa8391f2d379fad8d61f70795c3f4c38"
+      "bytes": 8734,
+      "sha256": "6c58ed81afb62632a272dc17905e159561bf0f7cb1266080304fc27400105f53"
     },
     {
       "path": "app/backend/chatbot/retrieval.py",
@@ -463,8 +463,8 @@
     },
     {
       "path": "app/tests/test_integrated_assistant.py",
-      "bytes": 9056,
-      "sha256": "728fdb79e0f6ce613178b92360d0f1cb80277786b82eafc2d68e0bda634005c2"
+      "bytes": 9868,
+      "sha256": "d5ba44166f9b1dd67cf169764b9e145178b3e24cae10386bbe29c9b77d85e102"
     },
     {
       "path": "app/tests/test_screening_sessions.py",
@@ -478,8 +478,8 @@
     },
     {
       "path": "evidence/application-tests.txt",
-      "bytes": 9379,
-      "sha256": "e4439bd7d6376dec6c22fc707306bd074b6a30a6126edd2eaace06511e1b6be5"
+      "bytes": 8078,
+      "sha256": "d114cb41b91273f7f9cc899e3bc77ce959386d568d50d0e0a0d050374c5309ff"
     },
     {
       "path": "evidence/aptos_audit/exact_duplicates.csv",
@@ -513,8 +513,8 @@
     },
     {
       "path": "evidence/environment.json",
-      "bytes": 530,
-      "sha256": "60a057e26fbb7cf20d75859573703e3c60c209017dd7d1ccc037e9773956c697"
+      "bytes": 732,
+      "sha256": "4e22d2d5028d975244ae4b7744d1971737a6535f1f4d558250f38401df70c3c2"
     },
     {
       "path": "evidence/frontend-build.txt",
@@ -552,14 +552,19 @@
       "sha256": "fcf8591c18cc2251990fabf3e25fe44c010e840bb684555779309280e72afb13"
     },
     {
+      "path": "evidence/initial-environment-python314.json",
+      "bytes": 530,
+      "sha256": "60a057e26fbb7cf20d75859573703e3c60c209017dd7d1ccc037e9773956c697"
+    },
+    {
       "path": "evidence/offline-server-log.txt",
-      "bytes": 22921,
-      "sha256": "e3a67bf674260e79741d118917b366f013f48ceb89987acc5620b9596ee13b15"
+      "bytes": 5582,
+      "sha256": "63fade5fed216e6a83b8de688b71312a1c0ff65951eb6dd33ef88f8087944a8e"
     },
     {
       "path": "evidence/offline-verification.json",
-      "bytes": 568,
-      "sha256": "53ab1abc992fbd307c922b39441109e170b0cca3ff2f9f162b9a29fd019a05aa"
+      "bytes": 6093,
+      "sha256": "c049e7e43eb2fac8b41c57a195686c4fe205c5c9b8478e8e1bacc75c5fd0bbdf"
     },
     {
       "path": "evidence/saved-experiment-verification.json",
@@ -862,19 +867,24 @@
       "sha256": "fa0a500b37f220b9ac0133ec8d49703770630c71d7695b143ba52bb8fbff2604"
     },
     {
+      "path": "requirements-offline-tested.txt",
+      "bytes": 992,
+      "sha256": "02058e4f8167a4e858de4a2aab722eb83563461071027088ba5107a2aec1712d"
+    },
+    {
       "path": "research_scripts/prepare_severity_data.py",
       "bytes": 14952,
       "sha256": "121e9427622c834c11f45e59a3759c2e26c6a26a66a9155b2b6c1a4bfe34bda1"
     },
     {
       "path": "scripts/start_demo.py",
-      "bytes": 2766,
-      "sha256": "49da7db733e33d47aabc87776cbb6f90e340768e84946b31ed9eb45ec32074ae"
+      "bytes": 4043,
+      "sha256": "d363e9ad72d4ac4248aec5423254cb7a011a3677ee14d45d869b11f115a388f3"
     },
     {
       "path": "scripts/verify_offline.py",
-      "bytes": 7452,
-      "sha256": "b1cff14e38d9e38b19d80c936e5e20e9de71531b0615e1ce8cba4d79d1da2ce8"
+      "bytes": 12469,
+      "sha256": "edf99b5f2434505ac798e25c7977195649c268c7341320d5a9722fb3e2cce099"
     },
     {
       "path": "scripts/verify_saved_experiments.py",

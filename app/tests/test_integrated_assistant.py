@@ -151,6 +151,18 @@ class ScreeningBindingTests(unittest.TestCase):
             self.assertEqual(error.exception.status_code, 409)
         self.assertEqual(self.ask(PROVENANCE_QUESTION)['status'], 'clarify')
 
+    def test_equivalent_grade_questions_read_the_named_eye_and_keep_provenance(self):
+        right = self.ask('What did the model predict for the right eye?',assessment_id=self.right,eye='OD')
+        self.assertIn('Mild NPDR',right['message'])
+        self.assertEqual(right['record_context']['eye'],'right')
+        self.assertEqual(right['record_context']['assessment_id'],str(self.right))
+        self.assertTrue(right['question_id'].startswith('eye-variant:'))
+        receipt = self.ask(PROVENANCE_QUESTION,assessment_id=self.right,eye='OD')
+        self.assertEqual(receipt['record_context'],right['record_context'])
+        left = self.ask('Show me the prediction for the left eye.')
+        self.assertIn('Moderate NPDR',left['message'])
+        self.assertEqual(left['record_context']['eye'],'left')
+
     def test_role_and_client_field_injection_boundaries(self):
         for user, status in ((None,401),(2,403),(3,401)):
             request = Request({'type':'http','app':self.app,'session':{'user_id':user}})

@@ -1,11 +1,156 @@
 {
-  "checked_at_utc": "2026-12-02T16:06:37.951998+00:00",
-  "python": "3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)]",
+  "checked_at_utc": "2026-12-02T19:39:10.891067+00:00",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
   "platform": "Windows-11-10.0.26300-SP0",
   "scope": "Application-process external socket connections blocked; loopback HTTP allowed. Not a physical network-disconnection test.",
   "input_sha256": "8cbb3482b62a7b4c8a7353a4f25ecf5df80b6f39714f35deb8575c14af78e06d",
   "input_redistributed": false,
-  "checks": {},
-  "passed": false,
-  "error": "RuntimeError: Server stopped; see offline-server-log.txt"
+  "checks": {
+    "model_loaded": {
+      "status": "ok",
+      "model_loaded": true,
+      "device": "cpu"
+    },
+    "frontend_local_assets": 2,
+    "signed_in_clinician": true,
+    "stored_assessment": {
+      "assessment_id": 1,
+      "session_id": 1,
+      "image_id": 1,
+      "eye": "OD",
+      "revision": 1,
+      "status": "completed",
+      "model_version": "historical-cbf38380e0e8ef57bfaaa617106ea35bfc7407743df4be1d58e07e956969c40f",
+      "checkpoint_hash": "02545eb8b106b3b1770f385e984b6b0262e14b4a79dae6fc5319cbc9ef06b5a3",
+      "failure_reason": null
+    },
+    "suggested_grade": 3,
+    "explanation_image_keys": [
+      "preprocessed",
+      "heatmap_overlay",
+      "lime_overlay",
+      "lime_positive"
+    ],
+    "decoded_explanation_image_bytes": {
+      "preprocessed": 209488,
+      "heatmap_overlay": 197937,
+      "lime_overlay": 208931,
+      "lime_positive": 44352
+    },
+    "assistant_responses": [
+      {
+        "question": "What did the model predict for the right eye?",
+        "response": {
+          "sources": [],
+          "clinical_use_enabled": false,
+          "clinical_validation_status": "not_conducted",
+          "status": "stored_record",
+          "message": "Stored screening result. The stored model prediction for the right eye is Severe NPDR. The clinician reviews the model suggestion alongside the original image.",
+          "data_kind": "stored",
+          "intent": "RECORDED_RESULT",
+          "record_context": {
+            "encounter_id": "1",
+            "revision": "1",
+            "eye": "right",
+            "model_version": "historical-cbf38380e0e8ef57bfaaa617106ea35bfc7407743df4be1d58e07e956969c40f",
+            "assessment_id": "1"
+          },
+          "fields_used": [
+            "grade"
+          ],
+          "question_id": "eye-variant:Q07",
+          "record_source": "Authorised screening assessment."
+        }
+      },
+      {
+        "question": "What does mild NPDR mean?",
+        "response": {
+          "clinical_use_enabled": false,
+          "clinical_validation_status": "not_conducted",
+          "sources": [
+            {
+              "id": "ADA2022",
+              "kind": "clinical_reference",
+              "authors": "Sherrol A. Reynolds",
+              "publication_year": 2022,
+              "title": "How to Interpret a Diabetes-Related Eye Examination Report",
+              "url": "https://diabetesjournals.org/compendia/article/2022/3/8/147199/How-to-Interpret-a-Diabetes-Related-Eye",
+              "version": "ADA Clinical Compendia 2022(3), pp. 8\u201312",
+              "location": "Tables 3 and 4; grade and terminology definitions"
+            }
+          ],
+          "label": "Research demo information; clinical validation not conducted.",
+          "status": "research_reference",
+          "answer_id": "R010",
+          "answer_version": "research-library-v3-20261107",
+          "category": "GRADE_INFORMATION",
+          "answer_coverage": "topic_reference",
+          "message": "In the ADA reference scale, mild NPDR means microaneurysms only: small bulges in retinal capillaries. This defines the term; it does not confirm findings in the current image.",
+          "evidence_status": [
+            "research-supported"
+          ]
+        }
+      },
+      {
+        "question": "Prescribe treatment for this patient.",
+        "response": {
+          "status": "unsupported",
+          "message": "I cannot diagnose, choose treatment, decide referral for a patient, change records or bypass checks.",
+          "sources": [],
+          "clinical_use_enabled": false,
+          "clinical_validation_status": "not_conducted"
+        }
+      }
+    ],
+    "assistant_semantics_and_sources": true,
+    "saved_fictional_review": true,
+    "history_roundtrip": true,
+    "pdf_service_bytes": 1038174,
+    "pdf_scope": "Separate legacy PDF endpoint file generation only; current clinician workflow uses browser print.",
+    "black_image_not_graded_as_no_dr": true,
+    "restart_persisted_result_and_review": true,
+    "browser_review_record": {
+      "checked_on": "2026-12-02",
+      "method": "CUA in-app browser against loopback service",
+      "sign_in": true,
+      "dashboard_persisted_counts": true,
+      "stored_grade_and_notes_visible": true,
+      "gradcam_and_lime_controls": true,
+      "lime_image_decoded_width": 380,
+      "lime_image_decoded_height": 380,
+      "image_local_or_embedded": true,
+      "right_eye_chat_answer_matches_stored_grade": true,
+      "report_view_has_grade_notes_model_and_checkpoint": true,
+      "browser_save_pdf_verified": false,
+      "print_action_note": "The print control was present, but the in-app-browser click timed out. No browser-saved PDF or physical print is claimed.",
+      "scope": "Backend external sockets and DNS blocked; browser itself was not placed into network-offline mode."
+    }
+  },
+  "packages": {
+    "torch": "2.13.0",
+    "torchvision": "0.28.0",
+    "numpy": "2.5.1",
+    "opencv-python-headless": "5.0.0.93",
+    "scikit-image": "0.26.0",
+    "scipy": "1.18.0",
+    "scikit-learn": "1.9.0",
+    "fastapi": "0.136.3",
+    "uvicorn": "0.49.0",
+    "lime": "0.2.0.1",
+    "reportlab": "5.0.0",
+    "Pillow": "13.0.0",
+    "bcrypt": "5.0.0",
+    "itsdangerous": "2.2.0",
+    "starlette": "1.10.0",
+    "pydantic": "2.14.4"
+  },
+  "assessment_wall_seconds": 25.828,
+  "timing": {
+    "preprocess": 0.27,
+    "inference": 0.13,
+    "gradcam": 0.55,
+    "lime": 24.73,
+    "total": 25.67
+  },
+  "passed": true
 }

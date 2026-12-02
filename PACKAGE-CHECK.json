@@ -1,7 +1,7 @@
 {
   "passed": true,
-  "file_count_excluding_manifest_and_check": 178,
-  "bytes_excluding_manifest_and_check": 33720129,
+  "file_count_excluding_manifest_and_check": 180,
+  "bytes_excluding_manifest_and_check": 33721026,
   "checks": [
     "Python syntax",
     "Notebook outputs removed",
@@ -9,5 +9,5 @@
     "No identified token/private-key patterns",
     "Dependency/runtime folders excluded"
   ],
-  "limitation": "Content/packaging checks only; full offline startup is blocked as documented in VERIFICATION.md."
+  "limitation": "Packaging checks only; the separate core local workflow passed in Python 3.12 with application networking blocked. Browser printing and clinical performance remain unverified; see VERIFICATION.md."
 }

@@ -1,19 +1,23 @@
 {
-  "python": "3.14.4",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
   "packages": {
     "torch": "2.13.0",
     "torchvision": "0.28.0",
     "numpy": "2.5.1",
     "opencv-python-headless": "5.0.0.93",
-    "fastapi": "0.136.3",
-    "uvicorn": "0.49.0",
-    "lime": "0.2.0.1",
     "scikit-image": "0.26.0",
     "scipy": "1.18.0",
     "scikit-learn": "1.9.0",
+    "fastapi": "0.136.3",
+    "uvicorn": "0.49.0",
+    "lime": "0.2.0.1",
     "reportlab": "5.0.0",
+    "Pillow": "13.0.0",
     "bcrypt": "5.0.0",
-    "itsdangerous": "2.2.0"
+    "itsdangerous": "2.2.0",
+    "starlette": "1.10.0",
+    "pydantic": "2.14.4"
   },
-  "note": "Existing development environment; full startup blocked by Application Control, not an installation lock."
+  "scope": "Successful core network-restricted workflow; see VERIFICATION.md for unverified browser printing and clinical limitations."
 }

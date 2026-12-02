@@ -25,20 +25,21 @@ The image classifier is implemented. The working assistant uses fixed, source-ba
 
 ## Run the local demonstration
 
-**Current limitation:** the 2 December full startup check was blocked by Windows Application Control on an installed image-processing dependency. The assembled full workflow remains unverified; see [the verification record](VERIFICATION.md) before evaluating the demo.
+**Verified environment:** the core local workflow passed on 2 December using a clean Python 3.12.14 environment, with the application's external connections blocked. The earlier Python 3.14 library-loading blocker was resolved for this run through a clean installation; Windows security settings were not changed. Browser Print / save PDF remains unverified. See [the verification record](VERIFICATION.md).
 
 Internet is needed to install dependencies. Afterwards the normal demo loads the included retinal checkpoint and assistant files locally. The Gemma base model is optional research material and is not required to run this demo.
 
-Create a Python environment, then run these commands from this folder:
+With Python 3.12 selected, create a separate environment and run these commands from this folder:
 
 ```powershell
-python -m pip install -r app/backend/requirements.txt
-python scripts/start_demo.py
+python -m venv .venv
+.venv/Scripts/python.exe -m pip install -r requirements-offline-tested.txt
+.venv/Scripts/python.exe scripts/start_demo.py
 ```
 
 Open **http://127.0.0.1:8000**. The prebuilt frontend is included. Use `clinician` / `DemoClinician123!` or `admin` / `DemoAdmin123!`. These are public **fictional demo accounts**, created only for a new demo database; change them before any other use. One empty fictional patient record is created, with no seeded predictions. Patients do not log in.
 
-Sign in as the clinician, select the fictional record, start a screening session, choose the eye, select a locally available fundus image you have permission to use, and run analysis. Review the suggested grade and visual explanations, try a supported assistant question, then record a fictional assessment and open the report. The current report screen supports the browser's **Print / save PDF** action.
+Sign in as the clinician, select the fictional record, start a screening session, choose the eye, select a locally available fundus image you have permission to use, and run analysis. Review the suggested grade and visual explanations, try a supported assistant question, then record a fictional assessment and open the report. The report screen includes **Print / save PDF**; the report view was verified, but the print action timed out in the in-app browser.
 
 Local demonstration data are stored under `.runtime/`. Do not commit this folder. Use `--data-dir` to select another new demonstration folder and `--port` to change the local port. The service binds only to this computer. It is not configured as a public clinical service.
 

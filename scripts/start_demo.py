@@ -22,15 +22,38 @@ def main():
     os.environ.setdefault('OMP_NUM_THREADS', '2')
     os.environ.setdefault('MKL_NUM_THREADS', '2')
     if args.block_external_network:
-        import faulthandler
-        faulthandler.dump_traceback_later(40, repeat=True)
         import socket
+        from ipaddress import ip_address
         original_connect = socket.socket.connect
-        def local_connect(sock, address):
-            if isinstance(address, tuple) and address[0] not in ('127.0.0.1', 'localhost', '::1'):
+        original_connect_ex = socket.socket.connect_ex
+        original_sendto = socket.socket.sendto
+        original_getaddrinfo = socket.getaddrinfo
+        def check_address(address):
+            if not isinstance(address, tuple):
+                return
+            host = address[0]
+            try:
+                local = host == 'localhost' or ip_address(host).is_loopback
+            except ValueError:
+                local = False
+            if not local:
                 raise OSError('External networking blocked for ExplainDR verification')
+        def local_connect(sock, address):
+            check_address(address)
             return original_connect(sock, address)
+        def local_connect_ex(sock, address):
+            check_address(address)
+            return original_connect_ex(sock, address)
+        def local_sendto(sock, *args):
+            check_address(args[-1])
+            return original_sendto(sock, *args)
+        def local_getaddrinfo(host, *args, **kwargs):
+            check_address((host, 0))
+            return original_getaddrinfo(host, *args, **kwargs)
         socket.socket.connect = local_connect
+        socket.socket.connect_ex = local_connect_ex
+        socket.socket.sendto = local_sendto
+        socket.getaddrinfo = local_getaddrinfo
         # Confirm the guard is active before loading the application.
         with socket.socket() as probe:
             try:
@@ -39,6 +62,14 @@ def main():
                 assert 'blocked' in str(exc)
             else:
                 raise RuntimeError('Network guard did not block the probe')
+        for method in (lambda: socket.socket().connect_ex(('192.0.2.1', 443)),
+                       lambda: socket.getaddrinfo('example.com', 443)):
+            try:
+                method()
+            except OSError as exc:
+                assert 'blocked' in str(exc)
+            else:
+                raise RuntimeError('Network guard probe was not blocked')
         print('External connection guard active; loopback only.', flush=True)
     sys.path.insert(0, str(ROOT / 'app/backend'))
     import database

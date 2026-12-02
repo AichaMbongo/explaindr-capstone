@@ -1,274 +1,82 @@
 External connection guard active; loopback only.
-Database initialised at <LOCAL_USER>/AppData\Local\Temp\explaindr-verification-ts_o4ckm\explaindr.db
+Database initialised at <LOCAL_USER>/AppData\Local\Temp\explaindr-verification-hyt481bt\explaindr.db
 Created fictional demo accounts and one empty patient record; no predictions seeded.
 Loading local application and model.
-Timeout (0:00:40)!
-Thread 0x000062bc (most recent call first):
-  File "<frozen importlib._bootstrap>", line 491 in _call_with_frames_removed
-  File "<frozen importlib._bootstrap_external>", line 1053 in create_module
-  File "<frozen importlib._bootstrap>", line 816 in module_from_spec
-  File "<frozen importlib._bootstrap>", line 924 in _load_unlocked
-  File "<frozen importlib._bootstrap>", line 1342 in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 1371 in _find_and_load
-  File "<LOCAL_USER>/Documents\Thesis\02_Codebase\explaindr\backend\venv\Lib\site-packages\scipy\stats\_qmc.py", line 29 in <module>
-  File "<frozen importlib._bootstrap>", line 491 in _call_with_frames_removed
-  File "<frozen importlib._bootstrap_external>", line 759 in exec_module
-  File "<frozen importlib._bootstrap>", line 938 in _load_unlocked
-  File "<frozen importlib._bootstrap>", line 1342 in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 1371 in _find_and_load
-  File "<LOCAL_USER>/Documents\Thesis\02_Codebase\explaindr\backend\venv\Lib\site-packages\scipy\stats\_multicomp.py", line 11 in <module>
-  File "<frozen importlib._bootstrap>", line 491 in _call_with_frames_removed
-  File "<frozen importlib._bootstrap_external>", line 759 in exec_module
-  File "<frozen importlib._bootstrap>", line 938 in _load_unlocked
-  File "<frozen importlib._bootstrap>", line 1342 in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 1371 in _find_and_load
-  File "<LOCAL_USER>/Documents\Thesis\02_Codebase\explaindr\backend\venv\Lib\site-packages\scipy\stats\__init__.py", line 604 in <module>
-  File "<frozen importlib._bootstrap>", line 491 in _call_with_frames_removed
-  File "<frozen importlib._bootstrap_external>", line 759 in exec_module
-  File "<frozen importlib._bootstrap>", line 938 in _load_unlocked
-  File "<frozen importlib._bootstrap>", line 1342 in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 1371 in _find_and_load
-  File "<LOCAL_USER>/Documents\Thesis\02_Codebase\explaindr\backend\venv\Lib\site-packages\sklearn\utils\fixes.py", line 16 in <module>
-  File "<frozen importlib._bootstrap>", line 491 in _call_with_frames_removed
-  File "<frozen importlib._bootstrap_external>", line 759 in exec_module
-  File "<frozen importlib._bootstrap>", line 938 in _load_unlocked
-  File "<frozen importlib._bootstrap>", line 1342 in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 1371 in _find_and_load
-  File "<LOCAL_USER>/Documents\Thesis\02_Codebase\explaindr\backend\venv\Lib\site-packages\sklearn\utils\_array_api.py", line 23 in <module>
-  File "<frozen importlib._bootstrap>", line 491 in _call_with_frames_removed
-  File "<frozen importlib._bootstrap_external>", line 759 in exec_module
-  File "<frozen importlib._bootstrap>", line 938 in _load_unlocked
-  File "<frozen importlib._bootstrap>", line 1342 in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 1371 in _find_and_load
-  File "<LOCAL_USER>/Documents\Thesis\02_Codebase\explaindr\backend\venv\Lib\site-packages\sklearn\utils\validation.py", line 24 in <module>
-  File "<frozen importlib._bootstrap>", line 491 in _call_with_frames_removed
-  File "<frozen importlib._bootstrap_external>", line 759 in exec_module
-  File "<frozen importlib._bootstrap>", line 938 in _load_unlocked
-  File "<frozen importlib._bootstrap>", line 1342 in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 1371 in _find_and_load
-  File "<LOCAL_USER>/Documents\Thesis\02_Codebase\explaindr\backend\venv\Lib\site-packages\sklearn\utils\_param_validation.py", line 17 in <module>
-  File "<frozen importlib._bootstrap>", line 491 in _call_with_frames_removed
-  File "<frozen importlib._bootstrap_external>", line 759 in exec_module
-  File "<frozen importlib._bootstrap>", line 938 in _load_unlocked
-  File "<frozen importlib._bootstrap>", line 1342 in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 1371 in _find_and_load
-  File "<LOCAL_USER>/Documents\Thesis\02_Codebase\explaindr\backend\venv\Lib\site-packages\sklearn\utils\_chunking.py", line 11 in <module>
-  File "<frozen importlib._bootstrap>", line 491 in _call_with_frames_removed
-  File "<frozen importlib._bootstrap_external>", line 759 in exec_module
-  File "<frozen importlib._bootstrap>", line 938 in _load_unlocked
-  File "<frozen importlib._bootstrap>", line 1342 in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 1371 in _find_and_load
-  File "<LOCAL_USER>/Documents\Thesis\02_Codebase\explaindr\backend\venv\Lib\site-packages\sklearn\utils\__init__.py", line 9 in <module>
-  File "<frozen importlib._bootstrap>", line 491 in _call_with_frames_removed
-  File "<frozen importlib._bootstrap_external>", line 759 in exec_module
-  File "<frozen importlib._bootstrap>", line 938 in _load_unlocked
-  File "<frozen importlib._bootstrap>", line 1342 in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 1371 in _find_and_load
-  File "<frozen importlib._bootstrap>", line 491 in _call_with_frames_removed
-  File "<frozen importlib._bootstrap>", line 1314 in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 1371 in _find_and_load
-  File "<LOCAL_USER>/Documents\Thesis\02_Codebase\explaindr\backend\venv\Lib\site-packages\sklearn\base.py", line 20 in <module>
-  File "<frozen importlib._bootstrap>", line 491 in _call_with_frames_removed
-  File "<frozen importlib._bootstrap_external>", line 759 in exec_module
-  File "<frozen importlib._bootstrap>", line 938 in _load_unlocked
-  File "<frozen importlib._bootstrap>", line 1342 in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 1371 in _find_and_load
-  File "<LOCAL_USER>/Documents\Thesis\02_Codebase\explaindr\backend\venv\Lib\site-packages\sklearn\__init__.py", line 70 in <module>
-  File "<frozen importlib._bootstrap>", line 491 in _call_with_frames_removed
-  File "<frozen importlib._bootstrap_external>", line 759 in exec_module
-  File "<frozen importlib._bootstrap>", line 938 in _load_unlocked
-  File "<frozen importlib._bootstrap>", line 1342 in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 1371 in _find_and_load
-  File "<LOCAL_USER>/Documents\Thesis\02_Codebase\explaindr\backend\venv\Lib\site-packages\lime\lime_image.py", line 8 in <module>
-Timeout (0:00:40)!
-Thread 0x000062bc (most recent call first):
-  File "<frozen importlib._bootstrap>", line 491 in _call_with_frames_removed
-  File "<frozen importlib._bootstrap_external>", line 1053 in create_module
-  File "<frozen importlib._bootstrap>", line 816 in module_from_spec
-  File "<frozen importlib._bootstrap>", line 924 in _load_unlocked
-  File "<frozen importlib._bootstrap>", line 1342 in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 1371 in _find_and_load
-  File "<LOCAL_USER>/Documents\Thesis\02_Codebase\explaindr\backend\venv\Lib\site-packages\sklearn\metrics\cluster\_supervised.py", line 17 in <module>
-  File "<frozen importlib._bootstrap>", line 491 in _call_with_frames_removed
-  File "<frozen importlib._bootstrap_external>", line 759 in exec_module
-  File "<frozen importlib._bootstrap>", line 938 in _load_unlocked
-  File "<frozen importlib._bootstrap>", line 1342 in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 1371 in _find_and_load
-  File "<LOCAL_USER>/Documents\Thesis\02_Codebase\explaindr\backend\venv\Lib\site-packages\sklearn\metrics\cluster\__init__.py", line 12 in <module>
-  File "<frozen importlib._bootstrap>", line 491 in _call_with_frames_removed
-  File "<frozen importlib._bootstrap_external>", line 759 in exec_module
-  File "<frozen importlib._bootstrap>", line 938 in _load_unlocked
-  File "<frozen importlib._bootstrap>", line 1342 in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 1371 in _find_and_load
-  File "<frozen importlib._bootstrap>", line 491 in _call_with_frames_removed
-  File "<frozen importlib._bootstrap>", line 1434 in _handle_fromlist
-  File "<LOCAL_USER>/Documents\Thesis\02_Codebase\explaindr\backend\venv\Lib\site-packages\sklearn\metrics\__init__.py", line 6 in <module>
-  File "<frozen importlib._bootstrap>", line 491 in _call_with_frames_removed
-  File "<frozen importlib._bootstrap_external>", line 759 in exec_module
-  File "<frozen importlib._bootstrap>", line 938 in _load_unlocked
-  File "<frozen importlib._bootstrap>", line 1342 in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 1371 in _find_and_load
-  File "<LOCAL_USER>/Documents\Thesis\02_Codebase\explaindr\backend\venv\Lib\site-packages\sklearn\model_selection\_classification_threshold.py", line 17 in <module>
-  File "<frozen importlib._bootstrap>", line 491 in _call_with_frames_removed
-  File "<frozen importlib._bootstrap_external>", line 759 in exec_module
-  File "<frozen importlib._bootstrap>", line 938 in _load_unlocked
-  File "<frozen importlib._bootstrap>", line 1342 in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 1371 in _find_and_load
-  File "<LOCAL_USER>/Documents\Thesis\02_Codebase\explaindr\backend\venv\Lib\site-packages\sklearn\model_selection\__init__.py", line 8 in <module>
-  File "<frozen importlib._bootstrap>", line 491 in _call_with_frames_removed
-  File "<frozen importlib._bootstrap_external>", line 759 in exec_module
-  File "<frozen importlib._bootstrap>", line 938 in _load_unlocked
-  File "<frozen importlib._bootstrap>", line 1342 in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 1371 in _find_and_load
-  File "<LOCAL_USER>/Documents\Thesis\02_Codebase\explaindr\backend\venv\Lib\site-packages\sklearn\linear_model\_coordinate_descent.py", line 23 in <module>
-  File "<frozen importlib._bootstrap>", line 491 in _call_with_frames_removed
-  File "<frozen importlib._bootstrap_external>", line 759 in exec_module
-  File "<frozen importlib._bootstrap>", line 938 in _load_unlocked
-  File "<frozen importlib._bootstrap>", line 1342 in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 1371 in _find_and_load
-  File "<LOCAL_USER>/Documents\Thesis\02_Codebase\explaindr\backend\venv\Lib\site-packages\sklearn\linear_model\__init__.py", line 12 in <module>
-  File "<frozen importlib._bootstrap>", line 491 in _call_with_frames_removed
-  File "<frozen importlib._bootstrap_external>", line 759 in exec_module
-  File "<frozen importlib._bootstrap>", line 938 in _load_unlocked
-  File "<frozen importlib._bootstrap>", line 1342 in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 1371 in _find_and_load
-  File "<LOCAL_USER>/Documents\Thesis\02_Codebase\explaindr\backend\venv\Lib\site-packages\lime\lime_base.py", line 6 in <module>
-  File "<frozen importlib._bootstrap>", line 491 in _call_with_frames_removed
-  File "<frozen importlib._bootstrap_external>", line 759 in exec_module
-  File "<frozen importlib._bootstrap>", line 938 in _load_unlocked
-  File "<frozen importlib._bootstrap>", line 1342 in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 1371 in _find_and_load
-  File "<frozen importlib._bootstrap>", line 491 in _call_with_frames_removed
-  File "<frozen importlib._bootstrap>", line 1434 in _handle_fromlist
-  File "<LOCAL_USER>/Documents\Thesis\02_Codebase\explaindr\backend\venv\Lib\site-packages\lime\lime_image.py", line 15 in <module>
-  File "<frozen importlib._bootstrap>", line 491 in _call_with_frames_removed
-  File "<frozen importlib._bootstrap_external>", line 759 in exec_module
-  File "<frozen importlib._bootstrap>", line 938 in _load_unlocked
-  File "<frozen importlib._bootstrap>", line 1342 in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 1371 in _find_and_load
-  File "<frozen importlib._bootstrap>", line 491 in _call_with_frames_removed
-  File "<frozen importlib._bootstrap>", line 1434 in _handle_fromlist
-  File "<LOCAL_USER>/.codex\.chatgpt-projects\g-p-6acf8e0d4858819182d983d49f01ac43\capstone\submission\ExplainDR\app\backend\inference.py", line 18 in <module>
-  File "<frozen importlib._bootstrap>", line 491 in _call_with_frames_removed
-  File "<frozen importlib._bootstrap_external>", line 759 in exec_module
-  File "<frozen importlib._bootstrap>", line 938 in _load_unlocked
-  File "<frozen importlib._bootstrap>", line 1342 in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 1371 in _find_and_load
-  File "<LOCAL_USER>/.codex\.chatgpt-projects\g-p-6acf8e0d4858819182d983d49f01ac43\capstone\submission\ExplainDR\app\backend\main.py", line 17 in <module>
-  File "<frozen importlib._bootstrap>", line 491 in _call_with_frames_removed
-  File "<frozen importlib._bootstrap_external>", line 759 in exec_module
-Timeout (0:00:40)!
-Thread 0x000062bc (most recent call first):
-  File "<frozen importlib._bootstrap>", line 491 in _call_with_frames_removed
-  File "<frozen importlib._bootstrap_external>", line 1053 in create_module
-  File "<frozen importlib._bootstrap>", line 816 in module_from_spec
-  File "<frozen importlib._bootstrap>", line 924 in _load_unlocked
-  File "<frozen importlib._bootstrap>", line 1342 in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 1371 in _find_and_load
-  File "<frozen importlib._bootstrap>", line 491 in _call_with_frames_removed
-  File "<frozen importlib._bootstrap>", line 1434 in _handle_fromlist
-  File "<LOCAL_USER>/Documents\Thesis\02_Codebase\explaindr\backend\venv\Lib\site-packages\scipy\cluster\vq\_vq_impl.py", line 12 in <module>
-  File "<frozen importlib._bootstrap>", line 491 in _call_with_frames_removed
-  File "<frozen importlib._bootstrap_external>", line 759 in exec_module
-  File "<frozen importlib._bootstrap>", line 938 in _load_unlocked
-  File "<frozen importlib._bootstrap>", line 1342 in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 1371 in _find_and_load
-  File "<LOCAL_USER>/Documents\Thesis\02_Codebase\explaindr\backend\venv\Lib\site-packages\scipy\cluster\vq\__init__.py", line 74 in <module>
-  File "<frozen importlib._bootstrap>", line 491 in _call_with_frames_removed
-  File "<frozen importlib._bootstrap_external>", line 759 in exec_module
-  File "<frozen importlib._bootstrap>", line 938 in _load_unlocked
-  File "<frozen importlib._bootstrap>", line 1342 in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 1371 in _find_and_load
-  File "<frozen importlib._bootstrap>", line 491 in _call_with_frames_removed
-  File "<frozen importlib._bootstrap>", line 1434 in _handle_fromlist
-  File "<LOCAL_USER>/Documents\Thesis\02_Codebase\explaindr\backend\venv\Lib\site-packages\scipy\cluster\__init__.py", line 27 in <module>
-  File "<frozen importlib._bootstrap>", line 491 in _call_with_frames_removed
-  File "<frozen importlib._bootstrap_external>", line 759 in exec_module
-  File "<frozen importlib._bootstrap>", line 938 in _load_unlocked
-  File "<frozen importlib._bootstrap>", line 1342 in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 1371 in _find_and_load
-  File "<frozen importlib._bootstrap>", line 491 in _call_with_frames_removed
-  File "<frozen importlib._bootstrap>", line 1314 in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 1371 in _find_and_load
-  File "<LOCAL_USER>/Documents\Thesis\02_Codebase\explaindr\backend\venv\Lib\site-packages\skimage\segmentation\slic_superpixels.py", line 7 in <module>
-  File "<frozen importlib._bootstrap>", line 491 in _call_with_frames_removed
-  File "<frozen importlib._bootstrap_external>", line 759 in exec_module
-  File "<frozen importlib._bootstrap>", line 938 in _load_unlocked
-  File "<frozen importlib._bootstrap>", line 1342 in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 1371 in _find_and_load
-  File "<frozen importlib._bootstrap>", line 1406 in _gcd_import
-  File "C:\Python314\Lib\importlib\__init__.py", line 88 in import_module
-  File "<LOCAL_USER>/Documents\Thesis\02_Codebase\explaindr\backend\venv\Lib\site-packages\lazy_loader\__init__.py", line 78 in __getattr__
-  File "<frozen importlib._bootstrap>", line 1431 in _handle_fromlist
-  File "<LOCAL_USER>/Documents\Thesis\02_Codebase\explaindr\backend\venv\Lib\site-packages\lime\wrappers\scikit_image.py", line 3 in <module>
-  File "<frozen importlib._bootstrap>", line 491 in _call_with_frames_removed
-  File "<frozen importlib._bootstrap_external>", line 759 in exec_module
-  File "<frozen importlib._bootstrap>", line 938 in _load_unlocked
-  File "<frozen importlib._bootstrap>", line 1342 in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 1371 in _find_and_load
-  File "<LOCAL_USER>/Documents\Thesis\02_Codebase\explaindr\backend\venv\Lib\site-packages\lime\lime_image.py", line 16 in <module>
-  File "<frozen importlib._bootstrap>", line 491 in _call_with_frames_removed
-  File "<frozen importlib._bootstrap_external>", line 759 in exec_module
-  File "<frozen importlib._bootstrap>", line 938 in _load_unlocked
-  File "<frozen importlib._bootstrap>", line 1342 in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 1371 in _find_and_load
-  File "<frozen importlib._bootstrap>", line 491 in _call_with_frames_removed
-  File "<frozen importlib._bootstrap>", line 1434 in _handle_fromlist
-  File "<LOCAL_USER>/.codex\.chatgpt-projects\g-p-6acf8e0d4858819182d983d49f01ac43\capstone\submission\ExplainDR\app\backend\inference.py", line 18 in <module>
-  File "<frozen importlib._bootstrap>", line 491 in _call_with_frames_removed
-  File "<frozen importlib._bootstrap_external>", line 759 in exec_module
-  File "<frozen importlib._bootstrap>", line 938 in _load_unlocked
-  File "<frozen importlib._bootstrap>", line 1342 in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 1371 in _find_and_load
-  File "<LOCAL_USER>/.codex\.chatgpt-projects\g-p-6acf8e0d4858819182d983d49f01ac43\capstone\submission\ExplainDR\app\backend\main.py", line 17 in <module>
-  File "<frozen importlib._bootstrap>", line 491 in _call_with_frames_removed
-  File "<frozen importlib._bootstrap_external>", line 759 in exec_module
-  File "<frozen importlib._bootstrap>", line 938 in _load_unlocked
-  File "<frozen importlib._bootstrap>", line 1342 in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 1371 in _find_and_load
-  File "<frozen importlib._bootstrap>", line 1406 in _gcd_import
-  File "C:\Python314\Lib\importlib\__init__.py", line 88 in import_module
-  File "<LOCAL_USER>/Documents\Thesis\02_Codebase\explaindr\backend\venv\Lib\site-packages\uvicorn\importer.py", line 19 in import_from_string
-  File "<LOCAL_USER>/Documents\Thesis\02_Codebase\explaindr\backend\venv\Lib\site-packages\uvicorn\config.py", line 415 in load_app
-  File "<LOCAL_USER>/Documents\Thesis\02_Codebase\explaindr\backend\venv\Lib\site-packages\uvicorn\main.py", line 609 in run
-  File "<LOCAL_USER>/.codex\.chatgpt-projects\g-p-6acf8e0d4858819182d983d49f01ac43\capstone\submission\ExplainDR\scripts\start_demo.py", line 56 in main
-  File "<LOCAL_USER>/.codex\.chatgpt-projects\g-p-6acf8e0d4858819182d983d49f01ac43\capstone\submission\ExplainDR\scripts\start_demo.py", line 60 in <module>
-Traceback (most recent call last):
-  File "<LOCAL_USER>/.codex\.chatgpt-projects\g-p-6acf8e0d4858819182d983d49f01ac43\capstone\submission\ExplainDR\scripts\start_demo.py", line 60, in <module>
-    main()
-    ~~~~^^
-  File "<LOCAL_USER>/.codex\.chatgpt-projects\g-p-6acf8e0d4858819182d983d49f01ac43\capstone\submission\ExplainDR\scripts\start_demo.py", line 56, in main
-    uvicorn.run('main:app', host='127.0.0.1', port=args.port, log_level='info')
-    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<LOCAL_USER>/Documents\Thesis\02_Codebase\explaindr\backend\venv\Lib\site-packages\uvicorn\main.py", line 609, in run
-    config.load_app()
-    ~~~~~~~~~~~~~~~^^
-  File "<LOCAL_USER>/Documents\Thesis\02_Codebase\explaindr\backend\venv\Lib\site-packages\uvicorn\config.py", line 415, in load_app
-    return import_from_string(self.app)
-  File "<LOCAL_USER>/Documents\Thesis\02_Codebase\explaindr\backend\venv\Lib\site-packages\uvicorn\importer.py", line 19, in import_from_string
-    module = importlib.import_module(module_str)
-  File "C:\Python314\Lib\importlib\__init__.py", line 88, in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
-  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
-  File "<frozen importlib._bootstrap>", line 1342, in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 938, in _load_unlocked
-  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
-  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
-  File "<LOCAL_USER>/.codex\.chatgpt-projects\g-p-6acf8e0d4858819182d983d49f01ac43\capstone\submission\ExplainDR\app\backend\main.py", line 17, in <module>
-    from inference import explaindr_model
-  File "<LOCAL_USER>/.codex\.chatgpt-projects\g-p-6acf8e0d4858819182d983d49f01ac43\capstone\submission\ExplainDR\app\backend\inference.py", line 18, in <module>
-    from lime import lime_image
-  File "<LOCAL_USER>/Documents\Thesis\02_Codebase\explaindr\backend\venv\Lib\site-packages\lime\lime_image.py", line 16, in <module>
-    from .wrappers.scikit_image import SegmentationAlgorithm
-  File "<LOCAL_USER>/Documents\Thesis\02_Codebase\explaindr\backend\venv\Lib\site-packages\lime\wrappers\scikit_image.py", line 3, in <module>
-    from skimage.segmentation import felzenszwalb, slic, quickshift
-  File "<LOCAL_USER>/Documents\Thesis\02_Codebase\explaindr\backend\venv\Lib\site-packages\lazy_loader\__init__.py", line 78, in __getattr__
-    submod = importlib.import_module(submod_path)
-  File "C:\Python314\Lib\importlib\__init__.py", line 88, in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<LOCAL_USER>/Documents\Thesis\02_Codebase\explaindr\backend\venv\Lib\site-packages\skimage\segmentation\slic_superpixels.py", line 14, in <module>
-    from ._slic import _enforce_label_connectivity_cython, _slic_cython
-ImportError: DLL load failed while importing _slic: An Application Control policy has blocked this file.
+INFO:     Started server process [17468]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8880 (Press CTRL+C to quit)
+Database initialised at <LOCAL_USER>/AppData\Local\Temp\explaindr-verification-hyt481bt\explaindr.db
+ExplainDR model loaded on cpu | Bias: [0.0, 0.0, 0.0, 0.5, 1.2]
+INFO:     127.0.0.1:55920 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55921 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55922 - "GET /assets/index-CXqUZIcT.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55923 - "GET /assets/index-e2aFUzf_.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55924 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55926 - "POST /api/patients/1/screening-sessions HTTP/1.1" 201 Created
+INFO:     127.0.0.1:55927 - "POST /api/screening-sessions/1/images HTTP/1.1" 201 Created
+
+  0%|          | 0/200 [00:00<?, ?it/s]
+  8%|8         | 16/200 [00:02<00:24,  7.57it/s]
+ 14%|#4        | 29/200 [00:02<00:11, 15.31it/s]
+ 18%|#8        | 37/200 [00:04<00:19,  8.41it/s]
+ 24%|##4       | 48/200 [00:05<00:21,  7.21it/s]
+ 32%|###1      | 63/200 [00:06<00:11, 12.19it/s]
+ 36%|###5      | 71/200 [00:07<00:15,  8.49it/s]
+ 40%|####      | 80/200 [00:09<00:17,  7.02it/s]
+ 47%|####6     | 94/200 [00:09<00:09, 11.09it/s]
+ 50%|#####     | 101/200 [00:11<00:12,  7.93it/s]
+ 56%|#####6    | 112/200 [00:13<00:12,  7.29it/s]
+ 63%|######3   | 126/200 [00:13<00:06, 11.27it/s]
+ 66%|######6   | 133/200 [00:15<00:08,  8.16it/s]
+ 72%|#######2  | 144/200 [00:16<00:07,  7.40it/s]
+ 79%|#######9  | 158/200 [00:17<00:03, 11.33it/s]
+ 82%|########2 | 165/200 [00:18<00:04,  8.19it/s]
+ 88%|########8 | 176/200 [00:20<00:03,  7.34it/s]
+ 95%|#########5| 190/200 [00:20<00:00, 11.24it/s]
+ 98%|#########8| 197/200 [00:22<00:00,  8.15it/s]
+100%|##########| 200/200 [00:22<00:00,  8.86it/s]
+INFO:     127.0.0.1:55928 - "POST /api/screening-sessions/1/images/1/assessments HTTP/1.1" 201 Created
+INFO:     127.0.0.1:58898 - "GET /api/screening-sessions/1/assessments/1?eye=OD&expected_revision=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58899 - "POST /api/assistant/chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58900 - "POST /api/assistant/chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58901 - "POST /api/assistant/chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58902 - "POST /api/screening-sessions/1/assessments/1/clinical-actions HTTP/1.1" 201 Created
+INFO:     127.0.0.1:58903 - "GET /api/screening-sessions/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58904 - "POST /api/report/generate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58905 - "POST /api/patients/1/screening-sessions HTTP/1.1" 201 Created
+INFO:     127.0.0.1:58906 - "POST /api/screening-sessions/2/images HTTP/1.1" 201 Created
+INFO:     127.0.0.1:58907 - "POST /api/screening-sessions/2/images/2/assessments HTTP/1.1" 201 Created
+External connection guard active; loopback only.
+Database initialised at <LOCAL_USER>/AppData\Local\Temp\explaindr-verification-hyt481bt\explaindr.db
+Loading local application and model.
+INFO:     Started server process [19920]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8880 (Press CTRL+C to quit)
+Database initialised at <LOCAL_USER>/AppData\Local\Temp\explaindr-verification-hyt481bt\explaindr.db
+ExplainDR model loaded on cpu | Bias: [0.0, 0.0, 0.0, 0.5, 1.2]
+INFO:     127.0.0.1:58912 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58913 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58914 - "GET /api/screening-sessions/1/assessments/1?eye=OD&expected_revision=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58915 - "GET /api/screening-sessions/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58916 - "POST /api/assistant/chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57704 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57704 - "GET /assets/index-CXqUZIcT.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60571 - "GET /assets/index-e2aFUzf_.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57704 - "GET /hospital.jpeg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57704 - "GET /api/auth/session HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:60571 - "GET /favicon.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60571 - "GET /hero-eye.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60946 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60946 - "GET /api/clinician/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50949 - "GET /api/patients HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60673 - "GET /api/patients/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60673 - "GET /api/screening-sessions/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65386 - "GET /api/screening-sessions/1/assessments/1?eye=OD&expected_revision=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65386 - "GET /api/screening-sessions/1/images/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65386 - "GET /api/assistant/examples HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64310 - "POST /api/assistant/chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60496 - "GET /api/screening-sessions/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56995 - "GET /api/screening-sessions/1/assessments/1?eye=OD&expected_revision=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56995 - "GET /api/screening-sessions/1/images/1 HTTP/1.1" 200 OK

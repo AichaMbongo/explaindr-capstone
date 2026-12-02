@@ -1,8 +1,11 @@
 """Exercise the assembled local service; supply your own permitted retinal image."""
 import argparse
 import hashlib
+import base64
 import http.cookiejar
 import json
+from io import BytesIO
+import importlib.metadata
 from pathlib import Path
 import platform
 import re
@@ -21,6 +24,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--image', required=True, type=Path)
     parser.add_argument('--port', type=int, default=8876)
+    parser.add_argument('--browser-review', action='store_true',
+                        help='Keep the verified local service open until the review completion file is created.')
     args = parser.parse_args()
     image = args.image.read_bytes()
     evidence = ROOT / 'evidence'
@@ -30,6 +35,9 @@ def main():
               'scope': 'Application-process external socket connections blocked; loopback HTTP allowed. Not a physical network-disconnection test.',
               'input_sha256': hashlib.sha256(image).hexdigest(), 'input_redistributed': False,
               'checks': {}}
+    output['packages'] = {name:importlib.metadata.version(name) for name in (
+        'torch','torchvision','numpy','opencv-python-headless','scikit-image','scipy','scikit-learn',
+        'fastapi','uvicorn','lime','reportlab','Pillow','bcrypt','itsdangerous','starlette','pydantic')}
     checks = output['checks']
     base = f'http://127.0.0.1:{args.port}'
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}),
@@ -46,23 +54,25 @@ def main():
                 return json.loads(raw)
             return raw
 
+    def wait_ready(process):
+        for attempt in range(90):
+            if process.poll() is not None:
+                raise RuntimeError('Server stopped; see offline-server-log.txt')
+            try:
+                return request('/api/health', timeout=2)
+            except (urllib.error.URLError, ConnectionError):
+                time.sleep(1)
+        raise RuntimeError('Server did not become ready')
+
+    command = [sys.executable, '-B', str(ROOT / 'scripts/start_demo.py'),
+               '--port',str(args.port),'--block-external-network']
     # All runtime records and images are temporary and excluded from the submission.
     with tempfile.TemporaryDirectory(prefix='explaindr-verification-') as data_dir:
         with (evidence / 'offline-server-log.txt').open('w', encoding='utf-8') as log:
-            process = subprocess.Popen([sys.executable, '-B', str(ROOT / 'scripts/start_demo.py'),
-                        '--port', str(args.port), '--data-dir', data_dir, '--block-external-network'],
+            process = subprocess.Popen(command + ['--data-dir', data_dir],
                         stdout=log, stderr=subprocess.STDOUT, cwd=ROOT)
             try:
-                for attempt in range(90):
-                    if process.poll() is not None:
-                        raise RuntimeError('Server stopped; see offline-server-log.txt')
-                    try:
-                        health = request('/api/health', timeout=2)
-                        break
-                    except (urllib.error.URLError, ConnectionError):
-                        time.sleep(1)
-                else:
-                    raise RuntimeError('Server did not become ready')
+                health = wait_ready(process)
                 assert health['model_loaded'], health
                 checks['model_loaded'] = health
                 html = request('/').decode()
@@ -95,6 +105,14 @@ def main():
                 output['timing'] = payload.get('timing', payload.get('metadata', {}).get('timing'))
                 checks['explanation_image_keys'] = list(payload['images'])
                 assert payload['images'].get('heatmap_overlay') and payload['images'].get('lime_overlay')
+                from PIL import Image
+                decoded = {}
+                for key, uri in payload['images'].items():
+                    data = base64.b64decode(uri.split(',',1)[1])
+                    with Image.open(BytesIO(data)) as explanation:
+                        explanation.verify()
+                    decoded[key] = len(data)
+                checks['decoded_explanation_image_bytes'] = decoded
                 selection = {'session_id':sid,'assessment_id':aid,'eye':'OD','expected_revision':rev}
                 responses = []
                 for question in ('What did the model predict for the right eye?',
@@ -103,6 +121,13 @@ def main():
                     reply = request('/api/assistant/chat', {'question':question,'selection':selection})
                     responses.append({'question':question,'response':reply})
                 checks['assistant_responses'] = responses
+                recorded, reference, refused = [item['response'] for item in responses]
+                assert recorded['status'] == 'stored_record' and recorded['fields_used'] == ['grade'], recorded
+                expected_label = ['No apparent DR','Mild NPDR','Moderate NPDR','Severe NPDR','Proliferative DR'][payload['prediction']['stage']]
+                assert expected_label in recorded['message'] and recorded['record_context']['eye'] == 'right', recorded
+                assert reference['status'] == 'research_reference' and reference['sources'], reference
+                assert refused['status'] == 'unsupported' and refused['sources'] == [], refused
+                checks['assistant_semantics_and_sources'] = True
                 action = request(f'/api/screening-sessions/{sid}/assessments/{aid}/clinical-actions',
                     {'expected_revision':rev,'eye':'OD','clinical_assessment':'Fictional research test only',
                      'notes':'No patient care decision.', 'next_steps':'Research review only'})
@@ -115,6 +140,47 @@ def main():
                               'patient':{'patient_id':'DEMO-001','name':'Fictional Research Example'},'eye':'OD'})
                 assert pdf.startswith(b'%PDF-')
                 checks['pdf_service_bytes'] = len(pdf)
+                checks['pdf_scope'] = 'Separate legacy PDF endpoint file generation only; current clinician workflow uses browser print.'
+                # An impossible retinal photograph must not turn into a disease-negative grade.
+                blank = BytesIO()
+                Image.new('RGB',(380,380),(0,0,0)).save(blank,format='JPEG')
+                blank_session = request('/api/patients/1/screening-sessions', {})['session_id']
+                blank_body = body[:body.index(image)] + blank.getvalue() + f'\r\n--{boundary}--\r\n'.encode()
+                blank_image = request(f'/api/screening-sessions/{blank_session}/images', blank_body,
+                                      f'multipart/form-data; boundary={boundary}')
+                rejected = request(f'/api/screening-sessions/{blank_session}/images/{blank_image["image_id"]}/assessments',
+                                   {'expected_revision':0})
+                assert rejected['status'] == 'failed' and rejected['suggested_grade'] is None, rejected
+                checks['black_image_not_graded_as_no_dr'] = True
+                # Restart without reseeding; verify that the exact result and clinician note survived.
+                process.terminate()
+                process.wait(timeout=20)
+                process = subprocess.Popen(command + ['--data-dir',data_dir], stdout=log,stderr=subprocess.STDOUT,cwd=ROOT)
+                assert wait_ready(process)['model_loaded']
+                request('/api/auth/login', {'username':'clinician','password':'DemoClinician123!'})
+                persisted = request(f'/api/screening-sessions/{sid}/assessments/{aid}?eye=OD&expected_revision={rev}')
+                assert persisted['checkpoint_hash'] == result['checkpoint_hash'] and persisted['result'] == payload
+                assert len(request(f'/api/screening-sessions/{sid}')['clinical_actions']) == 1
+                reply = request('/api/assistant/chat', {'question':responses[0]['question'],'selection':selection})
+                assert reply['status'] == 'stored_record' and expected_label in reply['message']
+                checks['restart_persisted_result_and_review'] = True
+                if args.browser_review:
+                    flag = ROOT.parent/'browser-review-complete.flag'
+                    if flag.exists():
+                        raise RuntimeError('Remove the old browser-review completion flag before a new run.')
+                    context = {'url':base,'selection':selection,'suggested_grade':payload['prediction']['stage'],
+                               'completion_file':str(flag),'note':'Fictional test record; server remains network-restricted.'}
+                    (ROOT.parent/'browser-review-context.json').write_text(json.dumps(context,indent=2),encoding='utf-8')
+                    print('BROWSER_REVIEW_READY '+base,flush=True)
+                    for _ in range(1800):
+                        if flag.exists():
+                            checks['browser_review_record'] = json.loads(flag.read_text(encoding='utf-8'))
+                            break
+                        if process.poll() is not None:
+                            raise RuntimeError('Server stopped during browser review')
+                        time.sleep(1)
+                    else:
+                        raise RuntimeError('Browser review did not complete within 30 minutes')
                 output['passed'] = True
             except Exception as exc:
                 output['passed'] = False
