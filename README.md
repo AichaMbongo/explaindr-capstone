@@ -1,114 +1,99 @@
 # ExplainDR
 
-**An Offline Explainable AI Prototype for Diabetic Retinopathy Severity Grading with a Clinical Knowledge Assistant**
+**Offline diabetic retinopathy severity grading with visual explanations and a screening knowledge assistant.**
 
-**Team:** Aicha Zindamoyen and Dr. Vincent Mbandu  
-**Programme:** AI Research Foundations — Kenya Cohort 1  
-**Implementation and verification snapshot:** 2 December 2026 · **README updated:** 3 December 2026
+By **Aicha Zindamoyen and Dr. Vincent Mbandu** · AI Research Foundations, Kenya Cohort 1
 
-ExplainDR combines local retinal-image analysis, visual explanations and a bounded screening knowledge assistant. It is designed to support human review in settings with unreliable internet connectivity.
+ExplainDR analyses retinal photographs locally, suggests a severity grade and shows the image regions that influenced the prediction. A built-in assistant helps users explore supported concepts and retrieve information from the selected screening record.
 
 **Research prototype — not for clinical use.**
 
-![ExplainDR overview showing the screening challenge, intended users, local severity grading, visual explanations, fixed-answer assistant and separate research activities](figures/explaindr-overview.png)
+![ExplainDR overview showing the screening challenge, local image analysis, visual explanations, knowledge assistant and separate research activities](figures/explaindr-overview.png)
 
-*The infographic presents the design and research plan. Its interface examples are illustrative, and its evaluation icons include work still to be completed. The verified implementation and evidence are described below.*
+*The infographic shows the project and its research plan. Completed checks and remaining evaluation are described below.*
 
-## Guide for hackathon examiners
+[Download the project](https://github.com/AichaMbongo/explaindr-capstone/releases/latest) · [Model card](MODEL-CARD.md) · [Retinal data card](DATA-CARD-SEVERITY.md) · [Assistant data card](DATA-CARD-ASSISTANT.md)
 
-[Download the complete submission package](https://github.com/AichaMbongo/explaindr-capstone/releases/latest), or follow the guide below to inspect individual files.
+## Why ExplainDR?
 
-| To understand or assess… | Open… |
+The project is motivated by challenges in Kenyan screening settings: limited access to specialist eye care, unreliable connectivity and difficulty assessing an AI prediction without supporting information.
+
+ExplainDR brings image analysis, visual explanations, screening information and local records into one workflow. It is intended to help trained healthcare workers review results while retaining responsibility for their own assessment. Its clinical usefulness and effect on patient outcomes still need evaluation.
+
+## What it does
+
+| Feature | How it works |
 | --- | --- |
-| The problem and proposed contribution | [Why this project](#why-this-project) |
-| What the prototype actually does | [Working prototype](#working-prototype) and [review workflow](#review-workflow) |
-| Models, training history, NLP experiments and limitations | [Model card](MODEL-CARD.md) |
-| Retinal datasets, provenance and preparation findings | [Retinal data card](DATA-CARD-SEVERITY.md) |
-| Question labels, development split, answers and sources | [Assistant data card](DATA-CARD-ASSISTANT.md) |
-| What passed and what remains unverified | [Verification report](VERIFICATION.md) |
-| Implementation code and notebooks | [Repository contents](#repository-contents) |
-| How to run the submitted version | [Run the demonstration](#run-the-demonstration) |
+| **Severity grading** | EfficientNet-B0 suggests one of five grades: No DR, Mild NPDR, Moderate NPDR, Severe NPDR or Proliferative DR. |
+| **Visual explanations** | Grad-CAM and LIME highlight regions that influenced the prediction. These highlights do not confirm lesions or prove that the grade is correct. |
+| **Screening knowledge assistant** | Supported questions are matched to fixed source-backed answers or authorised stored results. The answer library contains 51 research-enabled entries. |
+| **Traceable answers** | Stored-result answers identify the relevant screening, eye, assessment and revision, showing which information was used. |
+| **Local history** | Patient and eye records, model results and clinician notes can be saved and reopened. Patients do not need login accounts. |
+| **User roles** | Clinicians use the screening workflow; administrators manage application users. |
+| **Reports** | A local report view brings together the stored result, clinician assessment and model identity. |
 
-## Why this project
+The current application runs in a browser connected to a local Python service. After setup, the retinal checkpoint and answer collection are loaded from local files.
 
-The project addresses three connected challenges in the intended Kenyan screening setting: limited access to specialist eye care, unreliable connectivity and difficulty critically assessing an AI prediction without supporting information.
+## How it works
 
-ExplainDR's contribution is an integrated research prototype: a local severity-grading model, two visual explanation methods, an assistant that can explain supported concepts or read authorised stored results, and a workflow that preserves the clinician's separate assessment. The intended beneficiaries are people with diabetes; the application users are authorised healthcare workers and administrators. Patient outcomes and clinical benefits have not been measured.
+1. Sign in as a clinician and select or create a fictional patient record for the demonstration.
+2. Start a screening, select the eye and choose a local JPEG or PNG fundus image.
+3. Review the suggested grade alongside the original photograph, Grad-CAM and LIME views.
+4. Ask a supported question about a concept, explanation method or stored result.
+5. Record a separate assessment, notes and next steps.
+6. Reopen the screening history and report when needed.
 
-## Working prototype
+The assistant can provide supported information, ask for clarification or decline a request. It does not diagnose the image, identify lesions from a heatmap, prescribe treatment or decide whether an individual patient should be referred.
 
-| Capability | Implemented behaviour |
-| --- | --- |
-| **Five-grade severity prediction** | An EfficientNet-B0 checkpoint suggests No DR, Mild NPDR, Moderate NPDR, Severe NPDR or Proliferative DR from a fundus photograph. |
-| **Visual explanations** | Grad-CAM and LIME highlight regions influencing the model output. Highlights do not confirm lesions or prove the prediction is correct. |
-| **Screening knowledge assistant** | Conservative question matching returns fixed source-backed information or authorised stored fields. The current answer library contains 51 research-enabled entries. |
-| **Context and provenance** | Stored-result answers are bound to the selected screening, eye, assessment and revision, with record details showing what was used. |
-| **Local records and human review** | Clinicians retain patient/eye screening history and save their own assessment and notes separately from the model suggestion. Patients do not need accounts. |
-| **Account roles** | Clinicians access the screening workflow; administrators manage application users. |
-| **Reports** | A local report view shows the stored result, review and model identity. Browser Print / save PDF remains unverified; the separate legacy PDF endpoint generated a file during testing. |
+## The assistant and NLP research
 
-**The working assistant does not use Gemma to control answers.** Gemma/LoRA routing is a separate research experiment. The assistant does not perform diagnostic inference, interpret heatmaps as lesions, prescribe treatment or make patient-specific referral decisions.
+The working assistant uses conservative question matching, fixed answers and authorised record retrieval. It shows supporting sources or record details rather than generating new clinical advice.
 
-The tested version is a **locally served web application** on a Windows laptop. The older desktop installer is outside this verified snapshot. After dependency installation, the normal application loads the included retinal checkpoint and answer collection locally; the Gemma base model is not needed to run it.
+We also explored **Gemma 3 1B with LoRA** for routing questions into eight categories, alongside a TF-IDF/logistic-regression baseline. Those models were studied separately from the working assistant.
 
-## Review workflow
-
-1. Sign in as a clinician and select or create a fictional research patient record.
-2. Start a screening session, select the eye and choose a permitted local JPEG/PNG fundus image.
-3. Run analysis and review the suggested severity grade alongside the original image, Grad-CAM and LIME views.
-4. Ask a supported question. For example, ask for the right eye's stored prediction, a grade definition or an explanation-method description.
-5. Record a separate human assessment, notes and next steps.
-6. Reopen the saved history and report. The stored assessment retains its revision and model/checkpoint identity.
-
-The assistant returns a supported answer, asks for clarification or declines an unsupported request. For example, a request to prescribe treatment is refused.
-
-## Verification results
-
-The core local workflow passed on **2 December 2026** using a clean **Python 3.12.14** environment on Windows 11.
-
-| Check | Evidence |
-| --- | --- |
-| Real image analysis and explanations | One existing local fundus image ran through the actual checkpoint, Grad-CAM and LIME. The outputs were decoded and stored; predictions were not seeded or mocked. |
-| Assistant behaviour | A stored-result answer matched the selected eye's result, a supported definition returned sources, and a prescribing request was refused. |
-| Persistence | The exact result, checkpoint identity and fictional review notes survived stopping and restarting the service. |
-| Invalid input handling | An all-black image produced a failed assessment with no suggested grade, rather than “No DR.” |
-| Browser review | Sign-in, persisted dashboard counts, both explanation controls, stored-result Q&A and the report view were checked. |
-| Software regression checks | **41 tests passed**, including eye/revision binding, source checks, refusal behaviour and equivalent left/right-eye questions. |
-| Frontend build | The production build passed; the prebuilt local assets are included. |
-
-The test image took **25.83 seconds** at the API client, including explanation generation. This is one CPU observation, not a speed benchmark or a clinical-correctness result.
-
-**Connectivity scope:** external application socket connections and DNS were blocked, while loopback HTTP remained available. The computer's Wi-Fi and the browser were not physically disconnected. Installation still requires internet access. The browser's Print / save PDF action timed out and remains unverified.
-
-See [VERIFICATION.md](VERIFICATION.md), [the structured workflow result](evidence/offline-verification.json) and [the regression log](evidence/application-tests.txt) for details.
-
-## NLP research findings
-
-The eight-category Gemma 3 1B + LoRA routing study used **81 training questions**, **19 family-disjoint development questions** and **eight separate unscored controls**. A TF-IDF/logistic-regression baseline is also preserved in the pilot materials.
-
-| Router, same November 6 run | Development correct / 19 | Development macro-F1 |
+| Router | Development questions correct / 19 | Macro-F1 |
 | --- | ---: | ---: |
 | Original pilot | 7 | 0.334325 |
 | Eight-way control | 9 | 0.390476 |
 | Balanced eight-way | 8 | 0.354762 |
 
-The development questions were repeatedly inspected during research and are **not an independent final test**. Neither trained candidate was selected to control live answers. The prototype therefore retains its fixed-answer and authorised-record service. This separates routing experiments from the evidence and permissions needed to provide an answer.
+The study used 81 training questions, 19 development questions grouped separately by semantic family, and eight additional unscored controls. The development questions were repeatedly inspected, so these results are not an independent final evaluation. Neither trained candidate was selected to control live answers.
 
-Experiment plans, saved predictions, candidate adapters and error analysis are retained in [the Gemma research folder](experiments/gemma/). Read [the model card](MODEL-CARD.md) for configuration and interpretation.
+The [model card](MODEL-CARD.md) explains the configurations and findings. [Experiment files](experiments/gemma/) include the plans, saved predictions, adapters and error analysis. Gemma base weights are not required to run the application and are not included.
 
-## Data and evaluation boundaries
+## What we have tested
 
-- **Fresh APTOS preparation:** the official 3,662-image audit completed, but identical-image grade conflicts prevented acceptance of a final split. This pipeline did not train the packaged checkpoint. See [the audit findings](APTOS-AUDIT-FINDINGS.md).
-- **Historical retinal model:** the included notebook and saved scores are historical evidence. Checkpoint/partition lineage and prior test exposure remain unresolved; a fresh independent grading benchmark is not claimed.
-- **IDRiD:** the existing local copy and earlier experiments have provenance and overlap limitations. They do not establish completed independent external validation of this submission.
-- **Intended Kenyan setting:** the public development datasets were collected outside Kenya. Kenyan clinical performance, explanation usefulness and patient outcomes have not been established.
-- **Scope:** macular oedema assessment, autonomous diagnosis, treatment selection and patient-specific referral decisions are outside the prototype's remit. Heatmaps are not validated lesion annotations.
+The core workflow ran successfully on Windows 11 in a clean Python 3.12.14 environment, with the application's external network connections and DNS requests blocked.
 
-These limitations are documented in the [model card](MODEL-CARD.md), [retinal data card](DATA-CARD-SEVERITY.md) and [assistant data card](DATA-CARD-ASSISTANT.md). Software verification is separate from clinical validation.
+| Check | Result |
+| --- | --- |
+| Real image analysis | A local fundus image ran through the checkpoint and both explanation methods; the outputs were decoded and stored. |
+| Assistant responses | A stored answer matched the selected eye's result, a definition returned sources and a prescribing request was refused. |
+| Saved records | The exact result, checkpoint identity and fictional review notes survived restarting the service. |
+| Invalid input | An all-black image produced a failed assessment with no suggested grade. |
+| Browser workflow | Sign-in, dashboard counts, explanation controls, stored-result questions and the report view were checked. |
+| Software checks | **41 tests passed**, covering record binding, sources, refusals and left/right-eye question handling. |
+| Frontend build | The production build passed; local frontend assets are included. |
 
-## Run the demonstration
+The test image took **25.83 seconds**, including explanation generation. This is one CPU observation, not a speed benchmark or evidence that the predicted grade was clinically correct.
 
-Use **Python 3.12** and the tested dependency list. From this repository's root, run these Windows PowerShell commands:
+The test restricted application networking while allowing local HTTP; the computer and browser were not physically disconnected. The report view and separate PDF service worked, but the browser's **Print / save PDF** action timed out and remains unverified.
+
+See the [verification report](VERIFICATION.md), [workflow results](evidence/offline-verification.json) and [test log](evidence/application-tests.txt) for the methods and evidence.
+
+## Data and limitations
+
+The official **APTOS 2019** audit covered 3,662 images. Some identical images had conflicting grades, so a final split was not accepted. This fresh preparation work did not train the included checkpoint; see the [audit findings](APTOS-AUDIT-FINDINGS.md).
+
+The retinal checkpoint and earlier notebook results are historical work. Their training partitions, checkpoint lineage and prior test exposure still need reconciliation. The existing IDRiD copy also has provenance and overlap limitations. A new independent grading benchmark or completed external validation is not claimed.
+
+The development datasets were collected outside Kenya. Kenyan clinical performance, explanation usefulness and patient outcomes have not been established. Macular oedema assessment, autonomous diagnosis, treatment selection and patient-specific referral decisions remain outside scope.
+
+Further details are in the [model card](MODEL-CARD.md), [retinal data card](DATA-CARD-SEVERITY.md) and [assistant data card](DATA-CARD-ASSISTANT.md). Software checks do not replace clinical validation.
+
+## Getting started
+
+Use **Python 3.12**. From the project root, run these Windows PowerShell commands:
 
 ```powershell
 python -m venv .venv
@@ -116,28 +101,28 @@ python -m venv .venv
 .venv/Scripts/python.exe scripts/start_demo.py
 ```
 
-Open **http://127.0.0.1:8000**. The prebuilt frontend and retinal checkpoint are included.
+Installation requires internet access. The prebuilt frontend and retinal checkpoint are included. Open **http://127.0.0.1:8000** after starting the service.
 
-| Fictional demo role | Username | Password |
+| Demo account | Username | Password |
 | --- | --- | --- |
 | Clinician | `clinician` | `DemoClinician123!` |
 | Administrator | `admin` | `DemoAdmin123!` |
 
-These public demonstration credentials are created only for a new demo database. One empty fictional patient record is created, with **no seeded predictions**. Use fictional research records and a fundus image you have permission to use. Raw retinal datasets are not distributed in this repository.
+A new demo database contains these fictional accounts and one empty patient record, with no seeded predictions. Use fictional records and a fundus image you have permission to use. Raw retinal datasets are not included.
 
-Try the following supported questions during review:
+Try asking:
 
 - “What did the model predict for the right eye?”
 - “What does mild NPDR mean?”
 - “What does Grad-CAM show?”
 
-After a stored-result answer, ask “Which information from the screening result did you use to formulate your answer?” to inspect its record provenance.
+After a stored-result answer, ask “Which information from the screening result did you use to formulate your answer?” to see what it used.
 
-The service binds to the local computer. Demonstration records live under `.runtime/`, which is excluded from version control. Use `--data-dir` for another demonstration folder or `--port` for another local port. The earlier Python 3.14 library-loading failure was resolved for testing through a separate clean environment; the original environment and older installer were not repaired.
+Local records are stored under `.runtime/`, which is excluded from version control. Use `--data-dir` to choose another demonstration folder or `--port` to change the local port. This setup is the tested local web application; the older desktop installer was not retested.
 
-## Reproduce the checks
+## Running the checks
 
-With the environment above installed:
+With the environment installed:
 
 ```powershell
 .venv/Scripts/python.exe -B -m unittest discover -s app/tests -v
@@ -145,22 +130,22 @@ With the environment above installed:
 .venv/Scripts/python.exe -B scripts/verify_offline.py --image "C:/path/to/permitted-fundus-image.jpg"
 ```
 
-The final command starts the real application with external networking guarded, uses temporary fictional records and removes them afterwards. The image and generated image-containing PDF are not added to the submission. Saved-experiment verification recalculates retained predictions and checks hashes; it does not run new Gemma inference.
+The last command starts the application with external networking guarded, uses temporary fictional records and removes them afterwards. It does not add the image or generated image-containing PDF to the project. Saved-experiment verification checks existing predictions and hashes; it does not run new Gemma inference.
 
-To rebuild the frontend, use a Node.js version supported by Vite 8, then run `npm ci` and `npm run build` inside `app/frontend/`. Optional Gemma research requires separately authorised base-model access and additional dependencies; historical Colab scripts are not a one-command reproduction of every previous session.
+To rebuild the frontend, use a Node.js version supported by Vite 8, then run `npm ci` and `npm run build` inside `app/frontend/`. Gemma research requires separate base-model access and additional dependencies; see the experiment documentation.
 
-## Repository contents
+## Project files
 
-| Location | Contents |
+| Folder or file | Contents |
 | --- | --- |
-| [Model card](MODEL-CARD.md) · [Retinal data card](DATA-CARD-SEVERITY.md) · [Assistant data card](DATA-CARD-ASSISTANT.md) | Required submission documentation |
-| [Backend](app/backend/) · [Frontend](app/frontend/) | Selected current implementation |
-| [Model checkpoint](app/backend/models/weighted_best_model.pth) | Packaged historical EfficientNet-B0 weights |
-| [Notebooks](notebooks/) | Sanitised historical retinal training, fresh severity-data preparation and grouped Gemma pilot notebooks |
-| [Gemma experiments](experiments/gemma/) | Approved labels, frozen development partitions, saved results and candidate adapters |
-| [Evidence](evidence/) | Metadata-only audits, environment receipts, verification results and logs |
-| [Tests](app/tests/) · [Scripts](scripts/) | Regression checks, local launcher and verification routines |
-| [Figures](figures/) | User-supplied project overview and earlier development illustrations |
-| [Assembly notes](ASSEMBLY-NOTES.md) · [File manifest](FILE-MANIFEST.json) | Submission-specific changes and final file checksums |
+| [Backend](app/backend/) · [Frontend](app/frontend/) | Application code |
+| [Retinal checkpoint](app/backend/models/weighted_best_model.pth) | Historical EfficientNet-B0 weights used by the prototype |
+| [Notebooks](notebooks/) | Historical training, fresh data preparation and Gemma pilot work |
+| [NLP experiments](experiments/gemma/) | Labels, development partitions, results and candidate adapters |
+| [Evidence](evidence/) | Audits, environment details, verification results and logs |
+| [Tests](app/tests/) · [Scripts](scripts/) | Software checks, launcher and verification routines |
+| [Figures](figures/) | Project overview and development illustrations |
+| [Model card](MODEL-CARD.md) · [Retinal data card](DATA-CARD-SEVERITY.md) · [Assistant data card](DATA-CARD-ASSISTANT.md) | Methods, data and limitations |
+| [Assembly notes](ASSEMBLY-NOTES.md) · [File manifest](FILE-MANIFEST.json) | Package history and file checksums |
 
-Raw datasets, patient databases, private interviews, credentials, installed dependency folders, the older installer and Gemma base weights are excluded. [Third-party notices](NOTICE.txt) accompany the research adapters. [SOURCE_MANIFEST.json](SOURCE_MANIFEST.json) records imported source hashes; [FILE-MANIFEST.json](FILE-MANIFEST.json) records the final distributable files.
+Raw datasets, patient databases, private interviews, credentials, installed dependencies, the older installer and Gemma base weights are excluded. [Third-party notices](NOTICE.txt) accompany the research adapters. [SOURCE_MANIFEST.json](SOURCE_MANIFEST.json) records imported files; [FILE-MANIFEST.json](FILE-MANIFEST.json) records the packaged files.
