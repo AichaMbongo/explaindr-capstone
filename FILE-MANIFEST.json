@@ -18,8 +18,8 @@
     },
     {
       "path": "ASSEMBLY-NOTES.md",
-      "bytes": 3991,
-      "sha256": "0548afe446b7330c98626420cd64042b2e763befb968ab9316812a7e6822f53b"
+      "bytes": 4455,
+      "sha256": "32a271eed10b834cf15ff2fb58a57f6bb52f18ab48a3f63bd1bd0887796b4a2e"
     },
     {
       "path": "DATA-CARD-ASSISTANT.md",
@@ -43,8 +43,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 5798,
-      "sha256": "58429417c3e89b462183473ec9f9e9a3464c070fa485dc070b168024ebb3b138"
+      "bytes": 13915,
+      "sha256": "9bbfc450aa4fd29918f7d8fcc2c6e294110e3557625a712e603c0c54f896a599"
     },
     {
       "path": "SEVERITY-DATA-PREPARATION.md",
@@ -53,8 +53,8 @@
     },
     {
       "path": "SOURCE_MANIFEST.json",
-      "bytes": 23091,
-      "sha256": "a0c7a00fabe0e0797d07aa16112b371c38f5d3ef60a0a4335258e615048be140"
+      "bytes": 23322,
+      "sha256": "656b1e1d71f40b86d594b8fb5b782a25046a778f6fc25bebbc60e385ca21a7dd"
     },
     {
       "path": "VERIFICATION.md",
@@ -840,6 +840,11 @@
       "path": "experiments/gemma/initial_pilot/run_baseline.py",
       "bytes": 2937,
       "sha256": "c012e9430d3d2886cf997d8a01dea79151e36022e6c7aae22d1d2438d3c38f98"
+    },
+    {
+      "path": "figures/explaindr-overview.png",
+      "bytes": 2284295,
+      "sha256": "6d4d46f506280d19b8454c08419da8eb2176005a86ae198f9aa5ddbcc66ee797"
     },
     {
       "path": "figures/integrated_assistant_development.jpg",

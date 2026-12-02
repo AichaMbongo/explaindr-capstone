@@ -544,6 +544,11 @@
     {
       "path": "figures/integrated_assistant_development.jpg",
       "sha256": "bb2ce3c204a6f443c72e67efffd4a931391bb9f05422ca76f143572e6eafe099"
+    },
+    {
+      "path": "figures/explaindr-overview.png",
+      "sha256": "6d4d46f506280d19b8454c08419da8eb2176005a86ae198f9aa5ddbcc66ee797",
+      "source": "User-supplied infographic selected for README, 3 December 2026"
     }
   ]
 }
