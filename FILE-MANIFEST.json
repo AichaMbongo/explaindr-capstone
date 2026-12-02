@@ -2,6 +2,11 @@
   "snapshot_date": "2026-12-02",
   "files": [
     {
+      "path": ".gitattributes",
+      "bytes": 79,
+      "sha256": "a85d90467b8989104a9c16fb05a26ae55779699a3966426c66f3072170582037"
+    },
+    {
       "path": ".gitignore",
       "bytes": 139,
       "sha256": "982abf351240e4c5e3d1168408277cb0f0d09caa40f889fdd47fab910c745a37"
