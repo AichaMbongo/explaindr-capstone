@@ -6,7 +6,7 @@ Version 0.4, 2 December 2026. Original APTOS acquisition/audit completed; split 
 
 Research on image-level diabetic retinopathy severity grading with visual explanations, for a proposed offline screening-support prototype. Five ordered working labels: 0 no apparent DR, 1 mild NPDR, 2 moderate NPDR, 3 severe NPDR, 4 proliferative DR. Confirm terminology/mapping with the clinical adviser. Unreadable/unassessable images are a separate status, not grade 0. No new clinical labels are inferred from directory names or heatmaps.
 
-Project partners: Aicha Zindamoyen and Paul Kweyu. Clinical terminology/interpretation review is to be arranged with Dr. Alain Mbongo; no new review is claimed here. Data do not establish performance on Kenyan patients.
+Project partners: Aicha Zindamoyen and Dr. Vincent Mbandu. Clinical terminology/interpretation review is to be arranged with Dr. Alain Mbongo; no new review is claimed here. Data do not establish performance on Kenyan patients.
 
 ## Sources and roles
 

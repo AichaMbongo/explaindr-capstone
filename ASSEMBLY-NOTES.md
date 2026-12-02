@@ -4,6 +4,7 @@ Prepared 2 December 2026 from the existing local ExplainDR application, saved Ge
 
 ## Selection and changes
 
+- Team-credit correction, 2 December 2026: Aicha confirmed that her collaborator was Dr. Vincent Mbandu. Current README, model card and retinal data card name Aicha Zindamoyen and Dr. Vincent Mbandu. The earlier collaborator attribution was incorrect; no task commitments, affiliations or review approvals were transferred from that earlier attribution.
 - Selected application source, tests and retinal checkpoint were copied into `app/`. The source manifest records their imported hashes.
 - `app/backend/runtime_paths.py` gained an `EXPLAINDR_DATA_DIR` override so the demo and verification can use isolated writable folders. Its original default behaviour remains available. No inference, answer-library or source-hashed implementation file was changed.
 - `scripts/start_demo.py` launches the normal FastAPI app on loopback, enables its research assistant and creates public fictional accounts plus one empty fictional patient record only for a new demo database. No fake predictions are seeded.

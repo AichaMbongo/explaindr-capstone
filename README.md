@@ -4,7 +4,7 @@
 
 AI Research Foundations capstone — Kenya Cohort 1. Submission snapshot: 2 December 2026.
 
-**Team:** Aicha Zindamoyen and Paul Kweyu, Teaching Assistant, Strathmore University.
+**Team:** Aicha Zindamoyen and Dr. Vincent Mbandu.
 
 ExplainDR explores local retinal-image analysis for settings with unreliable internet. Clinicians can review a suggested DR severity grade, inspect Grad-CAM and LIME explanations, save their own assessment and ask a bounded assistant about supported concepts or stored outputs. The prototype is for research evaluation; clinical validation has not been conducted.
 

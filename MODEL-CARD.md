@@ -1,6 +1,6 @@
 # ExplainDR model card
 
-Submission snapshot: 2 December 2026. Authors: Aicha Zindamoyen and Paul Kweyu. Research prototype; no clinical validation or approval for patient care.
+Submission snapshot: 2 December 2026. Authors: Aicha Zindamoyen and Dr. Vincent Mbandu. Research prototype; no clinical validation or approval for patient care.
 
 ## What this system does
 

@@ -18,8 +18,8 @@
     },
     {
       "path": "ASSEMBLY-NOTES.md",
-      "bytes": 3637,
-      "sha256": "7efc64bff68c47e1a6f8d0fb1ba3018c3dbf395290e6b68169eae1b5e239f1f1"
+      "bytes": 3991,
+      "sha256": "0548afe446b7330c98626420cd64042b2e763befb968ab9316812a7e6822f53b"
     },
     {
       "path": "DATA-CARD-ASSISTANT.md",
@@ -28,13 +28,13 @@
     },
     {
       "path": "DATA-CARD-SEVERITY.md",
-      "bytes": 7920,
-      "sha256": "e0ec0b0de90877958a8b3773f292ac06c45c9301db1969df78bf30add7f7869e"
+      "bytes": 7992,
+      "sha256": "ca8762d403a8db2a91dec5f85cfad1f859ec46c2724b8af624f0ce3bcd97857d"
     },
     {
       "path": "MODEL-CARD.md",
-      "bytes": 7924,
-      "sha256": "572cb2432df80e2233af5b553664e31991b7da7770e5597d60838a3ccc6af88f"
+      "bytes": 7992,
+      "sha256": "ebb579e9bc75e56bd55aeaf19aea765af4d30bcb3d1fd3b31a9fd96ba7add25b"
     },
     {
       "path": "NOTICE.txt",
@@ -43,8 +43,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 5833,
-      "sha256": "6fdd9a1f953a6aa30c773ed37f740fd3f2d53b7ea267d150ab7016d006c28f4b"
+      "bytes": 5798,
+      "sha256": "58429417c3e89b462183473ec9f9e9a3464c070fa485dc070b168024ebb3b138"
     },
     {
       "path": "SEVERITY-DATA-PREPARATION.md",
