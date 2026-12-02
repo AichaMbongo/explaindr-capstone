@@ -1,0 +1,23 @@
+{
+  "training_fit_only": true,
+  "model_selected": false,
+  "live_app_changed": false,
+  "backup_verified": true,
+  "scores": {
+    "baseline": {
+      "correct": 43,
+      "total": 81,
+      "macro_f1": 0.49815126050420167
+    },
+    "full_label_control": {
+      "correct": 59,
+      "total": 81,
+      "macro_f1": 0.6887750990144608
+    },
+    "first_token_objective": {
+      "correct": 56,
+      "total": 81,
+      "macro_f1": 0.7070089955022488
+    }
+  }
+}

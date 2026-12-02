@@ -1,0 +1,34 @@
+{
+  "experiment": "category_objective_continuation_v1",
+  "prepared_date": "2026-11-04",
+  "script_sha256": "e3043d52ecf5f4d5636b851b3b76705ee8c75eb5068d893cc92bc8237260aa76",
+  "helper_sha256": "e2dd5d814f18f89560fc39a360606f4668db738a53a5da4863e178aa06adb46d",
+  "frozen_csv_sha256": "70f15249ea87eaf764ccccc0a686b4d0b6e3e180304a8bd68a52dbf2a88f85d0",
+  "arms": [
+    "full_label_control",
+    "first_token_objective"
+  ],
+  "start": "Each arm independently resets to the saved 3-epoch pilot adapter; neither starts from the other arm. This is continuation, not training from scratch.",
+  "shared_settings": {
+    "extra_epochs": 3,
+    "learning_rate": 0.0002,
+    "seed": 42,
+    "batch_size": 1,
+    "gradient_accumulation_steps": 4,
+    "expected_steps": 63,
+    "bf16": true,
+    "fp16": false,
+    "optimizer": "adamw_torch",
+    "questions": 81
+  },
+  "primary_decoder": "argmax over the eight distinct first-label-token logits, identical for all arms and baseline; no free-text generation",
+  "primary_measure": "training category accuracy, with macro-F1 and per-category results",
+  "validation_questions_run": 0,
+  "final_questions_run": 0,
+  "model_selection": false,
+  "live_app_changes": false,
+  "interpretation": "One-seed development smoke experiment. Improved training fit cannot establish generalisation or that the objective alone caused a generalisable benefit. Additional training is controlled by the matched full-label arm. No interim score-based stopping or hyperparameter search.",
+  "backup": "Save separate adapters and decoder metadata for each arm; restore original pilot in memory in finally; verify disk hashes.",
+  "previous_script_sha256": "2befb86c4459f52a068c35c66008e3c8e70ebe56eeb3d4fd80e1821d430766a4",
+  "pre_training_amendment": "Added loaded-library version checks, runtime metadata and helper hash verification after fresh-session prerequisite failure. No training started; objectives and settings unchanged."
+}

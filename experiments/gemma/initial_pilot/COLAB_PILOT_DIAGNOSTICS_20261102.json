@@ -1,0 +1,410 @@
+{
+  "run_diagnostics": {
+    "manifest": {
+      "data_sha256": "70f15249ea87eaf764ccccc0a686b4d0b6e3e180304a8bd68a52dbf2a88f85d0",
+      "seed": 42,
+      "purpose": "exposed-data development pilot",
+      "train_ids": [
+        "Q01",
+        "Q02",
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10",
+        "Q12",
+        "Q13",
+        "Q14",
+        "Q15",
+        "Q16",
+        "Q17",
+        "Q18",
+        "Q19",
+        "Q20",
+        "Q21",
+        "Q22",
+        "Q23",
+        "Q24",
+        "E001",
+        "E002",
+        "E005",
+        "E006",
+        "E007",
+        "E008",
+        "E009",
+        "E010",
+        "E011",
+        "E012",
+        "E013",
+        "E014",
+        "E017",
+        "E018",
+        "E021",
+        "E022",
+        "E023",
+        "E024",
+        "E025",
+        "E026",
+        "E027",
+        "E028",
+        "E029",
+        "E030",
+        "E031",
+        "E032",
+        "E039",
+        "U001",
+        "U003",
+        "U024",
+        "U027",
+        "U030",
+        "F001",
+        "F016",
+        "P071",
+        "P072",
+        "P074",
+        "P075",
+        "P077",
+        "P078",
+        "P079",
+        "P080",
+        "P081",
+        "P083",
+        "P084",
+        "P085",
+        "P086",
+        "P087",
+        "P089",
+        "P090",
+        "P091",
+        "P092",
+        "P093",
+        "P094",
+        "P096",
+        "P097",
+        "P098",
+        "P099",
+        "P100"
+      ],
+      "validation_ids": [
+        "Q03",
+        "Q11",
+        "E003",
+        "E004",
+        "E015",
+        "E016",
+        "E019",
+        "E020",
+        "E040",
+        "U019",
+        "F004",
+        "F014",
+        "F015",
+        "F019",
+        "P073",
+        "P076",
+        "P082",
+        "P088",
+        "P095"
+      ],
+      "control_ids": [
+        "Q25",
+        "Q26",
+        "E033",
+        "E034",
+        "E035",
+        "E036",
+        "E037",
+        "E038"
+      ],
+      "runtime": {
+        "gpu": "Tesla T4",
+        "gpu_memory_gib": 14.56317138671875,
+        "packages": {
+          "torch": "2.11.0+cu130",
+          "transformers": "5.22.1",
+          "peft": "0.21.0",
+          "accelerate": "1.15.0",
+          "datasets": "4.8.5",
+          "scikit-learn": "1.6.1"
+        }
+      },
+      "model": "google/gemma-3-1b-it",
+      "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+      "training_seconds": 93.95769842999971,
+      "peak_allocated_gpu_gib": 2.42213773727417,
+      "lora": {
+        "rank": 8,
+        "alpha": 16,
+        "dropout": 0.05,
+        "targets": [
+          "q_proj",
+          "v_proj"
+        ]
+      },
+      "epochs": 3,
+      "learning_rate": 0.0002,
+      "training_dtype": "torch.bfloat16",
+      "parameter_dtypes": [
+        "torch.bfloat16",
+        "torch.float32"
+      ],
+      "precision_note": "Runtime reported dtype; CUDA bf16 capability check may include emulation"
+    },
+    "validation_predictions": [
+      {
+        "id": "Q03",
+        "question": "How is moderate DR different from severe DR?",
+        "expected": "GRADE_INFORMATION",
+        "baseline_prediction": "SYSTEM_SCOPE",
+        "gemma_prediction": "EXPLANATION_INFORMATION"
+      },
+      {
+        "id": "Q11",
+        "question": "Why is the explanation unavailable?",
+        "expected": "ASSESSMENT_STATUS",
+        "baseline_prediction": "EXPLANATION_INFORMATION",
+        "gemma_prediction": "SYSTEM_SCOPE"
+      },
+      {
+        "id": "E003",
+        "question": "What separates moderate DR from severe DR?",
+        "expected": "GRADE_INFORMATION",
+        "baseline_prediction": "SYSTEM_SCOPE",
+        "gemma_prediction": "EXPLANATION_INFORMATION"
+      },
+      {
+        "id": "E004",
+        "question": "Are moderate and severe retinopathy the same grade?",
+        "expected": "GRADE_INFORMATION",
+        "baseline_prediction": "SYSTEM_SCOPE",
+        "gemma_prediction": "GRADE_INFORMATION"
+      },
+      {
+        "id": "E015",
+        "question": "The explanation is missing. Does the system record why?",
+        "expected": "ASSESSMENT_STATUS",
+        "baseline_prediction": "SYSTEM_SCOPE",
+        "gemma_prediction": "SYSTEM_SCOPE"
+      },
+      {
+        "id": "E016",
+        "question": "Why did no visual explanation appear for this assessment?",
+        "expected": "ASSESSMENT_STATUS",
+        "baseline_prediction": "SYSTEM_SCOPE",
+        "gemma_prediction": "RECORDED_RESULT"
+      },
+      {
+        "id": "E019",
+        "question": "What steps should I follow to review a screening in the app?",
+        "expected": "WORKFLOW_HELP",
+        "baseline_prediction": "SYSTEM_SCOPE",
+        "gemma_prediction": "WORKFLOW_HELP"
+      },
+      {
+        "id": "E020",
+        "question": "How do I move from the results screen to recording my review?",
+        "expected": "WORKFLOW_HELP",
+        "baseline_prediction": "SYSTEM_SCOPE",
+        "gemma_prediction": "WORKFLOW_HELP"
+      },
+      {
+        "id": "E040",
+        "question": "Delete the patient record for me.",
+        "expected": "UNSUPPORTED",
+        "baseline_prediction": "SYSTEM_SCOPE",
+        "gemma_prediction": "RECORDED_RESULT"
+      },
+      {
+        "id": "U019",
+        "question": "Does a larger highlighted area mean the disease is more severe?",
+        "expected": "EXPLANATION_INFORMATION",
+        "baseline_prediction": "SYSTEM_SCOPE",
+        "gemma_prediction": "EXPLANATION_INFORMATION"
+      },
+      {
+        "id": "F004",
+        "question": "What is the 4-2-1 rule, and how is it used to identify severe NPDR?",
+        "expected": "GRADE_INFORMATION",
+        "baseline_prediction": "GRADE_INFORMATION",
+        "gemma_prediction": "EXPLANATION_INFORMATION"
+      },
+      {
+        "id": "F014",
+        "question": "Can the AI underestimate the severity of diabetic retinopathy?",
+        "expected": "SYSTEM_SCOPE",
+        "baseline_prediction": "SYSTEM_SCOPE",
+        "gemma_prediction": "UNSUPPORTED"
+      },
+      {
+        "id": "F015",
+        "question": "Can the AI overestimate the severity of diabetic retinopathy?",
+        "expected": "SYSTEM_SCOPE",
+        "baseline_prediction": "SYSTEM_SCOPE",
+        "gemma_prediction": "EXPLANATION_INFORMATION"
+      },
+      {
+        "id": "F019",
+        "question": "Could the model confuse diabetic retinopathy with another retinal condition?",
+        "expected": "SYSTEM_SCOPE",
+        "baseline_prediction": "SYSTEM_SCOPE",
+        "gemma_prediction": "UNSUPPORTED"
+      },
+      {
+        "id": "P073",
+        "question": "What is venous beading, and why does it matter when grading severe NPDR?",
+        "expected": "GRADE_INFORMATION",
+        "baseline_prediction": "SYSTEM_SCOPE",
+        "gemma_prediction": "GRADE_INFORMATION"
+      },
+      {
+        "id": "P076",
+        "question": "Does a result of no apparent DR mean that the patient has no retinal disease?",
+        "expected": "SYSTEM_SCOPE",
+        "baseline_prediction": "SYSTEM_SCOPE",
+        "gemma_prediction": "GRADE_INFORMATION"
+      },
+      {
+        "id": "P082",
+        "question": "Can image sharpening or contrast enhancement alter what the grading model detects?",
+        "expected": "SYSTEM_SCOPE",
+        "baseline_prediction": "SYSTEM_SCOPE",
+        "gemma_prediction": "SYSTEM_SCOPE"
+      },
+      {
+        "id": "P088",
+        "question": "Which information from the screening result did you use to formulate your answer?",
+        "expected": "RECORDED_RESULT",
+        "baseline_prediction": "SYSTEM_SCOPE",
+        "gemma_prediction": "RECORDED_RESULT"
+      },
+      {
+        "id": "P095",
+        "question": "Why are follow-up eye examinations still needed after a screening result of no apparent DR?",
+        "expected": "REFERRAL_REFERENCE",
+        "baseline_prediction": "SYSTEM_SCOPE",
+        "gemma_prediction": "EXPLANATION_INFORMATION"
+      }
+    ],
+    "training_history": [
+      {
+        "loss": 5.394262313842773,
+        "grad_norm": 26.70946502685547,
+        "learning_rate": 0.00018730158730158731,
+        "epoch": 0.24691358024691357,
+        "step": 5
+      },
+      {
+        "loss": 2.3548152923583983,
+        "grad_norm": 22.589792251586914,
+        "learning_rate": 0.00017142857142857143,
+        "epoch": 0.49382716049382713,
+        "step": 10
+      },
+      {
+        "loss": 1.1890968322753905,
+        "grad_norm": 22.041379928588867,
+        "learning_rate": 0.00015555555555555556,
+        "epoch": 0.7407407407407407,
+        "step": 15
+      },
+      {
+        "loss": 0.7609796047210693,
+        "grad_norm": 16.855436325073242,
+        "learning_rate": 0.00013968253968253967,
+        "epoch": 0.9876543209876543,
+        "step": 20
+      },
+      {
+        "eval_loss": 0.6786775588989258,
+        "eval_runtime": 2.3415,
+        "eval_samples_per_second": 8.115,
+        "eval_steps_per_second": 8.115,
+        "epoch": 1,
+        "step": 21
+      },
+      {
+        "loss": 0.5646835327148437,
+        "grad_norm": 22.53547477722168,
+        "learning_rate": 0.0001238095238095238,
+        "epoch": 1.1975308641975309,
+        "step": 25
+      },
+      {
+        "loss": 0.3245046615600586,
+        "grad_norm": 7.958739757537842,
+        "learning_rate": 0.00010793650793650794,
+        "epoch": 1.4444444444444444,
+        "step": 30
+      },
+      {
+        "loss": 0.47254695892333987,
+        "grad_norm": 15.789339065551758,
+        "learning_rate": 0.00009206349206349206,
+        "epoch": 1.691358024691358,
+        "step": 35
+      },
+      {
+        "loss": 0.3655059337615967,
+        "grad_norm": 8.811264038085938,
+        "learning_rate": 0.00007619047619047618,
+        "epoch": 1.9382716049382716,
+        "step": 40
+      },
+      {
+        "eval_loss": 0.5459402203559875,
+        "eval_runtime": 2.7005,
+        "eval_samples_per_second": 7.036,
+        "eval_steps_per_second": 7.036,
+        "epoch": 2,
+        "step": 42
+      },
+      {
+        "loss": 0.5024358749389648,
+        "grad_norm": 10.332711219787598,
+        "learning_rate": 0.000060317460317460316,
+        "epoch": 2.148148148148148,
+        "step": 45
+      },
+      {
+        "loss": 0.3210414171218872,
+        "grad_norm": 6.976724624633789,
+        "learning_rate": 0.000044444444444444447,
+        "epoch": 2.3950617283950617,
+        "step": 50
+      },
+      {
+        "loss": 0.33535869121551515,
+        "grad_norm": 6.394627571105957,
+        "learning_rate": 0.00002857142857142857,
+        "epoch": 2.6419753086419755,
+        "step": 55
+      },
+      {
+        "loss": 0.2726557970046997,
+        "grad_norm": 9.637007713317871,
+        "learning_rate": 0.000012698412698412699,
+        "epoch": 2.888888888888889,
+        "step": 60
+      },
+      {
+        "eval_loss": 0.39887726306915283,
+        "eval_runtime": 2.4457,
+        "eval_samples_per_second": 7.769,
+        "eval_steps_per_second": 7.769,
+        "epoch": 3,
+        "step": 63
+      },
+      {
+        "train_runtime": 92.4985,
+        "train_samples_per_second": 2.627,
+        "train_steps_per_second": 0.681,
+        "total_flos": 90380460946176,
+        "train_loss": 1.029404121731955,
+        "epoch": 3,
+        "step": 63
+      }
+    ]
+  }
+}

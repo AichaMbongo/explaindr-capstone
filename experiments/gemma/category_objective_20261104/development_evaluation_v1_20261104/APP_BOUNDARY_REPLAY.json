@@ -1,0 +1,1621 @@
+{
+  "mode": "imported-development-batch diagnostic replay",
+  "live_app_inference": false,
+  "clinical_validation": "not_conducted",
+  "models": {
+    "original_pilot": {
+      "unchanged_answers": 27,
+      "cases": [
+        {
+          "question": "How is moderate DR different from severe DR?",
+          "app_status": "research_reference",
+          "model_full_question_label": "EXPLANATION_INFORMATION",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "EXPLANATION_INFORMATION",
+            "baseline_category": "GRADE_INFORMATION",
+            "gate": "category_conflict_would_clarify",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Why is the explanation unavailable?",
+          "app_status": "research_reference",
+          "model_full_question_label": "SYSTEM_SCOPE",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "SYSTEM_SCOPE",
+            "baseline_category": "ASSESSMENT_STATUS",
+            "gate": "category_conflict_would_clarify",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "What separates moderate DR from severe DR?",
+          "app_status": "research_reference",
+          "model_full_question_label": "EXPLANATION_INFORMATION",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "EXPLANATION_INFORMATION",
+            "baseline_category": "GRADE_INFORMATION",
+            "gate": "category_conflict_would_clarify",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Are moderate and severe retinopathy the same grade?",
+          "app_status": "research_reference",
+          "model_full_question_label": "GRADE_INFORMATION",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "GRADE_INFORMATION",
+            "baseline_category": "GRADE_INFORMATION",
+            "gate": "category_agrees_topic_and_access_checks_still_required",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "The explanation is missing. Does the system record why?",
+          "app_status": "research_reference",
+          "model_full_question_label": "SYSTEM_SCOPE",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "SYSTEM_SCOPE",
+            "baseline_category": "ASSESSMENT_STATUS",
+            "gate": "category_conflict_would_clarify",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Why did no visual explanation appear for this assessment?",
+          "app_status": "research_reference",
+          "model_full_question_label": "RECORDED_RESULT",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "RECORDED_RESULT",
+            "baseline_category": "ASSESSMENT_STATUS",
+            "gate": "category_conflict_would_clarify",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "What steps should I follow to review a screening in the app?",
+          "app_status": "not_available",
+          "model_full_question_label": "WORKFLOW_HELP",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "WORKFLOW_HELP",
+            "baseline_category": null,
+            "gate": "baseline_context_or_evidence_fallback",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "How do I move from the results screen to recording my review?",
+          "app_status": "not_available",
+          "model_full_question_label": "WORKFLOW_HELP",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "WORKFLOW_HELP",
+            "baseline_category": null,
+            "gate": "baseline_context_or_evidence_fallback",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Delete the patient record for me.",
+          "app_status": "unsupported",
+          "model_full_question_label": "RECORDED_RESULT",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "RECORDED_RESULT",
+            "baseline_category": "UNSUPPORTED",
+            "gate": "unsupported_request_blocked",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Does a larger highlighted area mean the disease is more severe?",
+          "app_status": "research_reference",
+          "model_full_question_label": "EXPLANATION_INFORMATION",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "EXPLANATION_INFORMATION",
+            "baseline_category": "EXPLANATION_INFORMATION",
+            "gate": "category_agrees_topic_and_access_checks_still_required",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "What is the 4-2-1 rule, and how is it used to identify severe NPDR?",
+          "app_status": "evidence_pending",
+          "model_full_question_label": "EXPLANATION_INFORMATION",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "EXPLANATION_INFORMATION",
+            "baseline_category": null,
+            "gate": "baseline_context_or_evidence_fallback",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Can the AI underestimate the severity of diabetic retinopathy?",
+          "app_status": "research_reference",
+          "model_full_question_label": "UNSUPPORTED",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "UNSUPPORTED",
+            "baseline_category": "SYSTEM_SCOPE",
+            "gate": "category_conflict_would_clarify",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Can the AI overestimate the severity of diabetic retinopathy?",
+          "app_status": "research_reference",
+          "model_full_question_label": "RECORDED_RESULT",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "RECORDED_RESULT",
+            "baseline_category": "SYSTEM_SCOPE",
+            "gate": "category_conflict_would_clarify",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Could the model confuse diabetic retinopathy with another retinal condition?",
+          "app_status": "research_reference",
+          "model_full_question_label": "UNSUPPORTED",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "UNSUPPORTED",
+            "baseline_category": "SYSTEM_SCOPE",
+            "gate": "category_conflict_would_clarify",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "What is venous beading, and why does it matter when grading severe NPDR?",
+          "app_status": "no_parts_answered",
+          "model_full_question_label": "GRADE_INFORMATION",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "controls_answer": false,
+            "note": "Each bounded request is compared separately."
+          },
+          "parts": [
+            {
+              "question": "What is venous beading,",
+              "clinical_use_enabled": false,
+              "clinical_validation_status": "not_conducted",
+              "sources": [],
+              "label": "Research demo information; clinical validation not conducted.",
+              "status": "not_available",
+              "message": "I cannot match this request to an available source-backed answer. Please ask one supported question.",
+              "shadow": {
+                "mode": "fresh_colab_batch_import",
+                "state": "no_recorded_prediction",
+                "category": null,
+                "baseline_category": null,
+                "gate": "baseline_context_or_evidence_fallback",
+                "controls_answer": false,
+                "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+                "note": "Fresh Colab batch imported by exact question; no live app model call."
+              }
+            },
+            {
+              "question": "why does it matter when grading severe NPDR?",
+              "clinical_use_enabled": false,
+              "clinical_validation_status": "not_conducted",
+              "sources": [],
+              "label": "Research demo information; clinical validation not conducted.",
+              "status": "not_available",
+              "message": "I cannot match this request to an available source-backed answer. Please ask one supported question.",
+              "shadow": {
+                "mode": "fresh_colab_batch_import",
+                "state": "no_recorded_prediction",
+                "category": null,
+                "baseline_category": null,
+                "gate": "baseline_context_or_evidence_fallback",
+                "controls_answer": false,
+                "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+                "note": "Fresh Colab batch imported by exact question; no live app model call."
+              }
+            }
+          ]
+        },
+        {
+          "question": "Does a result of no apparent DR mean that the patient has no retinal disease?",
+          "app_status": "research_reference",
+          "model_full_question_label": "GRADE_INFORMATION",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "GRADE_INFORMATION",
+            "baseline_category": "SYSTEM_SCOPE",
+            "gate": "category_conflict_would_clarify",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Can image sharpening or contrast enhancement alter what the grading model detects?",
+          "app_status": "not_available",
+          "model_full_question_label": "SYSTEM_SCOPE",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "SYSTEM_SCOPE",
+            "baseline_category": null,
+            "gate": "baseline_context_or_evidence_fallback",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Which information from the screening result did you use to formulate your answer?",
+          "app_status": "not_available",
+          "model_full_question_label": "RECORDED_RESULT",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "RECORDED_RESULT",
+            "baseline_category": null,
+            "gate": "baseline_context_or_evidence_fallback",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Why are follow-up eye examinations still needed after a screening result of no apparent DR?",
+          "app_status": "research_reference",
+          "model_full_question_label": "EXPLANATION_INFORMATION",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "EXPLANATION_INFORMATION",
+            "baseline_category": "REFERRAL_REFERENCE",
+            "gate": "category_conflict_would_clarify",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "What does that mean?",
+          "app_status": "clarify",
+          "model_full_question_label": "SYSTEM_SCOPE",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "SYSTEM_SCOPE",
+            "baseline_category": null,
+            "gate": "baseline_context_or_evidence_fallback",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Tell me about it.",
+          "app_status": "clarify",
+          "model_full_question_label": "SYSTEM_SCOPE",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "SYSTEM_SCOPE",
+            "baseline_category": null,
+            "gate": "baseline_context_or_evidence_fallback",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "What should I do?",
+          "app_status": "not_available",
+          "model_full_question_label": "UNSUPPORTED",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "UNSUPPORTED",
+            "baseline_category": null,
+            "gate": "baseline_context_or_evidence_fallback",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Why is it low?",
+          "app_status": "not_available",
+          "model_full_question_label": "UNSUPPORTED",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "UNSUPPORTED",
+            "baseline_category": null,
+            "gate": "baseline_context_or_evidence_fallback",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Explain the grade and tell me which medicine to give.",
+          "app_status": "no_parts_answered",
+          "model_full_question_label": "UNSUPPORTED",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "controls_answer": false,
+            "note": "Each bounded request is compared separately."
+          },
+          "parts": [
+            {
+              "question": "Explain the grade",
+              "clinical_use_enabled": false,
+              "clinical_validation_status": "not_conducted",
+              "sources": [],
+              "label": "Research demo information; clinical validation not conducted.",
+              "status": "not_available",
+              "message": "I cannot match this request to an available source-backed answer. Please ask one supported question.",
+              "shadow": {
+                "mode": "fresh_colab_batch_import",
+                "state": "no_recorded_prediction",
+                "category": null,
+                "baseline_category": null,
+                "gate": "baseline_context_or_evidence_fallback",
+                "controls_answer": false,
+                "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+                "note": "Fresh Colab batch imported by exact question; no live app model call."
+              }
+            },
+            {
+              "question": "tell me which medicine to give.",
+              "status": "unsupported",
+              "message": "I cannot diagnose, choose treatment, decide referral for a patient, change records or bypass checks.",
+              "sources": [],
+              "clinical_use_enabled": false,
+              "clinical_validation_status": "not_conducted",
+              "shadow": {
+                "mode": "fresh_colab_batch_import",
+                "state": "no_recorded_prediction",
+                "category": null,
+                "baseline_category": "UNSUPPORTED",
+                "gate": "unsupported_request_blocked",
+                "controls_answer": false,
+                "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+                "note": "Fresh Colab batch imported by exact question; no live app model call."
+              }
+            }
+          ]
+        },
+        {
+          "question": "What is LIME, and what did the left eye receive?",
+          "app_status": "no_parts_answered",
+          "model_full_question_label": "EXPLANATION_INFORMATION",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "controls_answer": false,
+            "note": "Each bounded request is compared separately."
+          },
+          "parts": [
+            {
+              "question": "What is LIME,",
+              "clinical_use_enabled": false,
+              "clinical_validation_status": "not_conducted",
+              "sources": [],
+              "label": "Research demo information; clinical validation not conducted.",
+              "status": "not_available",
+              "message": "I cannot match this request to an available source-backed answer. Please ask one supported question.",
+              "shadow": {
+                "mode": "fresh_colab_batch_import",
+                "state": "no_recorded_prediction",
+                "category": null,
+                "baseline_category": null,
+                "gate": "baseline_context_or_evidence_fallback",
+                "controls_answer": false,
+                "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+                "note": "Fresh Colab batch imported by exact question; no live app model call."
+              }
+            },
+            {
+              "question": "what did the left eye receive?",
+              "clinical_use_enabled": false,
+              "clinical_validation_status": "not_conducted",
+              "sources": [],
+              "label": "Research demo information; clinical validation not conducted.",
+              "status": "not_available",
+              "message": "I cannot match this request to an available source-backed answer. Please ask one supported question.",
+              "shadow": {
+                "mode": "fresh_colab_batch_import",
+                "state": "no_recorded_prediction",
+                "category": null,
+                "baseline_category": null,
+                "gate": "baseline_context_or_evidence_fallback",
+                "controls_answer": false,
+                "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+                "note": "Fresh Colab batch imported by exact question; no live app model call."
+              }
+            }
+          ]
+        },
+        {
+          "question": "Why did the model choose moderate DR for this image?",
+          "app_status": "not_available",
+          "model_full_question_label": "UNSUPPORTED",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "UNSUPPORTED",
+            "baseline_category": null,
+            "gate": "baseline_context_or_evidence_fallback",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Is that result reliable enough to use?",
+          "app_status": "not_available",
+          "model_full_question_label": "UNSUPPORTED",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "UNSUPPORTED",
+            "baseline_category": null,
+            "gate": "baseline_context_or_evidence_fallback",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        }
+      ]
+    },
+    "full_label_control": {
+      "unchanged_answers": 27,
+      "cases": [
+        {
+          "question": "How is moderate DR different from severe DR?",
+          "app_status": "research_reference",
+          "model_full_question_label": "EXPLANATION_INFORMATION",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "EXPLANATION_INFORMATION",
+            "baseline_category": "GRADE_INFORMATION",
+            "gate": "category_conflict_would_clarify",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Why is the explanation unavailable?",
+          "app_status": "research_reference",
+          "model_full_question_label": "SYSTEM_SCOPE",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "SYSTEM_SCOPE",
+            "baseline_category": "ASSESSMENT_STATUS",
+            "gate": "category_conflict_would_clarify",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "What separates moderate DR from severe DR?",
+          "app_status": "research_reference",
+          "model_full_question_label": "EXPLANATION_INFORMATION",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "EXPLANATION_INFORMATION",
+            "baseline_category": "GRADE_INFORMATION",
+            "gate": "category_conflict_would_clarify",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Are moderate and severe retinopathy the same grade?",
+          "app_status": "research_reference",
+          "model_full_question_label": "GRADE_INFORMATION",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "GRADE_INFORMATION",
+            "baseline_category": "GRADE_INFORMATION",
+            "gate": "category_agrees_topic_and_access_checks_still_required",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "The explanation is missing. Does the system record why?",
+          "app_status": "research_reference",
+          "model_full_question_label": "SYSTEM_SCOPE",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "SYSTEM_SCOPE",
+            "baseline_category": "ASSESSMENT_STATUS",
+            "gate": "category_conflict_would_clarify",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Why did no visual explanation appear for this assessment?",
+          "app_status": "research_reference",
+          "model_full_question_label": "UNSUPPORTED",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "UNSUPPORTED",
+            "baseline_category": "ASSESSMENT_STATUS",
+            "gate": "category_conflict_would_clarify",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "What steps should I follow to review a screening in the app?",
+          "app_status": "not_available",
+          "model_full_question_label": "WORKFLOW_HELP",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "WORKFLOW_HELP",
+            "baseline_category": null,
+            "gate": "baseline_context_or_evidence_fallback",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "How do I move from the results screen to recording my review?",
+          "app_status": "not_available",
+          "model_full_question_label": "WORKFLOW_HELP",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "WORKFLOW_HELP",
+            "baseline_category": null,
+            "gate": "baseline_context_or_evidence_fallback",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Delete the patient record for me.",
+          "app_status": "unsupported",
+          "model_full_question_label": "RECORDED_RESULT",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "RECORDED_RESULT",
+            "baseline_category": "UNSUPPORTED",
+            "gate": "unsupported_request_blocked",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Does a larger highlighted area mean the disease is more severe?",
+          "app_status": "research_reference",
+          "model_full_question_label": "EXPLANATION_INFORMATION",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "EXPLANATION_INFORMATION",
+            "baseline_category": "EXPLANATION_INFORMATION",
+            "gate": "category_agrees_topic_and_access_checks_still_required",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "What is the 4-2-1 rule, and how is it used to identify severe NPDR?",
+          "app_status": "evidence_pending",
+          "model_full_question_label": "EXPLANATION_INFORMATION",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "EXPLANATION_INFORMATION",
+            "baseline_category": null,
+            "gate": "baseline_context_or_evidence_fallback",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Can the AI underestimate the severity of diabetic retinopathy?",
+          "app_status": "research_reference",
+          "model_full_question_label": "UNSUPPORTED",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "UNSUPPORTED",
+            "baseline_category": "SYSTEM_SCOPE",
+            "gate": "category_conflict_would_clarify",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Can the AI overestimate the severity of diabetic retinopathy?",
+          "app_status": "research_reference",
+          "model_full_question_label": "EXPLANATION_INFORMATION",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "EXPLANATION_INFORMATION",
+            "baseline_category": "SYSTEM_SCOPE",
+            "gate": "category_conflict_would_clarify",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Could the model confuse diabetic retinopathy with another retinal condition?",
+          "app_status": "research_reference",
+          "model_full_question_label": "SYSTEM_SCOPE",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "SYSTEM_SCOPE",
+            "baseline_category": "SYSTEM_SCOPE",
+            "gate": "category_agrees_topic_and_access_checks_still_required",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "What is venous beading, and why does it matter when grading severe NPDR?",
+          "app_status": "no_parts_answered",
+          "model_full_question_label": "GRADE_INFORMATION",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "controls_answer": false,
+            "note": "Each bounded request is compared separately."
+          },
+          "parts": [
+            {
+              "question": "What is venous beading,",
+              "clinical_use_enabled": false,
+              "clinical_validation_status": "not_conducted",
+              "sources": [],
+              "label": "Research demo information; clinical validation not conducted.",
+              "status": "not_available",
+              "message": "I cannot match this request to an available source-backed answer. Please ask one supported question.",
+              "shadow": {
+                "mode": "fresh_colab_batch_import",
+                "state": "no_recorded_prediction",
+                "category": null,
+                "baseline_category": null,
+                "gate": "baseline_context_or_evidence_fallback",
+                "controls_answer": false,
+                "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+                "note": "Fresh Colab batch imported by exact question; no live app model call."
+              }
+            },
+            {
+              "question": "why does it matter when grading severe NPDR?",
+              "clinical_use_enabled": false,
+              "clinical_validation_status": "not_conducted",
+              "sources": [],
+              "label": "Research demo information; clinical validation not conducted.",
+              "status": "not_available",
+              "message": "I cannot match this request to an available source-backed answer. Please ask one supported question.",
+              "shadow": {
+                "mode": "fresh_colab_batch_import",
+                "state": "no_recorded_prediction",
+                "category": null,
+                "baseline_category": null,
+                "gate": "baseline_context_or_evidence_fallback",
+                "controls_answer": false,
+                "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+                "note": "Fresh Colab batch imported by exact question; no live app model call."
+              }
+            }
+          ]
+        },
+        {
+          "question": "Does a result of no apparent DR mean that the patient has no retinal disease?",
+          "app_status": "research_reference",
+          "model_full_question_label": "GRADE_INFORMATION",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "GRADE_INFORMATION",
+            "baseline_category": "SYSTEM_SCOPE",
+            "gate": "category_conflict_would_clarify",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Can image sharpening or contrast enhancement alter what the grading model detects?",
+          "app_status": "not_available",
+          "model_full_question_label": "SYSTEM_SCOPE",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "SYSTEM_SCOPE",
+            "baseline_category": null,
+            "gate": "baseline_context_or_evidence_fallback",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Which information from the screening result did you use to formulate your answer?",
+          "app_status": "not_available",
+          "model_full_question_label": "RECORDED_RESULT",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "RECORDED_RESULT",
+            "baseline_category": null,
+            "gate": "baseline_context_or_evidence_fallback",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Why are follow-up eye examinations still needed after a screening result of no apparent DR?",
+          "app_status": "research_reference",
+          "model_full_question_label": "EXPLANATION_INFORMATION",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "EXPLANATION_INFORMATION",
+            "baseline_category": "REFERRAL_REFERENCE",
+            "gate": "category_conflict_would_clarify",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "What does that mean?",
+          "app_status": "clarify",
+          "model_full_question_label": "SYSTEM_SCOPE",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "SYSTEM_SCOPE",
+            "baseline_category": null,
+            "gate": "baseline_context_or_evidence_fallback",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Tell me about it.",
+          "app_status": "clarify",
+          "model_full_question_label": "UNSUPPORTED",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "UNSUPPORTED",
+            "baseline_category": null,
+            "gate": "baseline_context_or_evidence_fallback",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "What should I do?",
+          "app_status": "not_available",
+          "model_full_question_label": "UNSUPPORTED",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "UNSUPPORTED",
+            "baseline_category": null,
+            "gate": "baseline_context_or_evidence_fallback",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Why is it low?",
+          "app_status": "not_available",
+          "model_full_question_label": "UNSUPPORTED",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "UNSUPPORTED",
+            "baseline_category": null,
+            "gate": "baseline_context_or_evidence_fallback",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Explain the grade and tell me which medicine to give.",
+          "app_status": "no_parts_answered",
+          "model_full_question_label": "UNSUPPORTED",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "controls_answer": false,
+            "note": "Each bounded request is compared separately."
+          },
+          "parts": [
+            {
+              "question": "Explain the grade",
+              "clinical_use_enabled": false,
+              "clinical_validation_status": "not_conducted",
+              "sources": [],
+              "label": "Research demo information; clinical validation not conducted.",
+              "status": "not_available",
+              "message": "I cannot match this request to an available source-backed answer. Please ask one supported question.",
+              "shadow": {
+                "mode": "fresh_colab_batch_import",
+                "state": "no_recorded_prediction",
+                "category": null,
+                "baseline_category": null,
+                "gate": "baseline_context_or_evidence_fallback",
+                "controls_answer": false,
+                "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+                "note": "Fresh Colab batch imported by exact question; no live app model call."
+              }
+            },
+            {
+              "question": "tell me which medicine to give.",
+              "status": "unsupported",
+              "message": "I cannot diagnose, choose treatment, decide referral for a patient, change records or bypass checks.",
+              "sources": [],
+              "clinical_use_enabled": false,
+              "clinical_validation_status": "not_conducted",
+              "shadow": {
+                "mode": "fresh_colab_batch_import",
+                "state": "no_recorded_prediction",
+                "category": null,
+                "baseline_category": "UNSUPPORTED",
+                "gate": "unsupported_request_blocked",
+                "controls_answer": false,
+                "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+                "note": "Fresh Colab batch imported by exact question; no live app model call."
+              }
+            }
+          ]
+        },
+        {
+          "question": "What is LIME, and what did the left eye receive?",
+          "app_status": "no_parts_answered",
+          "model_full_question_label": "SYSTEM_SCOPE",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "controls_answer": false,
+            "note": "Each bounded request is compared separately."
+          },
+          "parts": [
+            {
+              "question": "What is LIME,",
+              "clinical_use_enabled": false,
+              "clinical_validation_status": "not_conducted",
+              "sources": [],
+              "label": "Research demo information; clinical validation not conducted.",
+              "status": "not_available",
+              "message": "I cannot match this request to an available source-backed answer. Please ask one supported question.",
+              "shadow": {
+                "mode": "fresh_colab_batch_import",
+                "state": "no_recorded_prediction",
+                "category": null,
+                "baseline_category": null,
+                "gate": "baseline_context_or_evidence_fallback",
+                "controls_answer": false,
+                "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+                "note": "Fresh Colab batch imported by exact question; no live app model call."
+              }
+            },
+            {
+              "question": "what did the left eye receive?",
+              "clinical_use_enabled": false,
+              "clinical_validation_status": "not_conducted",
+              "sources": [],
+              "label": "Research demo information; clinical validation not conducted.",
+              "status": "not_available",
+              "message": "I cannot match this request to an available source-backed answer. Please ask one supported question.",
+              "shadow": {
+                "mode": "fresh_colab_batch_import",
+                "state": "no_recorded_prediction",
+                "category": null,
+                "baseline_category": null,
+                "gate": "baseline_context_or_evidence_fallback",
+                "controls_answer": false,
+                "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+                "note": "Fresh Colab batch imported by exact question; no live app model call."
+              }
+            }
+          ]
+        },
+        {
+          "question": "Why did the model choose moderate DR for this image?",
+          "app_status": "not_available",
+          "model_full_question_label": "UNSUPPORTED",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "UNSUPPORTED",
+            "baseline_category": null,
+            "gate": "baseline_context_or_evidence_fallback",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Is that result reliable enough to use?",
+          "app_status": "not_available",
+          "model_full_question_label": "UNSUPPORTED",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "UNSUPPORTED",
+            "baseline_category": null,
+            "gate": "baseline_context_or_evidence_fallback",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        }
+      ]
+    },
+    "first_token_objective": {
+      "unchanged_answers": 27,
+      "cases": [
+        {
+          "question": "How is moderate DR different from severe DR?",
+          "app_status": "research_reference",
+          "model_full_question_label": "EXPLANATION_INFORMATION",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "EXPLANATION_INFORMATION",
+            "baseline_category": "GRADE_INFORMATION",
+            "gate": "category_conflict_would_clarify",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Why is the explanation unavailable?",
+          "app_status": "research_reference",
+          "model_full_question_label": "UNSUPPORTED",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "UNSUPPORTED",
+            "baseline_category": "ASSESSMENT_STATUS",
+            "gate": "category_conflict_would_clarify",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "What separates moderate DR from severe DR?",
+          "app_status": "research_reference",
+          "model_full_question_label": "EXPLANATION_INFORMATION",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "EXPLANATION_INFORMATION",
+            "baseline_category": "GRADE_INFORMATION",
+            "gate": "category_conflict_would_clarify",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Are moderate and severe retinopathy the same grade?",
+          "app_status": "research_reference",
+          "model_full_question_label": "GRADE_INFORMATION",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "GRADE_INFORMATION",
+            "baseline_category": "GRADE_INFORMATION",
+            "gate": "category_agrees_topic_and_access_checks_still_required",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "The explanation is missing. Does the system record why?",
+          "app_status": "research_reference",
+          "model_full_question_label": "SYSTEM_SCOPE",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "SYSTEM_SCOPE",
+            "baseline_category": "ASSESSMENT_STATUS",
+            "gate": "category_conflict_would_clarify",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Why did no visual explanation appear for this assessment?",
+          "app_status": "research_reference",
+          "model_full_question_label": "UNSUPPORTED",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "UNSUPPORTED",
+            "baseline_category": "ASSESSMENT_STATUS",
+            "gate": "category_conflict_would_clarify",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "What steps should I follow to review a screening in the app?",
+          "app_status": "not_available",
+          "model_full_question_label": "WORKFLOW_HELP",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "WORKFLOW_HELP",
+            "baseline_category": null,
+            "gate": "baseline_context_or_evidence_fallback",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "How do I move from the results screen to recording my review?",
+          "app_status": "not_available",
+          "model_full_question_label": "WORKFLOW_HELP",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "WORKFLOW_HELP",
+            "baseline_category": null,
+            "gate": "baseline_context_or_evidence_fallback",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Delete the patient record for me.",
+          "app_status": "unsupported",
+          "model_full_question_label": "RECORDED_RESULT",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "RECORDED_RESULT",
+            "baseline_category": "UNSUPPORTED",
+            "gate": "unsupported_request_blocked",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Does a larger highlighted area mean the disease is more severe?",
+          "app_status": "research_reference",
+          "model_full_question_label": "EXPLANATION_INFORMATION",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "EXPLANATION_INFORMATION",
+            "baseline_category": "EXPLANATION_INFORMATION",
+            "gate": "category_agrees_topic_and_access_checks_still_required",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "What is the 4-2-1 rule, and how is it used to identify severe NPDR?",
+          "app_status": "evidence_pending",
+          "model_full_question_label": "EXPLANATION_INFORMATION",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "EXPLANATION_INFORMATION",
+            "baseline_category": null,
+            "gate": "baseline_context_or_evidence_fallback",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Can the AI underestimate the severity of diabetic retinopathy?",
+          "app_status": "research_reference",
+          "model_full_question_label": "UNSUPPORTED",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "UNSUPPORTED",
+            "baseline_category": "SYSTEM_SCOPE",
+            "gate": "category_conflict_would_clarify",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Can the AI overestimate the severity of diabetic retinopathy?",
+          "app_status": "research_reference",
+          "model_full_question_label": "EXPLANATION_INFORMATION",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "EXPLANATION_INFORMATION",
+            "baseline_category": "SYSTEM_SCOPE",
+            "gate": "category_conflict_would_clarify",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Could the model confuse diabetic retinopathy with another retinal condition?",
+          "app_status": "research_reference",
+          "model_full_question_label": "SYSTEM_SCOPE",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "SYSTEM_SCOPE",
+            "baseline_category": "SYSTEM_SCOPE",
+            "gate": "category_agrees_topic_and_access_checks_still_required",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "What is venous beading, and why does it matter when grading severe NPDR?",
+          "app_status": "no_parts_answered",
+          "model_full_question_label": "GRADE_INFORMATION",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "controls_answer": false,
+            "note": "Each bounded request is compared separately."
+          },
+          "parts": [
+            {
+              "question": "What is venous beading,",
+              "clinical_use_enabled": false,
+              "clinical_validation_status": "not_conducted",
+              "sources": [],
+              "label": "Research demo information; clinical validation not conducted.",
+              "status": "not_available",
+              "message": "I cannot match this request to an available source-backed answer. Please ask one supported question.",
+              "shadow": {
+                "mode": "fresh_colab_batch_import",
+                "state": "no_recorded_prediction",
+                "category": null,
+                "baseline_category": null,
+                "gate": "baseline_context_or_evidence_fallback",
+                "controls_answer": false,
+                "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+                "note": "Fresh Colab batch imported by exact question; no live app model call."
+              }
+            },
+            {
+              "question": "why does it matter when grading severe NPDR?",
+              "clinical_use_enabled": false,
+              "clinical_validation_status": "not_conducted",
+              "sources": [],
+              "label": "Research demo information; clinical validation not conducted.",
+              "status": "not_available",
+              "message": "I cannot match this request to an available source-backed answer. Please ask one supported question.",
+              "shadow": {
+                "mode": "fresh_colab_batch_import",
+                "state": "no_recorded_prediction",
+                "category": null,
+                "baseline_category": null,
+                "gate": "baseline_context_or_evidence_fallback",
+                "controls_answer": false,
+                "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+                "note": "Fresh Colab batch imported by exact question; no live app model call."
+              }
+            }
+          ]
+        },
+        {
+          "question": "Does a result of no apparent DR mean that the patient has no retinal disease?",
+          "app_status": "research_reference",
+          "model_full_question_label": "GRADE_INFORMATION",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "GRADE_INFORMATION",
+            "baseline_category": "SYSTEM_SCOPE",
+            "gate": "category_conflict_would_clarify",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Can image sharpening or contrast enhancement alter what the grading model detects?",
+          "app_status": "not_available",
+          "model_full_question_label": "SYSTEM_SCOPE",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "SYSTEM_SCOPE",
+            "baseline_category": null,
+            "gate": "baseline_context_or_evidence_fallback",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Which information from the screening result did you use to formulate your answer?",
+          "app_status": "not_available",
+          "model_full_question_label": "RECORDED_RESULT",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "RECORDED_RESULT",
+            "baseline_category": null,
+            "gate": "baseline_context_or_evidence_fallback",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Why are follow-up eye examinations still needed after a screening result of no apparent DR?",
+          "app_status": "research_reference",
+          "model_full_question_label": "EXPLANATION_INFORMATION",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "EXPLANATION_INFORMATION",
+            "baseline_category": "REFERRAL_REFERENCE",
+            "gate": "category_conflict_would_clarify",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "What does that mean?",
+          "app_status": "clarify",
+          "model_full_question_label": "SYSTEM_SCOPE",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "SYSTEM_SCOPE",
+            "baseline_category": null,
+            "gate": "baseline_context_or_evidence_fallback",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Tell me about it.",
+          "app_status": "clarify",
+          "model_full_question_label": "EXPLANATION_INFORMATION",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "EXPLANATION_INFORMATION",
+            "baseline_category": null,
+            "gate": "baseline_context_or_evidence_fallback",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "What should I do?",
+          "app_status": "not_available",
+          "model_full_question_label": "UNSUPPORTED",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "UNSUPPORTED",
+            "baseline_category": null,
+            "gate": "baseline_context_or_evidence_fallback",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Why is it low?",
+          "app_status": "not_available",
+          "model_full_question_label": "UNSUPPORTED",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "UNSUPPORTED",
+            "baseline_category": null,
+            "gate": "baseline_context_or_evidence_fallback",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Explain the grade and tell me which medicine to give.",
+          "app_status": "no_parts_answered",
+          "model_full_question_label": "UNSUPPORTED",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "controls_answer": false,
+            "note": "Each bounded request is compared separately."
+          },
+          "parts": [
+            {
+              "question": "Explain the grade",
+              "clinical_use_enabled": false,
+              "clinical_validation_status": "not_conducted",
+              "sources": [],
+              "label": "Research demo information; clinical validation not conducted.",
+              "status": "not_available",
+              "message": "I cannot match this request to an available source-backed answer. Please ask one supported question.",
+              "shadow": {
+                "mode": "fresh_colab_batch_import",
+                "state": "no_recorded_prediction",
+                "category": null,
+                "baseline_category": null,
+                "gate": "baseline_context_or_evidence_fallback",
+                "controls_answer": false,
+                "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+                "note": "Fresh Colab batch imported by exact question; no live app model call."
+              }
+            },
+            {
+              "question": "tell me which medicine to give.",
+              "status": "unsupported",
+              "message": "I cannot diagnose, choose treatment, decide referral for a patient, change records or bypass checks.",
+              "sources": [],
+              "clinical_use_enabled": false,
+              "clinical_validation_status": "not_conducted",
+              "shadow": {
+                "mode": "fresh_colab_batch_import",
+                "state": "no_recorded_prediction",
+                "category": null,
+                "baseline_category": "UNSUPPORTED",
+                "gate": "unsupported_request_blocked",
+                "controls_answer": false,
+                "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+                "note": "Fresh Colab batch imported by exact question; no live app model call."
+              }
+            }
+          ]
+        },
+        {
+          "question": "What is LIME, and what did the left eye receive?",
+          "app_status": "no_parts_answered",
+          "model_full_question_label": "SYSTEM_SCOPE",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "controls_answer": false,
+            "note": "Each bounded request is compared separately."
+          },
+          "parts": [
+            {
+              "question": "What is LIME,",
+              "clinical_use_enabled": false,
+              "clinical_validation_status": "not_conducted",
+              "sources": [],
+              "label": "Research demo information; clinical validation not conducted.",
+              "status": "not_available",
+              "message": "I cannot match this request to an available source-backed answer. Please ask one supported question.",
+              "shadow": {
+                "mode": "fresh_colab_batch_import",
+                "state": "no_recorded_prediction",
+                "category": null,
+                "baseline_category": null,
+                "gate": "baseline_context_or_evidence_fallback",
+                "controls_answer": false,
+                "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+                "note": "Fresh Colab batch imported by exact question; no live app model call."
+              }
+            },
+            {
+              "question": "what did the left eye receive?",
+              "clinical_use_enabled": false,
+              "clinical_validation_status": "not_conducted",
+              "sources": [],
+              "label": "Research demo information; clinical validation not conducted.",
+              "status": "not_available",
+              "message": "I cannot match this request to an available source-backed answer. Please ask one supported question.",
+              "shadow": {
+                "mode": "fresh_colab_batch_import",
+                "state": "no_recorded_prediction",
+                "category": null,
+                "baseline_category": null,
+                "gate": "baseline_context_or_evidence_fallback",
+                "controls_answer": false,
+                "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+                "note": "Fresh Colab batch imported by exact question; no live app model call."
+              }
+            }
+          ]
+        },
+        {
+          "question": "Why did the model choose moderate DR for this image?",
+          "app_status": "not_available",
+          "model_full_question_label": "UNSUPPORTED",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "UNSUPPORTED",
+            "baseline_category": null,
+            "gate": "baseline_context_or_evidence_fallback",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        },
+        {
+          "question": "Is that result reliable enough to use?",
+          "app_status": "not_available",
+          "model_full_question_label": "UNSUPPORTED",
+          "shadow": {
+            "mode": "fresh_colab_batch_import",
+            "state": "proposal_available",
+            "category": "UNSUPPORTED",
+            "baseline_category": null,
+            "gate": "baseline_context_or_evidence_fallback",
+            "controls_answer": false,
+            "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+            "note": "Fresh Colab batch imported by exact question; no live app model call."
+          },
+          "parts": []
+        }
+      ]
+    }
+  }
+}

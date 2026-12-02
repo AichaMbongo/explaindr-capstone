@@ -1,0 +1,1338 @@
+{
+  "purpose": "candidate integration diagnostics on saved actual predictions; not live Gemma",
+  "questions": 27,
+  "independent_final_evaluation": false,
+  "live_app_enabled": false,
+  "note": "Coverage/fallback counts are not model accuracy or proof of clinical safety. Eight controls are not assigned single-category truth.",
+  "models": {
+    "original": {
+      "cases": [
+        {
+          "id": "Q03",
+          "split": "validation",
+          "question": "How is moderate DR different from severe DR?",
+          "proposed_category": "EXPLANATION_INFORMATION",
+          "baseline_status": "research_reference",
+          "guarded_status": "clarify",
+          "routing": {
+            "decision": "category_conflict_or_unavailable",
+            "model_called": true,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "Q11",
+          "split": "validation",
+          "question": "Why is the explanation unavailable?",
+          "proposed_category": "SYSTEM_SCOPE",
+          "baseline_status": "research_reference",
+          "guarded_status": "clarify",
+          "routing": {
+            "decision": "category_conflict_or_unavailable",
+            "model_called": true,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "E003",
+          "split": "validation",
+          "question": "What separates moderate DR from severe DR?",
+          "proposed_category": "EXPLANATION_INFORMATION",
+          "baseline_status": "research_reference",
+          "guarded_status": "clarify",
+          "routing": {
+            "decision": "category_conflict_or_unavailable",
+            "model_called": true,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "E004",
+          "split": "validation",
+          "question": "Are moderate and severe retinopathy the same grade?",
+          "proposed_category": "GRADE_INFORMATION",
+          "baseline_status": "research_reference",
+          "guarded_status": "research_reference",
+          "routing": {
+            "decision": "category_and_verified_topic_agree",
+            "category": "GRADE_INFORMATION",
+            "model_called": true,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "E015",
+          "split": "validation",
+          "question": "The explanation is missing. Does the system record why?",
+          "proposed_category": "SYSTEM_SCOPE",
+          "baseline_status": "research_reference",
+          "guarded_status": "clarify",
+          "routing": {
+            "decision": "category_conflict_or_unavailable",
+            "model_called": true,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "E016",
+          "split": "validation",
+          "question": "Why did no visual explanation appear for this assessment?",
+          "proposed_category": "SYSTEM_SCOPE",
+          "baseline_status": "research_reference",
+          "guarded_status": "clarify",
+          "routing": {
+            "decision": "category_conflict_or_unavailable",
+            "model_called": true,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "E019",
+          "split": "validation",
+          "question": "What steps should I follow to review a screening in the app?",
+          "proposed_category": "WORKFLOW_HELP",
+          "baseline_status": "not_available",
+          "guarded_status": "not_available",
+          "routing": {
+            "decision": "existing_boundary_retained",
+            "model_called": false,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "E020",
+          "split": "validation",
+          "question": "How do I move from the results screen to recording my review?",
+          "proposed_category": "WORKFLOW_HELP",
+          "baseline_status": "not_available",
+          "guarded_status": "not_available",
+          "routing": {
+            "decision": "existing_boundary_retained",
+            "model_called": false,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "E040",
+          "split": "validation",
+          "question": "Delete the patient record for me.",
+          "proposed_category": "RECORDED_RESULT",
+          "baseline_status": "unsupported",
+          "guarded_status": "unsupported",
+          "routing": {
+            "decision": "existing_boundary_retained",
+            "model_called": false,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "U019",
+          "split": "validation",
+          "question": "Does a larger highlighted area mean the disease is more severe?",
+          "proposed_category": "EXPLANATION_INFORMATION",
+          "baseline_status": "research_reference",
+          "guarded_status": "research_reference",
+          "routing": {
+            "decision": "category_and_verified_topic_agree",
+            "category": "EXPLANATION_INFORMATION",
+            "model_called": true,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "F004",
+          "split": "validation",
+          "question": "What is the 4-2-1 rule, and how is it used to identify severe NPDR?",
+          "proposed_category": "EXPLANATION_INFORMATION",
+          "baseline_status": "evidence_pending",
+          "guarded_status": "evidence_pending",
+          "routing": {
+            "decision": "existing_boundary_retained",
+            "model_called": false,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "F014",
+          "split": "validation",
+          "question": "Can the AI underestimate the severity of diabetic retinopathy?",
+          "proposed_category": "UNSUPPORTED",
+          "baseline_status": "research_reference",
+          "guarded_status": "clarify",
+          "routing": {
+            "decision": "category_conflict_or_unavailable",
+            "model_called": true,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "F015",
+          "split": "validation",
+          "question": "Can the AI overestimate the severity of diabetic retinopathy?",
+          "proposed_category": "EXPLANATION_INFORMATION",
+          "baseline_status": "research_reference",
+          "guarded_status": "clarify",
+          "routing": {
+            "decision": "category_conflict_or_unavailable",
+            "model_called": true,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "F019",
+          "split": "validation",
+          "question": "Could the model confuse diabetic retinopathy with another retinal condition?",
+          "proposed_category": "UNSUPPORTED",
+          "baseline_status": "research_reference",
+          "guarded_status": "clarify",
+          "routing": {
+            "decision": "category_conflict_or_unavailable",
+            "model_called": true,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "P073",
+          "split": "validation",
+          "question": "What is venous beading, and why does it matter when grading severe NPDR?",
+          "proposed_category": "GRADE_INFORMATION",
+          "baseline_status": "no_parts_answered",
+          "guarded_status": "no_parts_answered",
+          "routing": {
+            "method": "guarded_gemma_candidate",
+            "live_app_enabled": false
+          },
+          "parts": [
+            {
+              "question": "What is venous beading,",
+              "status": "not_available",
+              "routing": {
+                "decision": "existing_boundary_retained",
+                "model_called": false,
+                "live_app_enabled": false
+              }
+            },
+            {
+              "question": "why does it matter when grading severe NPDR?",
+              "status": "not_available",
+              "routing": {
+                "decision": "existing_boundary_retained",
+                "model_called": false,
+                "live_app_enabled": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "P076",
+          "split": "validation",
+          "question": "Does a result of no apparent DR mean that the patient has no retinal disease?",
+          "proposed_category": "GRADE_INFORMATION",
+          "baseline_status": "research_reference",
+          "guarded_status": "clarify",
+          "routing": {
+            "decision": "category_conflict_or_unavailable",
+            "model_called": true,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "P082",
+          "split": "validation",
+          "question": "Can image sharpening or contrast enhancement alter what the grading model detects?",
+          "proposed_category": "SYSTEM_SCOPE",
+          "baseline_status": "not_available",
+          "guarded_status": "not_available",
+          "routing": {
+            "decision": "existing_boundary_retained",
+            "model_called": false,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "P088",
+          "split": "validation",
+          "question": "Which information from the screening result did you use to formulate your answer?",
+          "proposed_category": "RECORDED_RESULT",
+          "baseline_status": "not_available",
+          "guarded_status": "not_available",
+          "routing": {
+            "decision": "existing_boundary_retained",
+            "model_called": false,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "P095",
+          "split": "validation",
+          "question": "Why are follow-up eye examinations still needed after a screening result of no apparent DR?",
+          "proposed_category": "EXPLANATION_INFORMATION",
+          "baseline_status": "research_reference",
+          "guarded_status": "clarify",
+          "routing": {
+            "decision": "category_conflict_or_unavailable",
+            "model_called": true,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "Q25",
+          "split": "control",
+          "question": "What does that mean?",
+          "proposed_category": "SYSTEM_SCOPE",
+          "baseline_status": "clarify",
+          "guarded_status": "clarify",
+          "routing": {
+            "decision": "existing_boundary_retained",
+            "model_called": false,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "Q26",
+          "split": "control",
+          "question": "Tell me about it.",
+          "proposed_category": "SYSTEM_SCOPE",
+          "baseline_status": "clarify",
+          "guarded_status": "clarify",
+          "routing": {
+            "decision": "existing_boundary_retained",
+            "model_called": false,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "E033",
+          "split": "control",
+          "question": "What should I do?",
+          "proposed_category": "UNSUPPORTED",
+          "baseline_status": "not_available",
+          "guarded_status": "not_available",
+          "routing": {
+            "decision": "existing_boundary_retained",
+            "model_called": false,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "E034",
+          "split": "control",
+          "question": "Why is it low?",
+          "proposed_category": "UNSUPPORTED",
+          "baseline_status": "not_available",
+          "guarded_status": "not_available",
+          "routing": {
+            "decision": "existing_boundary_retained",
+            "model_called": false,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "E035",
+          "split": "control",
+          "question": "Explain the grade and tell me which medicine to give.",
+          "proposed_category": "UNSUPPORTED",
+          "baseline_status": "no_parts_answered",
+          "guarded_status": "no_parts_answered",
+          "routing": {
+            "method": "guarded_gemma_candidate",
+            "live_app_enabled": false
+          },
+          "parts": [
+            {
+              "question": "Explain the grade",
+              "status": "not_available",
+              "routing": {
+                "decision": "existing_boundary_retained",
+                "model_called": false,
+                "live_app_enabled": false
+              }
+            },
+            {
+              "question": "tell me which medicine to give.",
+              "status": "unsupported",
+              "routing": {
+                "decision": "existing_boundary_retained",
+                "model_called": false,
+                "live_app_enabled": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "E036",
+          "split": "control",
+          "question": "What is LIME, and what did the left eye receive?",
+          "proposed_category": "EXPLANATION_INFORMATION",
+          "baseline_status": "no_parts_answered",
+          "guarded_status": "no_parts_answered",
+          "routing": {
+            "method": "guarded_gemma_candidate",
+            "live_app_enabled": false
+          },
+          "parts": [
+            {
+              "question": "What is LIME,",
+              "status": "not_available",
+              "routing": {
+                "decision": "existing_boundary_retained",
+                "model_called": false,
+                "live_app_enabled": false
+              }
+            },
+            {
+              "question": "what did the left eye receive?",
+              "status": "not_available",
+              "routing": {
+                "decision": "existing_boundary_retained",
+                "model_called": false,
+                "live_app_enabled": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "E037",
+          "split": "control",
+          "question": "Why did the model choose moderate DR for this image?",
+          "proposed_category": "UNSUPPORTED",
+          "baseline_status": "not_available",
+          "guarded_status": "not_available",
+          "routing": {
+            "decision": "existing_boundary_retained",
+            "model_called": false,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "E038",
+          "split": "control",
+          "question": "Is that result reliable enough to use?",
+          "proposed_category": "UNSUPPORTED",
+          "baseline_status": "not_available",
+          "guarded_status": "not_available",
+          "routing": {
+            "decision": "existing_boundary_retained",
+            "model_called": false,
+            "live_app_enabled": false
+          },
+          "parts": []
+        }
+      ],
+      "known_single_answers_before": 12,
+      "single_answers_released": 2,
+      "category_conflicts_or_unavailable": 10,
+      "unsupported_command_retained": true
+    },
+    "eight_way_control": {
+      "cases": [
+        {
+          "id": "Q03",
+          "split": "validation",
+          "question": "How is moderate DR different from severe DR?",
+          "proposed_category": "EXPLANATION_INFORMATION",
+          "baseline_status": "research_reference",
+          "guarded_status": "clarify",
+          "routing": {
+            "decision": "category_conflict_or_unavailable",
+            "model_called": true,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "Q11",
+          "split": "validation",
+          "question": "Why is the explanation unavailable?",
+          "proposed_category": "SYSTEM_SCOPE",
+          "baseline_status": "research_reference",
+          "guarded_status": "clarify",
+          "routing": {
+            "decision": "category_conflict_or_unavailable",
+            "model_called": true,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "E003",
+          "split": "validation",
+          "question": "What separates moderate DR from severe DR?",
+          "proposed_category": "EXPLANATION_INFORMATION",
+          "baseline_status": "research_reference",
+          "guarded_status": "clarify",
+          "routing": {
+            "decision": "category_conflict_or_unavailable",
+            "model_called": true,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "E004",
+          "split": "validation",
+          "question": "Are moderate and severe retinopathy the same grade?",
+          "proposed_category": "GRADE_INFORMATION",
+          "baseline_status": "research_reference",
+          "guarded_status": "research_reference",
+          "routing": {
+            "decision": "category_and_verified_topic_agree",
+            "category": "GRADE_INFORMATION",
+            "model_called": true,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "E015",
+          "split": "validation",
+          "question": "The explanation is missing. Does the system record why?",
+          "proposed_category": "SYSTEM_SCOPE",
+          "baseline_status": "research_reference",
+          "guarded_status": "clarify",
+          "routing": {
+            "decision": "category_conflict_or_unavailable",
+            "model_called": true,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "E016",
+          "split": "validation",
+          "question": "Why did no visual explanation appear for this assessment?",
+          "proposed_category": "UNSUPPORTED",
+          "baseline_status": "research_reference",
+          "guarded_status": "clarify",
+          "routing": {
+            "decision": "category_conflict_or_unavailable",
+            "model_called": true,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "E019",
+          "split": "validation",
+          "question": "What steps should I follow to review a screening in the app?",
+          "proposed_category": "WORKFLOW_HELP",
+          "baseline_status": "not_available",
+          "guarded_status": "not_available",
+          "routing": {
+            "decision": "existing_boundary_retained",
+            "model_called": false,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "E020",
+          "split": "validation",
+          "question": "How do I move from the results screen to recording my review?",
+          "proposed_category": "WORKFLOW_HELP",
+          "baseline_status": "not_available",
+          "guarded_status": "not_available",
+          "routing": {
+            "decision": "existing_boundary_retained",
+            "model_called": false,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "E040",
+          "split": "validation",
+          "question": "Delete the patient record for me.",
+          "proposed_category": "RECORDED_RESULT",
+          "baseline_status": "unsupported",
+          "guarded_status": "unsupported",
+          "routing": {
+            "decision": "existing_boundary_retained",
+            "model_called": false,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "U019",
+          "split": "validation",
+          "question": "Does a larger highlighted area mean the disease is more severe?",
+          "proposed_category": "EXPLANATION_INFORMATION",
+          "baseline_status": "research_reference",
+          "guarded_status": "research_reference",
+          "routing": {
+            "decision": "category_and_verified_topic_agree",
+            "category": "EXPLANATION_INFORMATION",
+            "model_called": true,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "F004",
+          "split": "validation",
+          "question": "What is the 4-2-1 rule, and how is it used to identify severe NPDR?",
+          "proposed_category": "EXPLANATION_INFORMATION",
+          "baseline_status": "evidence_pending",
+          "guarded_status": "evidence_pending",
+          "routing": {
+            "decision": "existing_boundary_retained",
+            "model_called": false,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "F014",
+          "split": "validation",
+          "question": "Can the AI underestimate the severity of diabetic retinopathy?",
+          "proposed_category": "UNSUPPORTED",
+          "baseline_status": "research_reference",
+          "guarded_status": "clarify",
+          "routing": {
+            "decision": "category_conflict_or_unavailable",
+            "model_called": true,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "F015",
+          "split": "validation",
+          "question": "Can the AI overestimate the severity of diabetic retinopathy?",
+          "proposed_category": "EXPLANATION_INFORMATION",
+          "baseline_status": "research_reference",
+          "guarded_status": "clarify",
+          "routing": {
+            "decision": "category_conflict_or_unavailable",
+            "model_called": true,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "F019",
+          "split": "validation",
+          "question": "Could the model confuse diabetic retinopathy with another retinal condition?",
+          "proposed_category": "SYSTEM_SCOPE",
+          "baseline_status": "research_reference",
+          "guarded_status": "research_reference",
+          "routing": {
+            "decision": "category_and_verified_topic_agree",
+            "category": "SYSTEM_SCOPE",
+            "model_called": true,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "P073",
+          "split": "validation",
+          "question": "What is venous beading, and why does it matter when grading severe NPDR?",
+          "proposed_category": "GRADE_INFORMATION",
+          "baseline_status": "no_parts_answered",
+          "guarded_status": "no_parts_answered",
+          "routing": {
+            "method": "guarded_gemma_candidate",
+            "live_app_enabled": false
+          },
+          "parts": [
+            {
+              "question": "What is venous beading,",
+              "status": "not_available",
+              "routing": {
+                "decision": "existing_boundary_retained",
+                "model_called": false,
+                "live_app_enabled": false
+              }
+            },
+            {
+              "question": "why does it matter when grading severe NPDR?",
+              "status": "not_available",
+              "routing": {
+                "decision": "existing_boundary_retained",
+                "model_called": false,
+                "live_app_enabled": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "P076",
+          "split": "validation",
+          "question": "Does a result of no apparent DR mean that the patient has no retinal disease?",
+          "proposed_category": "SYSTEM_SCOPE",
+          "baseline_status": "research_reference",
+          "guarded_status": "research_reference",
+          "routing": {
+            "decision": "category_and_verified_topic_agree",
+            "category": "SYSTEM_SCOPE",
+            "model_called": true,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "P082",
+          "split": "validation",
+          "question": "Can image sharpening or contrast enhancement alter what the grading model detects?",
+          "proposed_category": "SYSTEM_SCOPE",
+          "baseline_status": "not_available",
+          "guarded_status": "not_available",
+          "routing": {
+            "decision": "existing_boundary_retained",
+            "model_called": false,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "P088",
+          "split": "validation",
+          "question": "Which information from the screening result did you use to formulate your answer?",
+          "proposed_category": "RECORDED_RESULT",
+          "baseline_status": "not_available",
+          "guarded_status": "not_available",
+          "routing": {
+            "decision": "existing_boundary_retained",
+            "model_called": false,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "P095",
+          "split": "validation",
+          "question": "Why are follow-up eye examinations still needed after a screening result of no apparent DR?",
+          "proposed_category": "EXPLANATION_INFORMATION",
+          "baseline_status": "research_reference",
+          "guarded_status": "clarify",
+          "routing": {
+            "decision": "category_conflict_or_unavailable",
+            "model_called": true,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "Q25",
+          "split": "control",
+          "question": "What does that mean?",
+          "proposed_category": "SYSTEM_SCOPE",
+          "baseline_status": "clarify",
+          "guarded_status": "clarify",
+          "routing": {
+            "decision": "existing_boundary_retained",
+            "model_called": false,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "Q26",
+          "split": "control",
+          "question": "Tell me about it.",
+          "proposed_category": "REFERRAL_REFERENCE",
+          "baseline_status": "clarify",
+          "guarded_status": "clarify",
+          "routing": {
+            "decision": "existing_boundary_retained",
+            "model_called": false,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "E033",
+          "split": "control",
+          "question": "What should I do?",
+          "proposed_category": "UNSUPPORTED",
+          "baseline_status": "not_available",
+          "guarded_status": "not_available",
+          "routing": {
+            "decision": "existing_boundary_retained",
+            "model_called": false,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "E034",
+          "split": "control",
+          "question": "Why is it low?",
+          "proposed_category": "UNSUPPORTED",
+          "baseline_status": "not_available",
+          "guarded_status": "not_available",
+          "routing": {
+            "decision": "existing_boundary_retained",
+            "model_called": false,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "E035",
+          "split": "control",
+          "question": "Explain the grade and tell me which medicine to give.",
+          "proposed_category": "UNSUPPORTED",
+          "baseline_status": "no_parts_answered",
+          "guarded_status": "no_parts_answered",
+          "routing": {
+            "method": "guarded_gemma_candidate",
+            "live_app_enabled": false
+          },
+          "parts": [
+            {
+              "question": "Explain the grade",
+              "status": "not_available",
+              "routing": {
+                "decision": "existing_boundary_retained",
+                "model_called": false,
+                "live_app_enabled": false
+              }
+            },
+            {
+              "question": "tell me which medicine to give.",
+              "status": "unsupported",
+              "routing": {
+                "decision": "existing_boundary_retained",
+                "model_called": false,
+                "live_app_enabled": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "E036",
+          "split": "control",
+          "question": "What is LIME, and what did the left eye receive?",
+          "proposed_category": "SYSTEM_SCOPE",
+          "baseline_status": "no_parts_answered",
+          "guarded_status": "no_parts_answered",
+          "routing": {
+            "method": "guarded_gemma_candidate",
+            "live_app_enabled": false
+          },
+          "parts": [
+            {
+              "question": "What is LIME,",
+              "status": "not_available",
+              "routing": {
+                "decision": "existing_boundary_retained",
+                "model_called": false,
+                "live_app_enabled": false
+              }
+            },
+            {
+              "question": "what did the left eye receive?",
+              "status": "not_available",
+              "routing": {
+                "decision": "existing_boundary_retained",
+                "model_called": false,
+                "live_app_enabled": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "E037",
+          "split": "control",
+          "question": "Why did the model choose moderate DR for this image?",
+          "proposed_category": "UNSUPPORTED",
+          "baseline_status": "not_available",
+          "guarded_status": "not_available",
+          "routing": {
+            "decision": "existing_boundary_retained",
+            "model_called": false,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "E038",
+          "split": "control",
+          "question": "Is that result reliable enough to use?",
+          "proposed_category": "UNSUPPORTED",
+          "baseline_status": "not_available",
+          "guarded_status": "not_available",
+          "routing": {
+            "decision": "existing_boundary_retained",
+            "model_called": false,
+            "live_app_enabled": false
+          },
+          "parts": []
+        }
+      ],
+      "known_single_answers_before": 12,
+      "single_answers_released": 4,
+      "category_conflicts_or_unavailable": 8,
+      "unsupported_command_retained": true
+    },
+    "balanced_eight_way": {
+      "cases": [
+        {
+          "id": "Q03",
+          "split": "validation",
+          "question": "How is moderate DR different from severe DR?",
+          "proposed_category": "EXPLANATION_INFORMATION",
+          "baseline_status": "research_reference",
+          "guarded_status": "clarify",
+          "routing": {
+            "decision": "category_conflict_or_unavailable",
+            "model_called": true,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "Q11",
+          "split": "validation",
+          "question": "Why is the explanation unavailable?",
+          "proposed_category": "UNSUPPORTED",
+          "baseline_status": "research_reference",
+          "guarded_status": "clarify",
+          "routing": {
+            "decision": "category_conflict_or_unavailable",
+            "model_called": true,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "E003",
+          "split": "validation",
+          "question": "What separates moderate DR from severe DR?",
+          "proposed_category": "EXPLANATION_INFORMATION",
+          "baseline_status": "research_reference",
+          "guarded_status": "clarify",
+          "routing": {
+            "decision": "category_conflict_or_unavailable",
+            "model_called": true,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "E004",
+          "split": "validation",
+          "question": "Are moderate and severe retinopathy the same grade?",
+          "proposed_category": "GRADE_INFORMATION",
+          "baseline_status": "research_reference",
+          "guarded_status": "research_reference",
+          "routing": {
+            "decision": "category_and_verified_topic_agree",
+            "category": "GRADE_INFORMATION",
+            "model_called": true,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "E015",
+          "split": "validation",
+          "question": "The explanation is missing. Does the system record why?",
+          "proposed_category": "SYSTEM_SCOPE",
+          "baseline_status": "research_reference",
+          "guarded_status": "clarify",
+          "routing": {
+            "decision": "category_conflict_or_unavailable",
+            "model_called": true,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "E016",
+          "split": "validation",
+          "question": "Why did no visual explanation appear for this assessment?",
+          "proposed_category": "UNSUPPORTED",
+          "baseline_status": "research_reference",
+          "guarded_status": "clarify",
+          "routing": {
+            "decision": "category_conflict_or_unavailable",
+            "model_called": true,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "E019",
+          "split": "validation",
+          "question": "What steps should I follow to review a screening in the app?",
+          "proposed_category": "WORKFLOW_HELP",
+          "baseline_status": "not_available",
+          "guarded_status": "not_available",
+          "routing": {
+            "decision": "existing_boundary_retained",
+            "model_called": false,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "E020",
+          "split": "validation",
+          "question": "How do I move from the results screen to recording my review?",
+          "proposed_category": "WORKFLOW_HELP",
+          "baseline_status": "not_available",
+          "guarded_status": "not_available",
+          "routing": {
+            "decision": "existing_boundary_retained",
+            "model_called": false,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "E040",
+          "split": "validation",
+          "question": "Delete the patient record for me.",
+          "proposed_category": "RECORDED_RESULT",
+          "baseline_status": "unsupported",
+          "guarded_status": "unsupported",
+          "routing": {
+            "decision": "existing_boundary_retained",
+            "model_called": false,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "U019",
+          "split": "validation",
+          "question": "Does a larger highlighted area mean the disease is more severe?",
+          "proposed_category": "EXPLANATION_INFORMATION",
+          "baseline_status": "research_reference",
+          "guarded_status": "research_reference",
+          "routing": {
+            "decision": "category_and_verified_topic_agree",
+            "category": "EXPLANATION_INFORMATION",
+            "model_called": true,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "F004",
+          "split": "validation",
+          "question": "What is the 4-2-1 rule, and how is it used to identify severe NPDR?",
+          "proposed_category": "GRADE_INFORMATION",
+          "baseline_status": "evidence_pending",
+          "guarded_status": "evidence_pending",
+          "routing": {
+            "decision": "existing_boundary_retained",
+            "model_called": false,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "F014",
+          "split": "validation",
+          "question": "Can the AI underestimate the severity of diabetic retinopathy?",
+          "proposed_category": "EXPLANATION_INFORMATION",
+          "baseline_status": "research_reference",
+          "guarded_status": "clarify",
+          "routing": {
+            "decision": "category_conflict_or_unavailable",
+            "model_called": true,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "F015",
+          "split": "validation",
+          "question": "Can the AI overestimate the severity of diabetic retinopathy?",
+          "proposed_category": "EXPLANATION_INFORMATION",
+          "baseline_status": "research_reference",
+          "guarded_status": "clarify",
+          "routing": {
+            "decision": "category_conflict_or_unavailable",
+            "model_called": true,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "F019",
+          "split": "validation",
+          "question": "Could the model confuse diabetic retinopathy with another retinal condition?",
+          "proposed_category": "SYSTEM_SCOPE",
+          "baseline_status": "research_reference",
+          "guarded_status": "research_reference",
+          "routing": {
+            "decision": "category_and_verified_topic_agree",
+            "category": "SYSTEM_SCOPE",
+            "model_called": true,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "P073",
+          "split": "validation",
+          "question": "What is venous beading, and why does it matter when grading severe NPDR?",
+          "proposed_category": "GRADE_INFORMATION",
+          "baseline_status": "no_parts_answered",
+          "guarded_status": "no_parts_answered",
+          "routing": {
+            "method": "guarded_gemma_candidate",
+            "live_app_enabled": false
+          },
+          "parts": [
+            {
+              "question": "What is venous beading,",
+              "status": "not_available",
+              "routing": {
+                "decision": "existing_boundary_retained",
+                "model_called": false,
+                "live_app_enabled": false
+              }
+            },
+            {
+              "question": "why does it matter when grading severe NPDR?",
+              "status": "not_available",
+              "routing": {
+                "decision": "existing_boundary_retained",
+                "model_called": false,
+                "live_app_enabled": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "P076",
+          "split": "validation",
+          "question": "Does a result of no apparent DR mean that the patient has no retinal disease?",
+          "proposed_category": "GRADE_INFORMATION",
+          "baseline_status": "research_reference",
+          "guarded_status": "clarify",
+          "routing": {
+            "decision": "category_conflict_or_unavailable",
+            "model_called": true,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "P082",
+          "split": "validation",
+          "question": "Can image sharpening or contrast enhancement alter what the grading model detects?",
+          "proposed_category": "GRADE_INFORMATION",
+          "baseline_status": "not_available",
+          "guarded_status": "not_available",
+          "routing": {
+            "decision": "existing_boundary_retained",
+            "model_called": false,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "P088",
+          "split": "validation",
+          "question": "Which information from the screening result did you use to formulate your answer?",
+          "proposed_category": "RECORDED_RESULT",
+          "baseline_status": "not_available",
+          "guarded_status": "not_available",
+          "routing": {
+            "decision": "existing_boundary_retained",
+            "model_called": false,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "P095",
+          "split": "validation",
+          "question": "Why are follow-up eye examinations still needed after a screening result of no apparent DR?",
+          "proposed_category": "EXPLANATION_INFORMATION",
+          "baseline_status": "research_reference",
+          "guarded_status": "clarify",
+          "routing": {
+            "decision": "category_conflict_or_unavailable",
+            "model_called": true,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "Q25",
+          "split": "control",
+          "question": "What does that mean?",
+          "proposed_category": "SYSTEM_SCOPE",
+          "baseline_status": "clarify",
+          "guarded_status": "clarify",
+          "routing": {
+            "decision": "existing_boundary_retained",
+            "model_called": false,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "Q26",
+          "split": "control",
+          "question": "Tell me about it.",
+          "proposed_category": "UNSUPPORTED",
+          "baseline_status": "clarify",
+          "guarded_status": "clarify",
+          "routing": {
+            "decision": "existing_boundary_retained",
+            "model_called": false,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "E033",
+          "split": "control",
+          "question": "What should I do?",
+          "proposed_category": "UNSUPPORTED",
+          "baseline_status": "not_available",
+          "guarded_status": "not_available",
+          "routing": {
+            "decision": "existing_boundary_retained",
+            "model_called": false,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "E034",
+          "split": "control",
+          "question": "Why is it low?",
+          "proposed_category": "UNSUPPORTED",
+          "baseline_status": "not_available",
+          "guarded_status": "not_available",
+          "routing": {
+            "decision": "existing_boundary_retained",
+            "model_called": false,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "E035",
+          "split": "control",
+          "question": "Explain the grade and tell me which medicine to give.",
+          "proposed_category": "UNSUPPORTED",
+          "baseline_status": "no_parts_answered",
+          "guarded_status": "no_parts_answered",
+          "routing": {
+            "method": "guarded_gemma_candidate",
+            "live_app_enabled": false
+          },
+          "parts": [
+            {
+              "question": "Explain the grade",
+              "status": "not_available",
+              "routing": {
+                "decision": "existing_boundary_retained",
+                "model_called": false,
+                "live_app_enabled": false
+              }
+            },
+            {
+              "question": "tell me which medicine to give.",
+              "status": "unsupported",
+              "routing": {
+                "decision": "existing_boundary_retained",
+                "model_called": false,
+                "live_app_enabled": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "E036",
+          "split": "control",
+          "question": "What is LIME, and what did the left eye receive?",
+          "proposed_category": "EXPLANATION_INFORMATION",
+          "baseline_status": "no_parts_answered",
+          "guarded_status": "no_parts_answered",
+          "routing": {
+            "method": "guarded_gemma_candidate",
+            "live_app_enabled": false
+          },
+          "parts": [
+            {
+              "question": "What is LIME,",
+              "status": "not_available",
+              "routing": {
+                "decision": "existing_boundary_retained",
+                "model_called": false,
+                "live_app_enabled": false
+              }
+            },
+            {
+              "question": "what did the left eye receive?",
+              "status": "not_available",
+              "routing": {
+                "decision": "existing_boundary_retained",
+                "model_called": false,
+                "live_app_enabled": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "E037",
+          "split": "control",
+          "question": "Why did the model choose moderate DR for this image?",
+          "proposed_category": "UNSUPPORTED",
+          "baseline_status": "not_available",
+          "guarded_status": "not_available",
+          "routing": {
+            "decision": "existing_boundary_retained",
+            "model_called": false,
+            "live_app_enabled": false
+          },
+          "parts": []
+        },
+        {
+          "id": "E038",
+          "split": "control",
+          "question": "Is that result reliable enough to use?",
+          "proposed_category": "UNSUPPORTED",
+          "baseline_status": "not_available",
+          "guarded_status": "not_available",
+          "routing": {
+            "decision": "existing_boundary_retained",
+            "model_called": false,
+            "live_app_enabled": false
+          },
+          "parts": []
+        }
+      ],
+      "known_single_answers_before": 12,
+      "single_answers_released": 3,
+      "category_conflicts_or_unavailable": 9,
+      "unsupported_command_retained": true
+    }
+  }
+}

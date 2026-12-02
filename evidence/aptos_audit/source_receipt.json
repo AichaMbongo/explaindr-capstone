@@ -1,0 +1,8 @@
+{
+  "source": "https://www.kaggle.com/competitions/aptos2019-blindness-detection/data",
+  "archive_sha256": "18036845ab76b68d305d6e2dbbaaaf5cd23926be740e1297a8972ac1c6360976",
+  "retained_files": 3663,
+  "data_access_reviewed_by_user": true,
+  "raw_images_modified": false,
+  "drive_mounted": false
+}

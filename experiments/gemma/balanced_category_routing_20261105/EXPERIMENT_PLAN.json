@@ -1,0 +1,55 @@
+{
+  "experiment": "balanced_eight_category_v1",
+  "precommitted_utc": "2026-11-05T14:12:07.334104+00:00",
+  "status": "fixed before any training or new inference",
+  "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+  "pilot_adapter_sha256": "6d85e515f4e394907e12e1d5b23ca358f7941519c545af64f85d9b2bc4397121",
+  "data_sha256": "70f15249ea87eaf764ccccc0a686b4d0b6e3e180304a8bd68a52dbf2a88f85d0",
+  "labels": [
+    "GRADE_INFORMATION",
+    "EXPLANATION_INFORMATION",
+    "RECORDED_RESULT",
+    "ASSESSMENT_STATUS",
+    "WORKFLOW_HELP",
+    "SYSTEM_SCOPE",
+    "REFERRAL_REFERENCE",
+    "UNSUPPORTED"
+  ],
+  "hypothesis": "Eight-label competition aligns the optimisation with the category decoder; inverse-frequency example weights may reduce frequent-category dominance. Not established until measured.",
+  "arms": [
+    "eight_way_control",
+    "balanced_eight_way"
+  ],
+  "change": "Loss over eight permitted first-label-token logits; control equal weights; candidate weights N/(8*n_category) using training counts only. No new classification head.",
+  "settings": {
+    "initial_adapter": "original frozen pilot for each arm",
+    "epochs": 3,
+    "steps": 63,
+    "seed": 42,
+    "learning_rate": 0.0002,
+    "batch_size": 1,
+    "gradient_accumulation": 4,
+    "max_tokens": 384,
+    "lora_rank": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.05,
+    "targets": [
+      "q_proj",
+      "v_proj"
+    ],
+    "bf16": true
+  },
+  "evaluation": "Original plus each fixed final arm once on same 81 familiar training and 19 exposed family-disjoint validation questions, plus 8 unscored ambiguous/compound controls. No early stopping, threshold fitting, result-dependent reruns or final selection. Raw accuracy, macro-F1, per-category recall and confusion matrix; app boundaries tested separately.",
+  "constraints": [
+    "No new paraphrases or family edits",
+    "Frozen CSV and original adapter preserved",
+    "Independent final set untouched",
+    "No live answer control",
+    "No clinical validation claim",
+    "Facility evaluation excluded"
+  ],
+  "script_sha256": {
+    "colab_balanced_routing.py": "5246d745a35973880386ad5d4062322bb38db79559df2d31478863cca88a280d",
+    "category_loss.py": "a09c7d7380f935e0477415a2803bef86aa5707e77554a25ee007ae4d77e5dacb"
+  }
+}

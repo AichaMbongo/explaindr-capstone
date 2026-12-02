@@ -1,0 +1,18 @@
+{
+  "verified_on": "2026-11-06",
+  "loss_tests": 3,
+  "guard_tests": 7,
+  "main_assistant_api_tests": 7,
+  "workflow_source_tests": 2,
+  "frontend_build": "passed on 2026-11-05; existing large-chunk warning",
+  "live_gemma_answer_control": false,
+  "independent_final_set_used": false,
+  "clinical_validation": "not_conducted",
+  "files": {
+    "guarded_router.py": "f101a0018eba5dd6bfe7f077346dda0dbe0ba1dcf66cf2254b7947cc9724d272",
+    "test_guarded_router.py": "df11e07650baa8dc24f2b0d18f3f41551816bba520f506a99dda05eb840d0673",
+    "evaluate_guard.py": "2ede00b4e9848bb1670bbf757c8a94327e4330d65919f60818ee3ac7b4a23c0e",
+    "verify_results.py": "d1af8df3ec8083a807e0781a837802baace8bb7fcb3b924664b15dd84474129d",
+    "RESULTS_REVIEW.md": "578cf567390405a290f533c7dc81780ea19c1642cee60e88da9f8ca2b1e6bf0e"
+  }
+}

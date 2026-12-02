@@ -1,0 +1,11 @@
+{
+  "checked_at_utc": "2026-12-02T16:06:37.951998+00:00",
+  "python": "3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "scope": "Application-process external socket connections blocked; loopback HTTP allowed. Not a physical network-disconnection test.",
+  "input_sha256": "8cbb3482b62a7b4c8a7353a4f25ecf5df80b6f39714f35deb8575c14af78e06d",
+  "input_redistributed": false,
+  "checks": {},
+  "passed": false,
+  "error": "RuntimeError: Server stopped; see offline-server-log.txt"
+}

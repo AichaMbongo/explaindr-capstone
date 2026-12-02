@@ -1,0 +1,61 @@
+{
+  "experiment_name": "Baseline - EfficientNet-B0, class-weighted loss, 10 epochs",
+  "timestamp": "2026-06-13 20:53",
+  "model_architecture": "EfficientNet-B0 (ImageNet pre-trained, fine-tuned)",
+  "training_config": {
+    "epochs": 10,
+    "batch_size": 16,
+    "learning_rate": 0.0001,
+    "optimizer": "Adam",
+    "loss_function": "CrossEntropyLoss with inverse-frequency class weights",
+    "image_size": 380,
+    "preprocessing": "Resize + CLAHE (clipLimit=2.0, tileGridSize=8x8)",
+    "augmentation": "RandomHorizontalFlip, RandomRotation(15deg)",
+    "best_epoch": 7
+  },
+  "validation_metrics": {
+    "best_val_qwk": 0.9011
+  },
+  "test_metrics": {
+    "overall_accuracy": 0.8388,
+    "qwk": 0.9057,
+    "stage3_4_sensitivity": 0.7,
+    "per_class": {
+      "Stage 0 (No DR)": {
+        "precision": 0.99,
+        "recall": 0.98,
+        "f1": 0.985,
+        "support": 199
+      },
+      "Stage 1 (Mild)": {
+        "precision": 0.625,
+        "recall": 0.667,
+        "f1": 0.645,
+        "support": 30
+      },
+      "Stage 2 (Moderate)": {
+        "precision": 0.753,
+        "recall": 0.736,
+        "f1": 0.744,
+        "support": 87
+      },
+      "Stage 3 (Severe)": {
+        "precision": 0.333,
+        "recall": 0.412,
+        "f1": 0.368,
+        "support": 17
+      },
+      "Stage 4 (Proliferative)": {
+        "precision": 0.677,
+        "recall": 0.636,
+        "f1": 0.656,
+        "support": 33
+      }
+    }
+  },
+  "nfr_compliance": {
+    "NFR-07 (accuracy >= 0.75)": "PASS (0.8388)",
+    "NFR-08 (QWK >= 0.75)": "PASS (0.9057)",
+    "NFR-09 (Stage 3/4 sensitivity >= 0.80)": "FAIL (0.7000) - addressed in Experiment 2"
+  }
+}

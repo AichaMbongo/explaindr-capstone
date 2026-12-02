@@ -1,0 +1,29 @@
+{
+  "checked_on": "2026-11-05",
+  "purpose": "verified technical workflow help; no training-data change",
+  "implementation_files": {
+    "frontend/src/components/ClinicianWorkspace.jsx": "45c60e2158cd43b0b9e605ba29bc83414131dd66f98d547c69b3691cce6623ac",
+    "frontend/src/components/workflowApi.js": "d5c85db35ce9c8405f55b49aff3a410c9bd076476e8c4a5d1c24f9bda7f252b4",
+    "backend/routers/screening_sessions.py": "908cdadb474cc0617819b0a707c7096ae616bf7d85d0f374de0e0a1aab544044",
+    "backend/session_store.py": "a1daa513716250c3a0c934b29f86f48bb589d9df9eb4b2ed4007c3f11ac6a406"
+  },
+  "verification_record": "../../output/gemma-router-pilot-20261031/workflow_verification_20261105/WORKFLOW_VERIFICATION.md",
+  "entries": [
+    {
+      "id": "WF01",
+      "questions": [
+        "How do I start a screening?"
+      ],
+      "source_section": "Screening-start browser/API verification; fictional data; no trained inference.",
+      "text": "Select Start screening, then choose the patient. Select an image and the correct eye. Select Analyse image to save the session and process the image. Review the result against the original image. These are instructions; the chatbot has not performed these steps."
+    },
+    {
+      "id": "WF02",
+      "questions": [
+        "How do I choose or replace an image?"
+      ],
+      "source_section": "Image-selection and replacement browser/API verification; JPEG/PNG, 10 MiB limit.",
+      "text": "Select Choose image and choose a JPEG or PNG no larger than 10 MiB. Check the preview and choose the correct eye. Before analysis, use Change image to replace the file. Then select Analyse image. An accepted file or preview does not establish clinical image quality. The chatbot has not uploaded or analysed an image."
+    }
+  ]
+}

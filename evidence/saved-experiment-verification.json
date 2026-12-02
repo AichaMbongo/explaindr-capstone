@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "scope": "Saved predictions and hashes only; no new inference or independent evaluation.",
+  "split_counts": {
+    "train": 81,
+    "development": 19,
+    "unscored_controls": 8
+  },
+  "models": {
+    "original": {
+      "development_correct": 7,
+      "development_total": 19,
+      "macro_f1": 0.3343253968253968
+    },
+    "eight_way_control": {
+      "development_correct": 9,
+      "development_total": 19,
+      "macro_f1": 0.3904761904761905
+    },
+    "balanced_eight_way": {
+      "development_correct": 8,
+      "development_total": 19,
+      "macro_f1": 0.3547619047619047
+    }
+  }
+}

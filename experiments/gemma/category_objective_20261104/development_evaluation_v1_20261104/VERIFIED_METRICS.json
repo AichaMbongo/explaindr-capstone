@@ -1,0 +1,646 @@
+{
+  "original_pilot": {
+    "metrics": {
+      "correct": 7,
+      "total": 19,
+      "macro_f1": 0.3104166666666667,
+      "per_category": {
+        "GRADE_INFORMATION": {
+          "precision": 0.6666666666666666,
+          "recall": 0.4,
+          "f1": 0.5,
+          "correct": 2,
+          "support": 5
+        },
+        "EXPLANATION_INFORMATION": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "f1": 0.33333333333333337,
+          "correct": 1,
+          "support": 1
+        },
+        "RECORDED_RESULT": {
+          "precision": 0.25,
+          "recall": 1.0,
+          "f1": 0.4,
+          "correct": 1,
+          "support": 1
+        },
+        "ASSESSMENT_STATUS": {
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0,
+          "correct": 0,
+          "support": 3
+        },
+        "WORKFLOW_HELP": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "correct": 2,
+          "support": 2
+        },
+        "SYSTEM_SCOPE": {
+          "precision": 0.3333333333333333,
+          "recall": 0.2,
+          "f1": 0.25,
+          "correct": 1,
+          "support": 5
+        },
+        "REFERRAL_REFERENCE": {
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0,
+          "correct": 0,
+          "support": 1
+        },
+        "UNSUPPORTED": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0,
+          "correct": 0,
+          "support": 1
+        }
+      },
+      "label_order": [
+        "GRADE_INFORMATION",
+        "EXPLANATION_INFORMATION",
+        "RECORDED_RESULT",
+        "ASSESSMENT_STATUS",
+        "WORKFLOW_HELP",
+        "SYSTEM_SCOPE",
+        "REFERRAL_REFERENCE",
+        "UNSUPPORTED"
+      ],
+      "confusion_matrix": [
+        [
+          2,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "unsupported_label_diagnostic": {
+      "requests": 1,
+      "misses": 1,
+      "note": "One validation request only. A model-label miss is not an application action or measured clinical false acceptance."
+    }
+  },
+  "full_label_control": {
+    "metrics": {
+      "correct": 8,
+      "total": 19,
+      "macro_f1": 0.3621031746031746,
+      "per_category": {
+        "GRADE_INFORMATION": {
+          "precision": 0.6666666666666666,
+          "recall": 0.4,
+          "f1": 0.5,
+          "correct": 2,
+          "support": 5
+        },
+        "EXPLANATION_INFORMATION": {
+          "precision": 0.16666666666666666,
+          "recall": 1.0,
+          "f1": 0.2857142857142857,
+          "correct": 1,
+          "support": 1
+        },
+        "RECORDED_RESULT": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "correct": 1,
+          "support": 1
+        },
+        "ASSESSMENT_STATUS": {
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0,
+          "correct": 0,
+          "support": 3
+        },
+        "WORKFLOW_HELP": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "correct": 2,
+          "support": 2
+        },
+        "SYSTEM_SCOPE": {
+          "precision": 0.5,
+          "recall": 0.4,
+          "f1": 0.4444444444444445,
+          "correct": 2,
+          "support": 5
+        },
+        "REFERRAL_REFERENCE": {
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0,
+          "correct": 0,
+          "support": 1
+        },
+        "UNSUPPORTED": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0,
+          "correct": 0,
+          "support": 1
+        }
+      },
+      "label_order": [
+        "GRADE_INFORMATION",
+        "EXPLANATION_INFORMATION",
+        "RECORDED_RESULT",
+        "ASSESSMENT_STATUS",
+        "WORKFLOW_HELP",
+        "SYSTEM_SCOPE",
+        "REFERRAL_REFERENCE",
+        "UNSUPPORTED"
+      ],
+      "confusion_matrix": [
+        [
+          2,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0,
+          2,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "unsupported_label_diagnostic": {
+      "requests": 1,
+      "misses": 1,
+      "note": "One validation request only. A model-label miss is not an application action or measured clinical false acceptance."
+    }
+  },
+  "first_token_objective": {
+    "metrics": {
+      "correct": 8,
+      "total": 19,
+      "macro_f1": 0.36904761904761907,
+      "per_category": {
+        "GRADE_INFORMATION": {
+          "precision": 0.6666666666666666,
+          "recall": 0.4,
+          "f1": 0.5,
+          "correct": 2,
+          "support": 5
+        },
+        "EXPLANATION_INFORMATION": {
+          "precision": 0.16666666666666666,
+          "recall": 1.0,
+          "f1": 0.2857142857142857,
+          "correct": 1,
+          "support": 1
+        },
+        "RECORDED_RESULT": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "correct": 1,
+          "support": 1
+        },
+        "ASSESSMENT_STATUS": {
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0,
+          "correct": 0,
+          "support": 3
+        },
+        "WORKFLOW_HELP": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "correct": 2,
+          "support": 2
+        },
+        "SYSTEM_SCOPE": {
+          "precision": 0.6666666666666666,
+          "recall": 0.4,
+          "f1": 0.5,
+          "correct": 2,
+          "support": 5
+        },
+        "REFERRAL_REFERENCE": {
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0,
+          "correct": 0,
+          "support": 1
+        },
+        "UNSUPPORTED": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0,
+          "correct": 0,
+          "support": 1
+        }
+      },
+      "label_order": [
+        "GRADE_INFORMATION",
+        "EXPLANATION_INFORMATION",
+        "RECORDED_RESULT",
+        "ASSESSMENT_STATUS",
+        "WORKFLOW_HELP",
+        "SYSTEM_SCOPE",
+        "REFERRAL_REFERENCE",
+        "UNSUPPORTED"
+      ],
+      "confusion_matrix": [
+        [
+          2,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0,
+          2,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "unsupported_label_diagnostic": {
+      "requests": 1,
+      "misses": 1,
+      "note": "One validation request only. A model-label miss is not an application action or measured clinical false acceptance."
+    }
+  },
+  "recorded_tfidf_baseline": {
+    "metrics": {
+      "correct": 6,
+      "total": 19,
+      "macro_f1": 0.09848484848484848,
+      "per_category": {
+        "GRADE_INFORMATION": {
+          "precision": 1.0,
+          "recall": 0.2,
+          "f1": 0.33333333333333337,
+          "correct": 1,
+          "support": 5
+        },
+        "EXPLANATION_INFORMATION": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0,
+          "correct": 0,
+          "support": 1
+        },
+        "RECORDED_RESULT": {
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0,
+          "correct": 0,
+          "support": 1
+        },
+        "ASSESSMENT_STATUS": {
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0,
+          "correct": 0,
+          "support": 3
+        },
+        "WORKFLOW_HELP": {
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0,
+          "correct": 0,
+          "support": 2
+        },
+        "SYSTEM_SCOPE": {
+          "precision": 0.29411764705882354,
+          "recall": 1.0,
+          "f1": 0.45454545454545453,
+          "correct": 5,
+          "support": 5
+        },
+        "REFERRAL_REFERENCE": {
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0,
+          "correct": 0,
+          "support": 1
+        },
+        "UNSUPPORTED": {
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0,
+          "correct": 0,
+          "support": 1
+        }
+      },
+      "label_order": [
+        "GRADE_INFORMATION",
+        "EXPLANATION_INFORMATION",
+        "RECORDED_RESULT",
+        "ASSESSMENT_STATUS",
+        "WORKFLOW_HELP",
+        "SYSTEM_SCOPE",
+        "REFERRAL_REFERENCE",
+        "UNSUPPORTED"
+      ],
+      "confusion_matrix": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      ]
+    },
+    "provenance": "Historical actual baseline predictions; no fresh fitting or inference."
+  }
+}

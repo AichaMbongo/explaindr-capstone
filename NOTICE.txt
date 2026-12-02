@@ -1,0 +1,18 @@
+Gemma is provided under and subject to the Gemma Terms of Use found at gemma.ai/resources/terms
+
+The experimental LoRA adapters in experiments/gemma are project-trained
+modifications for eight-category question-routing research, based on
+google/gemma-3-1b-it. They are not Google's original base weights and are not
+enabled in the live ExplainDR assistant. See MODEL-CARD.md and the experiment
+plans for modifications, results and limitations.
+
+Use and distribution of these Gemma derivatives is subject to the accompanying
+Gemma Terms of Use, including the use restrictions in section 3.2 and the Gemma
+Prohibited Use Policy. These requirements apply to subsequent recipients too.
+The full base model is not included; obtain it separately through its official
+authorised access process.
+
+Other external datasets, articles and software retain their own terms and
+copyrights. No blanket open-source licence has been assigned to all contents
+of this research submission. Inclusion for review does not relicense third-party
+materials. This package does not claim clinical approval or Google endorsement.

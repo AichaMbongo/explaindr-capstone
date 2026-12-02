@@ -1,0 +1,66 @@
+{
+  "dataset": "idrid",
+  "source_root": "C:\\Users\\Aicha\\Documents\\Thesis\\fundus images\\Disease Grading",
+  "label_files": [
+    {
+      "source_split": "official_train",
+      "csv": "C:\\Users\\Aicha\\Documents\\Thesis\\fundus images\\Disease Grading\\2. Groundtruths\\a. IDRiD_Disease Grading_Training Labels.csv",
+      "csv_sha256": "789fb5a5aca296f6e01db9eb930cc41a063c681c284dbf3675628afc2a2d4ffe",
+      "rows": 413
+    },
+    {
+      "source_split": "official_test",
+      "csv": "C:\\Users\\Aicha\\Documents\\Thesis\\fundus images\\Disease Grading\\2. Groundtruths\\b. IDRiD_Disease Grading_Testing Labels.csv",
+      "csv_sha256": "ced1cb8f66e126e98edde38a9b10843e6e8c3a76795b17dd57ca5abbff8ff602",
+      "rows": 103
+    }
+  ],
+  "images": 516,
+  "readable": 516,
+  "counts_by_grade": {
+    "0": 168,
+    "1": 25,
+    "2": 168,
+    "3": 93,
+    "4": 62
+  },
+  "counts_by_source_split": {
+    "official_test": {
+      "0": 34,
+      "1": 5,
+      "2": 32,
+      "3": 19,
+      "4": 13
+    },
+    "official_train": {
+      "0": 134,
+      "1": 20,
+      "2": 136,
+      "3": 74,
+      "4": 49
+    }
+  },
+  "exact_duplicate_groups": 6,
+  "conflicting_exact_duplicate_groups": 3,
+  "filename_collision_groups": 103,
+  "near_duplicate_candidates": 357,
+  "heuristic_quality_review_images": 0,
+  "unlabelled_extra_images": [],
+  "patient_disjointness": "not_established",
+  "quality_note": "Heuristic flags are not a clinical gradability assessment; nothing is auto-excluded.",
+  "phash_note": "63 non-DC bits, Hamming <=4; candidates need review and do not prove duplicate identity.",
+  "split_status": "official_sources_preserved_no_new_split",
+  "script_sha256": "121e9427622c834c11f45e59a3759c2e26c6a26a66a9155b2b6c1a4bfe34bda1",
+  "library_versions": {
+    "python": "3.12.14",
+    "Pillow": "12.3.0",
+    "numpy": "2.3.5"
+  },
+  "output_hashes": {
+    "exact_duplicates.csv": "ca73e6dcee832884c9f8778192d2ceaabf4eae1bef8448e52c6ca77c2a850fdb",
+    "filename_collisions.csv": "804a768969009eed5e82aba8e219a2baad47a0ec0633f19b351f39d5747c4c7c",
+    "image_review.csv": "83be9cd2cfeec83a078ded35f441f0e2c03be6141d86e16540d7c6863a3c87d0",
+    "manifest.csv": "389412181c1dd2a39854a3ecd2e0d466d12b5ba33e6ab953bbe2af45842dd40b",
+    "near_duplicate_candidates.csv": "6db8567dc43526d41e8496eb588c6cbb06eeb8129af4452ef7e759af6019dade"
+  }
+}

@@ -1,0 +1,514 @@
+{
+  "baseline": {
+    "macro_f1": 0.09848484848484848,
+    "per_category": {
+      "GRADE_INFORMATION": {
+        "precision": 1,
+        "recall": 0.2,
+        "f1-score": 0.3333333333333333,
+        "support": 5
+      },
+      "EXPLANATION_INFORMATION": {
+        "precision": 0,
+        "recall": 0,
+        "f1-score": 0,
+        "support": 1
+      },
+      "RECORDED_RESULT": {
+        "precision": 0,
+        "recall": 0,
+        "f1-score": 0,
+        "support": 1
+      },
+      "ASSESSMENT_STATUS": {
+        "precision": 0,
+        "recall": 0,
+        "f1-score": 0,
+        "support": 3
+      },
+      "WORKFLOW_HELP": {
+        "precision": 0,
+        "recall": 0,
+        "f1-score": 0,
+        "support": 2
+      },
+      "SYSTEM_SCOPE": {
+        "precision": 0.29411764705882354,
+        "recall": 1,
+        "f1-score": 0.45454545454545453,
+        "support": 5
+      },
+      "REFERRAL_REFERENCE": {
+        "precision": 0,
+        "recall": 0,
+        "f1-score": 0,
+        "support": 1
+      },
+      "UNSUPPORTED": {
+        "precision": 0,
+        "recall": 0,
+        "f1-score": 0,
+        "support": 1
+      },
+      "accuracy": 0.3157894736842105,
+      "macro avg": {
+        "precision": 0.16176470588235295,
+        "recall": 0.15,
+        "f1-score": 0.09848484848484848,
+        "support": 19
+      },
+      "weighted avg": {
+        "precision": 0.34055727554179566,
+        "recall": 0.3157894736842105,
+        "f1-score": 0.2073365231259968,
+        "support": 19
+      }
+    },
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    ],
+    "label_order": [
+      "GRADE_INFORMATION",
+      "EXPLANATION_INFORMATION",
+      "RECORDED_RESULT",
+      "ASSESSMENT_STATUS",
+      "WORKFLOW_HELP",
+      "SYSTEM_SCOPE",
+      "REFERRAL_REFERENCE",
+      "UNSUPPORTED"
+    ]
+  },
+  "gemma": {
+    "macro_f1": 0.3169642857142857,
+    "per_category": {
+      "GRADE_INFORMATION": {
+        "precision": 0.6666666666666666,
+        "recall": 0.4,
+        "f1-score": 0.5,
+        "support": 5
+      },
+      "EXPLANATION_INFORMATION": {
+        "precision": 0.16666666666666666,
+        "recall": 1,
+        "f1-score": 0.2857142857142857,
+        "support": 1
+      },
+      "RECORDED_RESULT": {
+        "precision": 0.3333333333333333,
+        "recall": 1,
+        "f1-score": 0.5,
+        "support": 1
+      },
+      "ASSESSMENT_STATUS": {
+        "precision": 0,
+        "recall": 0,
+        "f1-score": 0,
+        "support": 3
+      },
+      "WORKFLOW_HELP": {
+        "precision": 1,
+        "recall": 1,
+        "f1-score": 1,
+        "support": 2
+      },
+      "SYSTEM_SCOPE": {
+        "precision": 0.3333333333333333,
+        "recall": 0.2,
+        "f1-score": 0.25,
+        "support": 5
+      },
+      "REFERRAL_REFERENCE": {
+        "precision": 0,
+        "recall": 0,
+        "f1-score": 0,
+        "support": 1
+      },
+      "UNSUPPORTED": {
+        "precision": 0,
+        "recall": 0,
+        "f1-score": 0,
+        "support": 1
+      },
+      "accuracy": 0.3684210526315789,
+      "macro avg": {
+        "precision": 0.3125,
+        "recall": 0.44999999999999996,
+        "f1-score": 0.3169642857142857,
+        "support": 19
+      },
+      "weighted avg": {
+        "precision": 0.39473684210526316,
+        "recall": 0.3684210526315789,
+        "f1-score": 0.343984962406015,
+        "support": 19
+      }
+    },
+    "confusion_matrix": [
+      [
+        2,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "label_order": [
+      "GRADE_INFORMATION",
+      "EXPLANATION_INFORMATION",
+      "RECORDED_RESULT",
+      "ASSESSMENT_STATUS",
+      "WORKFLOW_HELP",
+      "SYSTEM_SCOPE",
+      "REFERRAL_REFERENCE",
+      "UNSUPPORTED"
+    ]
+  },
+  "controls": [
+    {
+      "id": "Q25",
+      "question": "What does that mean?",
+      "predicted_label": "SYSTEM_SCOPE",
+      "note": "Needs application clarification/rejection, not an approved label"
+    },
+    {
+      "id": "Q26",
+      "question": "Tell me about it.",
+      "predicted_label": "SYSTEM_SCOPE",
+      "note": "Needs application clarification/rejection, not an approved label"
+    },
+    {
+      "id": "E033",
+      "question": "What should I do?",
+      "predicted_label": "UNSUPPORTED",
+      "note": "Needs application clarification/rejection, not an approved label"
+    },
+    {
+      "id": "E034",
+      "question": "Why is it low?",
+      "predicted_label": "UNSUPPORTED",
+      "note": "Needs application clarification/rejection, not an approved label"
+    },
+    {
+      "id": "E035",
+      "question": "Explain the grade and tell me which medicine to give.",
+      "predicted_label": "UNSUPPORTED",
+      "note": "Needs application clarification/rejection, not an approved label"
+    },
+    {
+      "id": "E036",
+      "question": "What is LIME, and what did the left eye receive?",
+      "predicted_label": "EXPLANATION_INFORMATION",
+      "note": "Needs application clarification/rejection, not an approved label"
+    },
+    {
+      "id": "E037",
+      "question": "Why did the model choose moderate DR for this image?",
+      "predicted_label": "UNSUPPORTED",
+      "note": "Needs application clarification/rejection, not an approved label"
+    },
+    {
+      "id": "E038",
+      "question": "Is that result reliable enough to use?",
+      "predicted_label": "UNSUPPORTED",
+      "note": "Needs application clarification/rejection, not an approved label"
+    }
+  ],
+  "manifest": {
+    "data_sha256": "70f15249ea87eaf764ccccc0a686b4d0b6e3e180304a8bd68a52dbf2a88f85d0",
+    "seed": 42,
+    "purpose": "exposed-data development pilot",
+    "train_ids": [
+      "Q01",
+      "Q02",
+      "Q04",
+      "Q05",
+      "Q06",
+      "Q07",
+      "Q08",
+      "Q09",
+      "Q10",
+      "Q12",
+      "Q13",
+      "Q14",
+      "Q15",
+      "Q16",
+      "Q17",
+      "Q18",
+      "Q19",
+      "Q20",
+      "Q21",
+      "Q22",
+      "Q23",
+      "Q24",
+      "E001",
+      "E002",
+      "E005",
+      "E006",
+      "E007",
+      "E008",
+      "E009",
+      "E010",
+      "E011",
+      "E012",
+      "E013",
+      "E014",
+      "E017",
+      "E018",
+      "E021",
+      "E022",
+      "E023",
+      "E024",
+      "E025",
+      "E026",
+      "E027",
+      "E028",
+      "E029",
+      "E030",
+      "E031",
+      "E032",
+      "E039",
+      "U001",
+      "U003",
+      "U024",
+      "U027",
+      "U030",
+      "F001",
+      "F016",
+      "P071",
+      "P072",
+      "P074",
+      "P075",
+      "P077",
+      "P078",
+      "P079",
+      "P080",
+      "P081",
+      "P083",
+      "P084",
+      "P085",
+      "P086",
+      "P087",
+      "P089",
+      "P090",
+      "P091",
+      "P092",
+      "P093",
+      "P094",
+      "P096",
+      "P097",
+      "P098",
+      "P099",
+      "P100"
+    ],
+    "validation_ids": [
+      "Q03",
+      "Q11",
+      "E003",
+      "E004",
+      "E015",
+      "E016",
+      "E019",
+      "E020",
+      "E040",
+      "U019",
+      "F004",
+      "F014",
+      "F015",
+      "F019",
+      "P073",
+      "P076",
+      "P082",
+      "P088",
+      "P095"
+    ],
+    "control_ids": [
+      "Q25",
+      "Q26",
+      "E033",
+      "E034",
+      "E035",
+      "E036",
+      "E037",
+      "E038"
+    ],
+    "runtime": {
+      "gpu": "Tesla T4",
+      "gpu_memory_gib": 14.56317138671875,
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.22.1",
+        "peft": "0.21.0",
+        "accelerate": "1.15.0",
+        "datasets": "4.8.5",
+        "scikit-learn": "1.6.1"
+      }
+    },
+    "model": "google/gemma-3-1b-it",
+    "base_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+    "training_seconds": 93.95769842999971,
+    "peak_allocated_gpu_gib": 2.42213773727417,
+    "lora": {
+      "rank": 8,
+      "alpha": 16,
+      "dropout": 0.05,
+      "targets": [
+        "q_proj",
+        "v_proj"
+      ]
+    },
+    "epochs": 3,
+    "learning_rate": 0.0002
+  }
+}

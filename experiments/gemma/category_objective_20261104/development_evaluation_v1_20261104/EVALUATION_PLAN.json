@@ -1,0 +1,26 @@
+{
+  "experiment": "category_continuation_development_evaluation_v1",
+  "prepared_date": "2026-11-04",
+  "script_sha256": "05d0bd906bb4b905acd4735df275044ec0b9896a50cd3fa50308986478bbdc6b",
+  "models": [
+    "original_pilot",
+    "full_label_control",
+    "first_token_objective"
+  ],
+  "protocol": "Same 19 frozen development validation questions and same first-token decoder for all three models. Eight ambiguous/combined controls reported separately without invented single-category truth.",
+  "training_performed": false,
+  "threshold_tuning": false,
+  "new_questions": false,
+  "live_app_change": false,
+  "independent_final_evaluation": false,
+  "prior_exposure": "All questions and earlier validation outcomes have been exposed during previous development. Family-disjoint partition is preserved, but this reuse cannot establish independent generalisation.",
+  "metrics": [
+    "macro-F1",
+    "per-category precision/recall/F1",
+    "confusion matrix",
+    "validation accuracy",
+    "UNSUPPORTED-label misses on the one frozen unsupported validation question, clearly distinguished from application false acceptance"
+  ],
+  "application_replay": "Compare the imported labels alongside existing deterministic answers and permission checks without granting labels authority. Whole combined-request labels do not stand in for part-level model inference.",
+  "selection": "No final selection or V29 main-experiment pass inferred from this small exposed-data development comparison."
+}

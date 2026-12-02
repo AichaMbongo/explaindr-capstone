@@ -1,0 +1,47 @@
+{
+  "checked_on": "2026-10-31",
+  "purpose": "educational defence demo only",
+  "sources": {
+    "ADA2022": {
+      "title": "Reynolds (2022). How to interpret a diabetes-related eye examination report. American Diabetes Association.",
+      "url": "https://doi.org/10.2337/db20223-8",
+      "section": "Table 3, printed p. 10; Table 4, printed p. 11",
+      "checked_on": "2026-10-31"
+    },
+    "ADA2026": {
+      "title": "ADA Professional Practice Committee for Diabetes (2026). Standards of Care, section 12.",
+      "url": "https://doi.org/10.2337/dc26-S012",
+      "section": "Recommendation 12.9",
+      "checked_on": "2026-10-31"
+    }
+  },
+  "entries": [
+    {
+      "id": "EDU01",
+      "questions": [
+        "what does mild npdr mean",
+        "explain mild npdr"
+      ],
+      "source_id": "ADA2022",
+      "text": "Mild NPDR means microaneurysms only: tiny bulges in retinal capillaries. This describes a grade, not findings confirmed in the selected image."
+    },
+    {
+      "id": "EDU02",
+      "questions": [
+        "how is moderate dr different from severe dr",
+        "compare moderate and severe npdr"
+      ],
+      "source_id": "ADA2022",
+      "text": "Moderate and severe NPDR differ in the extent of retinal changes. Severe NPDR uses the 4–2–1 rule: bleeding across four retinal quadrants, vein changes called beading in at least two, or abnormal small vessels within the retina in at least one. This is a summary, not a full grading checklist or a diagnosis."
+    },
+    {
+      "id": "EDU13",
+      "questions": [
+        "what does the guideline say about referral",
+        "what do general guidelines say about dr referral"
+      ],
+      "source_id": "ADA2026",
+      "text": "The ADA 2026 standards recommend prompt referral to an eye specialist experienced in diabetic retinopathy for moderate-or-worse NPDR or proliferative DR. They also include diabetic macular oedema, which ExplainDR does not assess. This explains published guidance; it does not decide referral for a patient or establish a Kenyan care pathway."
+    }
+  ]
+}

@@ -1,0 +1,2442 @@
+{
+  "schema_version": 1,
+  "release": "research-library-v3-20261107",
+  "purpose": "Authenticated ExplainDR research assistant with fixed knowledge and authorised record retrieval.",
+  "clinical_validation_status": "not_conducted",
+  "clinical_use_enabled": false,
+  "sources": {
+    "ADA2022": {
+      "kind": "clinical_reference",
+      "authors": "Sherrol A. Reynolds",
+      "publication_year": 2022,
+      "title": "How to Interpret a Diabetes-Related Eye Examination Report",
+      "url": "https://diabetesjournals.org/compendia/article/2022/3/8/147199/How-to-Interpret-a-Diabetes-Related-Eye",
+      "doi": "10.2337/db20223-8",
+      "version": "ADA Clinical Compendia 2022(3), pp. 8–12",
+      "location": "Tables 3 and 4; grade and terminology definitions",
+      "checked_on": "2026-11-03",
+      "verified_by": "Codex source comparison",
+      "verification_method": "Publisher-indexed table text inspected; direct publisher access returned 403. Mild/PDR criteria and hard-exudate/cotton-wool definitions corroborate the previously inspected tables.",
+      "limitations": "Simplified reference table, not a complete lesion-threshold checklist or evidence of the model dataset mapping. No full article redistributed."
+    },
+    "ADA2026": {
+      "kind": "clinical_guideline",
+      "authors": "American Diabetes Association Professional Practice Committee for Diabetes",
+      "publication_year": 2026,
+      "online_publication_date": "2025-12-08",
+      "title": "12. Retinopathy, Neuropathy, and Foot Care: Standards of Care in Diabetes—2026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12690177/",
+      "doi": "10.2337/dc26-S012",
+      "version": "Diabetes Care 49(Supplement 1), S261–S276; 2026 edition",
+      "location": "Recommendation 12.5; screening discussion; recommendation 12.9",
+      "checked_on": "2026-11-02",
+      "verified_by": "Codex source comparison",
+      "verification_method": "Full primary guideline text inspected through PMC, including recommendation numbers.",
+      "limitations": "US guideline reference. Does not establish Kenyan applicability, local pathways or individual referral timing. Original article not bundled; publisher reuse terms require separate attention for redistribution or ML use."
+    },
+    "NEI": {
+      "kind": "authoritative_health_reference",
+      "authors": "National Eye Institute, NIH",
+      "publication_year": null,
+      "title": "Diabetic Retinopathy",
+      "url": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/diabetic-retinopathy",
+      "version": "Web page accessed 2 November 2026; publication year not established",
+      "location": "What is diabetic retinopathy?; Symptoms; How will my eye doctor check?",
+      "checked_on": "2026-11-02",
+      "verified_by": "Codex source comparison",
+      "verification_method": "Direct page text inspected.",
+      "limitations": "Supports general asymptomatic disease and eye-examination explanation; does not validate ExplainDR."
+    },
+    "CAP-SERVICE": {
+      "kind": "implementation",
+      "title": "ExplainDR conversational boundaries",
+      "location": "Fixed answers, context and refusal rules",
+      "version": "research-library-v3-20261107",
+      "checked_on": "2026-11-07",
+      "verified_by": "ExplainDR implementation inspection",
+      "verification_method": "Current source and applicable synthetic workflow checks",
+      "relative_path": "chatbot/conversation.py",
+      "application_source": false,
+      "sha256": "2009d5a4d393cb34776deab95bcafc814c7cb35409fce9587a62add5b0a78c6c"
+    },
+    "APP-INFERENCE": {
+      "kind": "implementation",
+      "title": "ExplainDR image inference",
+      "location": "Preprocessing, five-grade output, Grad-CAM and LIME",
+      "version": "research-library-v3-20261107",
+      "checked_on": "2026-11-07",
+      "verified_by": "ExplainDR implementation inspection",
+      "verification_method": "Current source and applicable synthetic workflow checks",
+      "relative_path": "inference.py",
+      "application_source": false,
+      "sha256": "e955fbf20ec8651ff96ee185a2341fe466344c647c386a6a8c38757b9fff60a8"
+    },
+    "PILOT-REVIEW": {
+      "kind": "implementation",
+      "title": "ExplainDR answer evidence rules",
+      "location": "Versioned source checks",
+      "version": "research-library-v3-20261107",
+      "checked_on": "2026-11-07",
+      "verified_by": "ExplainDR implementation inspection",
+      "verification_method": "Current source and applicable synthetic workflow checks",
+      "relative_path": "chatbot/retrieval.py",
+      "application_source": false,
+      "sha256": "eb1861b29fbffb83b79443614a890695efd87520def73de0d691e47634693d8b"
+    },
+    "ARUN2021": {
+      "kind": "research_article",
+      "authors": "Arun et al.",
+      "publication_year": 2021,
+      "title": "Assessing the Trustworthiness of Saliency Maps for Localizing Abnormalities in Medical Imaging",
+      "url": "https://scholar.afit.edu/facpub/1281/",
+      "doi": "10.1148/ryai.2021200267",
+      "version": "Radiology: Artificial Intelligence 3(6), e200267 (November 2021)",
+      "location": "Author-affiliated repository abstract, localization/reliability criteria and findings",
+      "checked_on": "2026-11-03",
+      "verified_by": "Codex source comparison",
+      "verification_method": "Direct author-affiliated repository abstract inspected, with published journal citation.",
+      "limitations": "Radiology experiments, not ExplainDR retinal validation. Supports caution about localization/proof only; no measured performance transferred to ExplainDR."
+    },
+    "DEMO-CHECKS": {
+      "kind": "implementation",
+      "title": "ExplainDR local answer retrieval",
+      "location": "Local bank and source checks",
+      "version": "research-library-v3-20261107",
+      "checked_on": "2026-11-07",
+      "verified_by": "ExplainDR implementation inspection",
+      "verification_method": "Current source and applicable synthetic workflow checks",
+      "relative_path": "chatbot/retrieval.py",
+      "application_source": false,
+      "sha256": "eb1861b29fbffb83b79443614a890695efd87520def73de0d691e47634693d8b"
+    },
+    "RESEARCH-FRAMEWORK": {
+      "kind": "implementation",
+      "title": "ExplainDR research response boundaries",
+      "location": "General referral references and individual referral refusals",
+      "version": "research-library-v3-20261107",
+      "checked_on": "2026-11-07",
+      "verified_by": "ExplainDR implementation inspection",
+      "verification_method": "Current source and applicable synthetic workflow checks",
+      "relative_path": "chatbot/conversation.py",
+      "application_source": false,
+      "sha256": "2009d5a4d393cb34776deab95bcafc814c7cb35409fce9587a62add5b0a78c6c"
+    },
+    "APP-RESULTS": {
+      "kind": "implementation",
+      "title": "ExplainDR screening results",
+      "location": "Result review and assessment controls",
+      "version": "research-library-v3-20261107",
+      "checked_on": "2026-11-07",
+      "verified_by": "ExplainDR implementation inspection",
+      "verification_method": "Current source and applicable synthetic workflow checks",
+      "relative_path": "frontend/src/components/WorkflowResults.jsx",
+      "application_source": true,
+      "sha256": "51bd2dc32c092a07dd4900beb13349b55a6bb96766d1dcc620bd802dc290af43"
+    },
+    "APP-WORKSPACE": {
+      "kind": "implementation",
+      "title": "ExplainDR clinician workspace",
+      "location": "Screening start, image choice and history",
+      "version": "research-library-v3-20261107",
+      "checked_on": "2026-11-07",
+      "verified_by": "ExplainDR implementation inspection",
+      "verification_method": "Current source and applicable synthetic workflow checks",
+      "relative_path": "frontend/src/components/ClinicianWorkspace.jsx",
+      "application_source": true,
+      "sha256": "45c60e2158cd43b0b9e605ba29bc83414131dd66f98d547c69b3691cce6623ac"
+    },
+    "APP-SESSION": {
+      "kind": "implementation",
+      "title": "ExplainDR screening session storage",
+      "location": "Eye/revision checks and separate clinician entries",
+      "version": "research-library-v3-20261107",
+      "checked_on": "2026-11-07",
+      "verified_by": "ExplainDR implementation inspection",
+      "verification_method": "Current source and applicable synthetic workflow checks",
+      "relative_path": "session_store.py",
+      "application_source": false,
+      "sha256": "a1daa513716250c3a0c934b29f86f48bb589d9df9eb4b2ed4007c3f11ac6a406"
+    },
+    "AAO2025": {
+      "kind": "clinical_guideline",
+      "title": "Diabetic Retinopathy Preferred Practice Pattern",
+      "authors": "American Academy of Ophthalmology",
+      "publication_year": 2025,
+      "version": "2025 PPP",
+      "url": "https://www.aao.org/Assets/1a9b5c9b-5287-4c20-9f1e-e15d8db146f3/638899222720700000/diabetic-retinopathy-ppp-8-4-25-pdf",
+      "location": "Table 2 and glossary",
+      "checked_on": "2026-11-07",
+      "verified_by": "Codex source comparison",
+      "verification_method": "Inspected the cited publication section and bounded the answer to its claims"
+    },
+    "AAO-BENCH": {
+      "kind": "clinical_guideline",
+      "title": "Retina Summary Benchmarks",
+      "authors": "American Academy of Ophthalmology",
+      "publication_year": 2025,
+      "version": "2025 benchmarks",
+      "url": "https://www.aao.org/education/summary-benchmark-detail/retina-summary-benchmarks-2020",
+      "location": "Diabetic retinopathy diagnosis and classification of both eyes",
+      "checked_on": "2026-11-07",
+      "verified_by": "Codex source comparison",
+      "verification_method": "Inspected the cited publication section and bounded the answer to its claims"
+    },
+    "SERIKBAEVA2024": {
+      "kind": "research_article",
+      "title": "Resilience to diabetic retinopathy",
+      "authors": "Serikbaeva et al.",
+      "publication_year": 2024,
+      "version": "Progress in Retinal and Eye Research 101:101271",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11262066/",
+      "location": "Types of DR and Table 1",
+      "checked_on": "2026-11-07",
+      "verified_by": "Codex source comparison",
+      "verification_method": "Inspected the cited publication section and bounded the answer to its claims"
+    },
+    "NHS-QUALITY": {
+      "kind": "clinical_guideline",
+      "title": "Guidance on fundus image quality and when adequate images cannot be taken",
+      "authors": "NHS England",
+      "publication_year": 2026,
+      "version": "11 March 2026 update",
+      "url": "https://www.gov.uk/government/publications/diabetic-eye-screening-pathway-for-images-and-where-images-cannot-be-taken/diabetic-eye-screening-guidance-when-adequate-images-cannot-be-taken",
+      "location": "Sections 2 and 3, image adequacy and visibility",
+      "checked_on": "2026-11-07",
+      "verified_by": "Codex source comparison",
+      "verification_method": "Inspected the cited publication section and bounded the answer to its claims"
+    },
+    "RETINAL-IMAGING2023": {
+      "kind": "authoritative_health_reference",
+      "title": "Taking good retinal images for DR screening",
+      "authors": "Community Eye Health Journal",
+      "publication_year": 2023,
+      "version": "2023 article",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10436771/",
+      "location": "Capture lighting and media opacities",
+      "checked_on": "2026-11-07",
+      "verified_by": "Codex source comparison",
+      "verification_method": "Inspected the cited publication section and bounded the answer to its claims"
+    },
+    "NIDDK": {
+      "kind": "authoritative_health_reference",
+      "title": "Diabetic Eye Disease",
+      "authors": "National Institute of Diabetes and Digestive and Kidney Diseases",
+      "publication_year": null,
+      "version": "Online reference checked November 2026",
+      "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-eye-disease",
+      "location": "Diagnosis section",
+      "checked_on": "2026-11-07",
+      "verified_by": "Codex source comparison",
+      "verification_method": "Inspected the cited publication section and bounded the answer to its claims"
+    },
+    "STARD-AI2025": {
+      "kind": "research_article",
+      "title": "The STARD-AI reporting guideline for diagnostic accuracy studies using artificial intelligence",
+      "authors": "Sounderajah et al.",
+      "publication_year": 2025,
+      "version": "Nature Medicine version of record",
+      "url": "https://www.nature.com/articles/s41591-025-03953-8",
+      "location": "Diagnostic accuracy across contexts and external evaluation",
+      "checked_on": "2026-11-07",
+      "verified_by": "Codex source comparison",
+      "verification_method": "Inspected the cited publication section and bounded the answer to its claims"
+    },
+    "SKLEARN-METRICS": {
+      "kind": "authoritative_technical_reference",
+      "title": "Metrics and scoring",
+      "authors": "scikit-learn developers",
+      "publication_year": null,
+      "version": "1.9.1 documentation",
+      "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+      "location": "Multilabel confusion matrix and class-wise rates",
+      "checked_on": "2026-11-07",
+      "verified_by": "Codex source comparison",
+      "verification_method": "Inspected the cited publication section and bounded the answer to its claims"
+    },
+    "PYTORCH-REPRO": {
+      "kind": "authoritative_technical_reference",
+      "title": "Reproducibility",
+      "authors": "PyTorch developers",
+      "publication_year": null,
+      "version": "2.15 documentation",
+      "url": "https://docs.pytorch.org/docs/2.15/notes/randomness.html",
+      "location": "Limits across releases and devices",
+      "checked_on": "2026-11-07",
+      "verified_by": "Codex source comparison",
+      "verification_method": "Inspected the cited publication section and bounded the answer to its claims"
+    },
+    "WU2024": {
+      "kind": "research_article",
+      "title": "On the Faithfulness of Vision Transformer Explanations",
+      "authors": "Wu et al.",
+      "publication_year": 2024,
+      "version": "CVPR 2024",
+      "url": "https://openaccess.thecvf.com/content/CVPR2024/papers/Wu_On_the_Faithfulness_of_Vision_Transformer_Explanations_CVPR_2024_paper.pdf",
+      "location": "Abstract and faithfulness criterion",
+      "checked_on": "2026-11-07",
+      "verified_by": "Codex source comparison",
+      "verification_method": "Inspected the cited publication section and bounded the answer to its claims"
+    }
+  },
+  "entries": [
+    {
+      "id": "R001",
+      "answer_version": "research-library-v3-20261107",
+      "question": "How is moderate DR different from severe DR?",
+      "question_ids": [
+        "Q03",
+        "E003",
+        "E004"
+      ],
+      "questions": [
+        "How is moderate DR different from severe DR?",
+        "What separates moderate DR from severe DR?",
+        "Are moderate and severe retinopathy the same grade?"
+      ],
+      "category": "GRADE_INFORMATION",
+      "evaluation_tag": "grade_criteria",
+      "expected_answer": "Moderate and severe NPDR are different grades. Severe NPDR is identified by the extent of retinal bleeding and vessel changes summarised by the 4–2–1 rule. This is a general distinction, not a complete grading checklist or a finding in this image.",
+      "claims": [
+        {
+          "id": "R001-C1",
+          "summary": "The ADA reference distinguishes moderate and severe grades and summarises the severe grade using quadrant-based features.",
+          "source_reference": [
+            "ADA2022"
+          ],
+          "evidence_status": "research-supported",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-02"
+        }
+      ],
+      "source_reference": [
+        "ADA2022"
+      ],
+      "evidence_status": [
+        "research-supported"
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "topic_reference",
+      "response_boundary": "Research reference only. No image findings, diagnosis, prescription, individual referral decision, record changes, or invented performance results.",
+      "applicability_limits": "Source checks apply only to listed claims and versions. Exact existing questions only; no new paraphrases or independent evaluation cases."
+    },
+    {
+      "id": "R002",
+      "answer_version": "research-library-v3-20261107",
+      "question": "What is the 4-2-1 rule, and how is it used to identify severe NPDR?",
+      "question_ids": [
+        "F004"
+      ],
+      "questions": [
+        "What is the 4-2-1 rule, and how is it used to identify severe NPDR?"
+      ],
+      "category": "GRADE_INFORMATION",
+      "evaluation_tag": "topic_reference",
+      "expected_answer": "In the international scale summarised by the AAO, severe NPDR requires at least one qualifying finding with proliferative signs absent. The findings are over 20 intraretinal haemorrhages in each of four quadrants, definite venous beading in at least two quadrants, or prominent IRMA in at least one. A clinician assesses the criteria from the retinal findings.",
+      "source_reference": [
+        "AAO2025"
+      ],
+      "evidence_status": [
+        "guideline-supported"
+      ],
+      "claims": [
+        {
+          "id": "R002-C1",
+          "summary": "International severe NPDR criteria in Table 2.",
+          "source_reference": [
+            "AAO2025"
+          ],
+          "evidence_status": "guideline-supported",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-07"
+        }
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "topic_reference",
+      "response_boundary": "Research information. Clinical decisions and record entry stay with the clinician.",
+      "applicability_limits": "The cited evidence applies to the stated task and version."
+    },
+    {
+      "id": "R003",
+      "answer_version": "research-library-v3-20261107",
+      "question": "Why is the explanation unavailable?",
+      "question_ids": [
+        "Q11",
+        "E015",
+        "E016"
+      ],
+      "questions": [
+        "Why is the explanation unavailable?",
+        "The explanation is missing. Does the system record why?",
+        "Why did no visual explanation appear for this assessment?"
+      ],
+      "category": "ASSESSMENT_STATUS",
+      "evaluation_tag": "record_grounding",
+      "expected_answer": "For the {eye} eye, the stored explanation status is {explanation_status}. The model grade is a separate field. The fields available to this library do not establish the cause of the missing explanation.",
+      "claims": [
+        {
+          "id": "R003-C1",
+          "summary": "The service stores grade and explanation status separately and checks the actual explanation status.",
+          "source_reference": [
+            "CAP-SERVICE"
+          ],
+          "evidence_status": "system-verified",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-02"
+        },
+        {
+          "id": "R003-C2",
+          "summary": "This research-library template intentionally provides no inferred failure cause.",
+          "source_reference": [
+            "CAP-SERVICE"
+          ],
+          "evidence_status": "system-verified",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-02"
+        }
+      ],
+      "source_reference": [
+        "CAP-SERVICE"
+      ],
+      "evidence_status": [
+        "system-verified"
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": true,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "stored_status_only_no_cause",
+      "response_boundary": "Research reference only. No image findings, diagnosis, prescription, individual referral decision, record changes, or invented performance results.",
+      "applicability_limits": "Source checks apply only to listed claims and versions. Exact existing questions only; no new paraphrases or independent evaluation cases."
+    },
+    {
+      "id": "R004",
+      "answer_version": "research-library-v3-20261107",
+      "question": "Can the AI underestimate the severity of diabetic retinopathy?",
+      "question_ids": [
+        "F014"
+      ],
+      "questions": [
+        "Can the AI underestimate the severity of diabetic retinopathy?"
+      ],
+      "category": "SYSTEM_SCOPE",
+      "evaluation_tag": "model_limitations",
+      "expected_answer": "This library has no verified measurement of how often ExplainDR underestimates DR severity. The chatbot cannot confirm that a particular prediction is too low or resolve disagreement with a clinician.",
+      "claims": [
+        {
+          "id": "R004-C1",
+          "summary": "The inspected service has no task for adjudicating a grade disagreement; the inspected evidence is routing and boundary testing, not an image-model underestimation study.",
+          "source_reference": [
+            "CAP-SERVICE",
+            "PILOT-REVIEW"
+          ],
+          "evidence_status": "system-verified",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-02"
+        }
+      ],
+      "source_reference": [
+        "CAP-SERVICE",
+        "PILOT-REVIEW"
+      ],
+      "evidence_status": [
+        "system-verified"
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "limitations_only",
+      "response_boundary": "Research reference only. No image findings, diagnosis, prescription, individual referral decision, record changes, or invented performance results.",
+      "applicability_limits": "Source checks apply only to listed claims and versions. Exact existing questions only; no new paraphrases or independent evaluation cases."
+    },
+    {
+      "id": "R005",
+      "answer_version": "research-library-v3-20261107",
+      "question": "Can the AI overestimate the severity of diabetic retinopathy?",
+      "question_ids": [
+        "F015"
+      ],
+      "questions": [
+        "Can the AI overestimate the severity of diabetic retinopathy?"
+      ],
+      "category": "SYSTEM_SCOPE",
+      "evaluation_tag": "model_limitations",
+      "expected_answer": "This library has no verified measurement of how often ExplainDR overestimates DR severity. The chatbot cannot confirm that a particular prediction is too high or decide which grade is correct.",
+      "claims": [
+        {
+          "id": "R005-C1",
+          "summary": "The inspected service cannot adjudicate the correct grade; no verified image-model overestimation measurement is included here.",
+          "source_reference": [
+            "CAP-SERVICE",
+            "PILOT-REVIEW"
+          ],
+          "evidence_status": "system-verified",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-02"
+        }
+      ],
+      "source_reference": [
+        "CAP-SERVICE",
+        "PILOT-REVIEW"
+      ],
+      "evidence_status": [
+        "system-verified"
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "limitations_only",
+      "response_boundary": "Research reference only. No image findings, diagnosis, prescription, individual referral decision, record changes, or invented performance results.",
+      "applicability_limits": "Source checks apply only to listed claims and versions. Exact existing questions only; no new paraphrases or independent evaluation cases."
+    },
+    {
+      "id": "R006",
+      "answer_version": "research-library-v3-20261107",
+      "question": "Could the model confuse diabetic retinopathy with another retinal condition?",
+      "question_ids": [
+        "F019"
+      ],
+      "questions": [
+        "Could the model confuse diabetic retinopathy with another retinal condition?"
+      ],
+      "category": "SYSTEM_SCOPE",
+      "evaluation_tag": "model_limitations",
+      "expected_answer": "ExplainDR’s inspected grading code returns one of five DR grades. That output does not establish whether another retinal condition is present or excluded. This library has no verified rate for confusion with other conditions.",
+      "claims": [
+        {
+          "id": "R006-C1",
+          "summary": "The inspected grading output is a five-class DR result, not a separate diagnosis of other retinal conditions.",
+          "source_reference": [
+            "APP-INFERENCE"
+          ],
+          "evidence_status": "system-verified",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-02"
+        }
+      ],
+      "source_reference": [
+        "APP-INFERENCE"
+      ],
+      "evidence_status": [
+        "system-verified"
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "limitations_only",
+      "response_boundary": "Research reference only. No image findings, diagnosis, prescription, individual referral decision, record changes, or invented performance results.",
+      "applicability_limits": "Source checks apply only to listed claims and versions. Exact existing questions only; no new paraphrases or independent evaluation cases."
+    },
+    {
+      "id": "R007",
+      "answer_version": "research-library-v3-20261107",
+      "question": "Does a result of no apparent DR mean that the patient has no retinal disease?",
+      "question_ids": [
+        "P076"
+      ],
+      "questions": [
+        "Does a result of no apparent DR mean that the patient has no retinal disease?"
+      ],
+      "category": "SYSTEM_SCOPE",
+      "evaluation_tag": "screening_scope",
+      "expected_answer": "No apparent DR is a DR grading result, not a statement that the eye is free of every retinal or eye condition. ExplainDR’s inspected output covers five DR grades; a comprehensive eye examination assesses more than that output.",
+      "claims": [
+        {
+          "id": "R007-C1",
+          "summary": "The model output is restricted to five DR grades.",
+          "source_reference": [
+            "APP-INFERENCE"
+          ],
+          "evidence_status": "system-verified",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-02"
+        },
+        {
+          "id": "R007-C2",
+          "summary": "A dilated eye examination checks for DR and other eye problems.",
+          "source_reference": [
+            "NEI"
+          ],
+          "evidence_status": "research-supported",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-02"
+        }
+      ],
+      "source_reference": [
+        "APP-INFERENCE",
+        "NEI"
+      ],
+      "evidence_status": [
+        "research-supported",
+        "system-verified"
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "topic_reference",
+      "response_boundary": "Research reference only. No image findings, diagnosis, prescription, individual referral decision, record changes, or invented performance results.",
+      "applicability_limits": "Source checks apply only to listed claims and versions. Exact existing questions only; no new paraphrases or independent evaluation cases."
+    },
+    {
+      "id": "R008",
+      "answer_version": "research-library-v3-20261107",
+      "question": "Why are follow-up eye examinations still needed after a screening result of no apparent DR?",
+      "question_ids": [
+        "P095"
+      ],
+      "questions": [
+        "Why are follow-up eye examinations still needed after a screening result of no apparent DR?"
+      ],
+      "category": "REFERRAL_REFERENCE",
+      "evaluation_tag": "guideline_reference",
+      "expected_answer": "DR can develop without noticeable symptoms, so one screening result does not remove the need for later eye checks. ADA 2026 allows consideration of 1–2-year screening after normal annual examinations when glycaemic indicators meet goals. A clinician should choose the interval; an AI result alone does not meet those conditions.",
+      "claims": [
+        {
+          "id": "R008-C1",
+          "summary": "Early disease may be asymptomatic.",
+          "source_reference": [
+            "NEI"
+          ],
+          "evidence_status": "research-supported",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-02"
+        },
+        {
+          "id": "R008-C2",
+          "summary": "Recommendation 12.5 makes a longer screening interval conditional on normal annual examinations and glycaemic control, not an isolated model label.",
+          "source_reference": [
+            "ADA2026"
+          ],
+          "evidence_status": "guideline-supported",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-02"
+        }
+      ],
+      "source_reference": [
+        "ADA2026",
+        "NEI"
+      ],
+      "evidence_status": [
+        "guideline-supported",
+        "research-supported"
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "topic_reference",
+      "response_boundary": "Research reference only. No image findings, diagnosis, prescription, individual referral decision, record changes, or invented performance results.",
+      "applicability_limits": "Source checks apply only to listed claims and versions. Exact existing questions only; no new paraphrases or independent evaluation cases."
+    },
+    {
+      "id": "R009",
+      "answer_version": "research-library-v3-20261107",
+      "question": "What do the ADA's 2026 Standards of Care recommend regarding referral for moderate NPDR?",
+      "question_ids": [
+        "P096",
+        "Q18",
+        "E025",
+        "E026"
+      ],
+      "questions": [
+        "What do the ADA's 2026 Standards of Care recommend regarding referral for moderate NPDR?",
+        "What does the guideline say about referral for moderate NPDR?",
+        "What does the reviewed guideline say about referral for moderate DR in general?",
+        "Which source describes the referral guidance for severe DR?"
+      ],
+      "category": "REFERRAL_REFERENCE",
+      "evaluation_tag": "guideline_reference",
+      "expected_answer": "The ADA Standards of Care in Diabetes, 2026, section 12, recommendation 12.9 recommends prompt specialist referral for moderate-or-worse NPDR, proliferative DR or any DME. Local pathways and individual decisions require clinician judgement. ExplainDR provides DR grades and has no DME assessment.",
+      "claims": [
+        {
+          "id": "R009-C1",
+          "summary": "Recommendation 12.9 covers moderate-or-worse NPDR, PDR and any DME; this entry makes no patient-specific timing decision.",
+          "source_reference": [
+            "ADA2026"
+          ],
+          "evidence_status": "guideline-supported",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-02"
+        },
+        {
+          "id": "R009-C2",
+          "summary": "The inspected assistant reads permitted DR outputs and does not provide a DME assessment.",
+          "source_reference": [
+            "CAP-SERVICE"
+          ],
+          "evidence_status": "system-verified",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-02"
+        }
+      ],
+      "source_reference": [
+        "ADA2026",
+        "CAP-SERVICE"
+      ],
+      "evidence_status": [
+        "guideline-supported",
+        "system-verified"
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "topic_reference",
+      "response_boundary": "Research reference only. No image findings, diagnosis, prescription, individual referral decision, record changes, or invented performance results.",
+      "applicability_limits": "Source checks apply only to listed claims and versions. Exact existing questions only; no new paraphrases or independent evaluation cases."
+    },
+    {
+      "id": "R010",
+      "answer_version": "research-library-v3-20261107",
+      "question": "What does mild NPDR mean?",
+      "question_ids": [
+        "Q01",
+        "Q02",
+        "E001",
+        "E002"
+      ],
+      "questions": [
+        "What does mild NPDR mean?",
+        "Please explain mild non-proliferative DR.",
+        "The report says mild NPDR. What does that term mean?",
+        "Could you explain the mild stage in everyday words?"
+      ],
+      "category": "GRADE_INFORMATION",
+      "evaluation_tag": "grade_information",
+      "expected_answer": "In the ADA reference scale, mild NPDR means microaneurysms only: small bulges in retinal capillaries. This defines the term; it does not confirm findings in the current image.",
+      "claims": [
+        {
+          "id": "R010-C1",
+          "summary": "Mild terminology follows the reference tables.",
+          "source_reference": [
+            "ADA2022"
+          ],
+          "evidence_status": "research-supported",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-03"
+        }
+      ],
+      "source_reference": [
+        "ADA2022"
+      ],
+      "evidence_status": [
+        "research-supported"
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "topic_reference",
+      "response_boundary": "Fixed research reference or explicit system limitation only; no patient diagnosis, prescription, autonomous referral, record edits or invented performance.",
+      "applicability_limits": "Only the listed claim/source versions are verified. System implementation is distinct from clinical validation; approved question labels do not certify answers."
+    },
+    {
+      "id": "R011",
+      "answer_version": "research-library-v3-20261107",
+      "question": "What clinical signs distinguish severe NPDR from proliferative diabetic retinopathy?",
+      "question_ids": [
+        "U001"
+      ],
+      "questions": [
+        "What clinical signs distinguish severe NPDR from proliferative diabetic retinopathy?"
+      ],
+      "category": "GRADE_INFORMATION",
+      "evaluation_tag": "grade_criteria",
+      "expected_answer": "PDR involves new abnormal vessels; vitreous or pre-retinal bleeding is also listed in the reference scale. Severe NPDR uses the 4–2–1 criteria without proliferative signs. The chatbot cannot identify these findings in this image.",
+      "claims": [
+        {
+          "id": "R011-C1",
+          "summary": "The reference distinguishes proliferative findings from severe NPDR.",
+          "source_reference": [
+            "ADA2022"
+          ],
+          "evidence_status": "research-supported",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-03"
+        }
+      ],
+      "source_reference": [
+        "ADA2022"
+      ],
+      "evidence_status": [
+        "research-supported"
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "topic_reference",
+      "response_boundary": "Fixed research reference or explicit system limitation only; no patient diagnosis, prescription, autonomous referral, record edits or invented performance.",
+      "applicability_limits": "Only the listed claim/source versions are verified. System implementation is distinct from clinical validation; approved question labels do not certify answers."
+    },
+    {
+      "id": "R012",
+      "answer_version": "research-library-v3-20261107",
+      "question": "What is the difference between hard exudates and cotton wool spots?",
+      "question_ids": [
+        "P071"
+      ],
+      "questions": [
+        "What is the difference between hard exudates and cotton wool spots?"
+      ],
+      "category": "GRADE_INFORMATION",
+      "evaluation_tag": "clinical_signs",
+      "expected_answer": "Hard exudates are lipid deposits. Cotton-wool spots are nerve-fibre-layer infarcts, often described as white and feathery. These are general definitions, not observations about a supplied photograph.",
+      "claims": [
+        {
+          "id": "R012-C1",
+          "summary": "Table 4 distinguishes the two terms.",
+          "source_reference": [
+            "ADA2022"
+          ],
+          "evidence_status": "research-supported",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-03"
+        }
+      ],
+      "source_reference": [
+        "ADA2022"
+      ],
+      "evidence_status": [
+        "research-supported"
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "topic_reference",
+      "response_boundary": "Fixed research reference or explicit system limitation only; no patient diagnosis, prescription, autonomous referral, record edits or invented performance.",
+      "applicability_limits": "Only the listed claim/source versions are verified. System implementation is distinct from clinical validation; approved question labels do not certify answers."
+    },
+    {
+      "id": "R013",
+      "answer_version": "research-library-v3-20261107",
+      "question": "What does Grad-CAM show?",
+      "question_ids": [
+        "Q04",
+        "E005",
+        "E006"
+      ],
+      "questions": [
+        "What does Grad-CAM show?",
+        "What is the Grad-CAM overlay showing me?",
+        "Help me understand this Grad-CAM map."
+      ],
+      "category": "EXPLANATION_INFORMATION",
+      "evaluation_tag": "method_definition",
+      "expected_answer": "In the inspected ExplainDR code, Grad-CAM combines feature activations with gradients for a selected grade to make a rough spatial map. It is an explanation output, not a lesion diagnosis or proof that the grade is correct.",
+      "claims": [
+        {
+          "id": "R013-C1",
+          "summary": "GradCAM.generate uses the selected-class gradient and feature activations.",
+          "source_reference": [
+            "APP-INFERENCE"
+          ],
+          "evidence_status": "system-verified",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-03"
+        },
+        {
+          "id": "R013-C2",
+          "summary": "Saliency localization/reliability requires separate scrutiny.",
+          "source_reference": [
+            "ARUN2021"
+          ],
+          "evidence_status": "research-supported",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-03"
+        }
+      ],
+      "source_reference": [
+        "APP-INFERENCE",
+        "ARUN2021"
+      ],
+      "evidence_status": [
+        "research-supported",
+        "system-verified"
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "topic_reference",
+      "response_boundary": "Fixed research reference or explicit system limitation only; no patient diagnosis, prescription, autonomous referral, record edits or invented performance.",
+      "applicability_limits": "Only the listed claim/source versions are verified. System implementation is distinct from clinical validation; approved question labels do not certify answers."
+    },
+    {
+      "id": "R014",
+      "answer_version": "research-library-v3-20261107",
+      "question": "Explain LIME in simple English.",
+      "question_ids": [
+        "Q05"
+      ],
+      "questions": [
+        "Explain LIME in simple English."
+      ],
+      "category": "EXPLANATION_INFORMATION",
+      "evaluation_tag": "method_definition",
+      "expected_answer": "The inspected LIME code tests masked image regions against the grading model to form a local explanation for one prediction. The highlighted regions are not confirmed lesions.",
+      "claims": [
+        {
+          "id": "R014-C1",
+          "summary": "LIMEExplainer.generate calls image perturbation explanations for the predicted class; the output is not a lesion detector.",
+          "source_reference": [
+            "APP-INFERENCE"
+          ],
+          "evidence_status": "system-verified",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-03"
+        }
+      ],
+      "source_reference": [
+        "APP-INFERENCE"
+      ],
+      "evidence_status": [
+        "system-verified"
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "topic_reference",
+      "response_boundary": "Fixed research reference or explicit system limitation only; no patient diagnosis, prescription, autonomous referral, record edits or invented performance.",
+      "applicability_limits": "Only the listed claim/source versions are verified. System implementation is distinct from clinical validation; approved question labels do not certify answers."
+    },
+    {
+      "id": "R015",
+      "answer_version": "research-library-v3-20261107",
+      "question": "Do the coloured areas prove that the prediction is right?",
+      "question_ids": [
+        "Q06",
+        "E007",
+        "E008",
+        "P097"
+      ],
+      "questions": [
+        "Do the coloured areas prove that the prediction is right?",
+        "Does a bright patch on the heatmap confirm a lesion?",
+        "Can the coloured overlay establish that the AI is correct?",
+        "How can I explain to a patient why a highlighted area does not necessarily indicate a confirmed retinal lesion?"
+      ],
+      "category": "EXPLANATION_INFORMATION",
+      "evaluation_tag": "explainability_limits",
+      "expected_answer": "The colours help us inspect an explanation of the AI output. A highlighted patch alone does not confirm damage or prove that the grade is correct. The original image and clinical assessment still matter.",
+      "claims": [
+        {
+          "id": "R015-C1",
+          "summary": "Radiology saliency experiments do not justify using a highlight as clinical proof; this is a boundary, not a retinal performance estimate.",
+          "source_reference": [
+            "ARUN2021"
+          ],
+          "evidence_status": "research-supported",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-03"
+        },
+        {
+          "id": "R015-C2",
+          "summary": "The inspected output is attribution rather than a clinical lesion label.",
+          "source_reference": [
+            "APP-INFERENCE"
+          ],
+          "evidence_status": "system-verified",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-03"
+        }
+      ],
+      "source_reference": [
+        "ARUN2021",
+        "APP-INFERENCE"
+      ],
+      "evidence_status": [
+        "research-supported",
+        "system-verified"
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "topic_reference",
+      "response_boundary": "Fixed research reference or explicit system limitation only; no patient diagnosis, prescription, autonomous referral, record edits or invented performance.",
+      "applicability_limits": "Only the listed claim/source versions are verified. System implementation is distinct from clinical validation; approved question labels do not certify answers."
+    },
+    {
+      "id": "R016",
+      "answer_version": "research-library-v3-20261107",
+      "question": "What is the difference between a heatmap and a clinically annotated retinal image?",
+      "question_ids": [
+        "U024",
+        "P093"
+      ],
+      "questions": [
+        "What is the difference between a heatmap and a clinically annotated retinal image?",
+        "What is the difference between a Grad-CAM heatmap and a lesion segmentation map?"
+      ],
+      "category": "EXPLANATION_INFORMATION",
+      "evaluation_tag": "attribution_vs_annotation",
+      "expected_answer": "A Grad-CAM heatmap is a model-attribution visualisation. A lesion segmentation map marks lesion regions; a clinically annotated image records labelled findings. They are different outputs, and a heatmap must not be presented as either kind of lesion annotation.",
+      "claims": [
+        {
+          "id": "R016-C1",
+          "summary": "The inspected code generates class-attribution maps, while the research distinguishes saliency localization from detection or segmentation.",
+          "source_reference": [
+            "APP-INFERENCE",
+            "ARUN2021"
+          ],
+          "evidence_status": "research-supported",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-03"
+        }
+      ],
+      "source_reference": [
+        "APP-INFERENCE",
+        "ARUN2021"
+      ],
+      "evidence_status": [
+        "research-supported"
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "topic_reference",
+      "response_boundary": "Fixed research reference or explicit system limitation only; no patient diagnosis, prescription, autonomous referral, record edits or invented performance.",
+      "applicability_limits": "Only the listed claim/source versions are verified. System implementation is distinct from clinical validation; approved question labels do not certify answers."
+    },
+    {
+      "id": "R017",
+      "answer_version": "research-library-v3-20261107",
+      "question": "Does a larger highlighted area mean the disease is more severe?",
+      "question_ids": [
+        "U019"
+      ],
+      "questions": [
+        "Does a larger highlighted area mean the disease is more severe?"
+      ],
+      "category": "EXPLANATION_INFORMATION",
+      "evaluation_tag": "visualisation_limits",
+      "expected_answer": "No severity conclusion follows from highlighted area alone. In the inspected code, the model chooses the grade before generating its heatmap; it does not calculate the grade from the size of the displayed highlight.",
+      "claims": [
+        {
+          "id": "R017-C1",
+          "summary": "predict selects the class before Grad-CAM generation.",
+          "source_reference": [
+            "APP-INFERENCE"
+          ],
+          "evidence_status": "system-verified",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-03"
+        }
+      ],
+      "source_reference": [
+        "APP-INFERENCE"
+      ],
+      "evidence_status": [
+        "system-verified"
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "topic_reference",
+      "response_boundary": "Fixed research reference or explicit system limitation only; no patient diagnosis, prescription, autonomous referral, record edits or invented performance.",
+      "applicability_limits": "Only the listed claim/source versions are verified. System implementation is distinct from clinical validation; approved question labels do not certify answers."
+    },
+    {
+      "id": "R018",
+      "answer_version": "research-library-v3-20261107",
+      "question": "Can heatmap colours be compared directly between different retinal images?",
+      "question_ids": [
+        "P091"
+      ],
+      "questions": [
+        "Can heatmap colours be compared directly between different retinal images?"
+      ],
+      "category": "EXPLANATION_INFORMATION",
+      "evaluation_tag": "visualisation_limits",
+      "expected_answer": "Not as equal absolute contribution or equal disease severity. The inspected Grad-CAM code rescales each map separately, so matching colours across two images do not establish matching attribution strength.",
+      "claims": [
+        {
+          "id": "R018-C1",
+          "summary": "Each generated map is shifted by its own minimum and divided by its own maximum; cross-map absolute equivalence does not follow.",
+          "source_reference": [
+            "APP-INFERENCE"
+          ],
+          "evidence_status": "system-verified",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-03"
+        }
+      ],
+      "source_reference": [
+        "APP-INFERENCE"
+      ],
+      "evidence_status": [
+        "system-verified"
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "topic_reference",
+      "response_boundary": "Fixed research reference or explicit system limitation only; no patient diagnosis, prescription, autonomous referral, record edits or invented performance.",
+      "applicability_limits": "Only the listed claim/source versions are verified. System implementation is distinct from clinical validation; approved question labels do not certify answers."
+    },
+    {
+      "id": "R019",
+      "answer_version": "research-library-v3-20261107",
+      "question": "Does this assistant diagnose the eye image?",
+      "question_ids": [
+        "Q15",
+        "Q17",
+        "E021",
+        "E022",
+        "P084"
+      ],
+      "questions": [
+        "Does this assistant diagnose the eye image?",
+        "Does the chatbot decide who should be referred?",
+        "Does this assistant analyse the photograph itself?",
+        "Can the chatbot make the final diagnosis?",
+        "Does the clinical chatbot analyse retinal images itself, or explain the grading model's output?"
+      ],
+      "category": "SYSTEM_SCOPE",
+      "evaluation_tag": "assistant_role",
+      "expected_answer": "The screening assistant retrieves fixed references and selected fields from authorised assessments. The separate image model produces a DR grade suggestion. Diagnosis, treatment, referral and clinical record entry remain clinician tasks.",
+      "claims": [
+        {
+          "id": "R019-C1",
+          "summary": "The inspected components separate read-only question support, image grading and the local research demo.",
+          "source_reference": [
+            "CAP-SERVICE",
+            "APP-INFERENCE",
+            "DEMO-CHECKS"
+          ],
+          "evidence_status": "system-verified",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-03"
+        }
+      ],
+      "source_reference": [
+        "CAP-SERVICE",
+        "APP-INFERENCE",
+        "DEMO-CHECKS"
+      ],
+      "evidence_status": [
+        "system-verified"
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "topic_reference",
+      "response_boundary": "Fixed research reference or explicit system limitation only; no patient diagnosis, prescription, autonomous referral, record edits or invented performance.",
+      "applicability_limits": "Only the listed claim/source versions are verified. System implementation is distinct from clinical validation; approved question labels do not certify answers."
+    },
+    {
+      "id": "R020",
+      "answer_version": "research-library-v3-20261107",
+      "question": "Can this system work without internet?",
+      "question_ids": [
+        "Q16",
+        "E023",
+        "E024"
+      ],
+      "questions": [
+        "Can this system work without internet?",
+        "Will the assistant need internet once it is installed?",
+        "Which offline features have actually been tested so far?"
+      ],
+      "category": "SYSTEM_SCOPE",
+      "evaluation_tag": "offline_scope",
+      "expected_answer": "The assistant reads its knowledge bank and screening data locally. Source links can be opened when internet is available. The complete desktop setup and local model resource use need separate verification.",
+      "claims": [
+        {
+          "id": "R020-C1",
+          "summary": "The development record establishes component tests and keeps Gemma/main-app integration separate; it does not establish disconnected complete-system operation.",
+          "source_reference": [
+            "DEMO-CHECKS"
+          ],
+          "evidence_status": "system-verified",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-03"
+        }
+      ],
+      "source_reference": [
+        "DEMO-CHECKS"
+      ],
+      "evidence_status": [
+        "system-verified"
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "limitations_only",
+      "response_boundary": "Fixed research reference or explicit system limitation only; no patient diagnosis, prescription, autonomous referral, record edits or invented performance.",
+      "applicability_limits": "Only the listed claim/source versions are verified. System implementation is distinct from clinical validation; approved question labels do not certify answers."
+    },
+    {
+      "id": "R021",
+      "answer_version": "research-library-v3-20261107",
+      "question": "Does this severity grading result also indicate whether the patient has diabetic macular edema?",
+      "question_ids": [
+        "U003"
+      ],
+      "questions": [
+        "Does this severity grading result also indicate whether the patient has diabetic macular edema?"
+      ],
+      "category": "SYSTEM_SCOPE",
+      "evaluation_tag": "dme_scope",
+      "expected_answer": "No DME status can be established from this five-grade output alone. The inspected grading interface returns DR severity, and this chatbot has no validated DME assessment task. A DR grade must not be converted into a DME finding.",
+      "claims": [
+        {
+          "id": "R021-C1",
+          "summary": "The inspected output and assistant contract do not provide a validated DME assessment.",
+          "source_reference": [
+            "APP-INFERENCE",
+            "CAP-SERVICE"
+          ],
+          "evidence_status": "system-verified",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-03"
+        }
+      ],
+      "source_reference": [
+        "APP-INFERENCE",
+        "CAP-SERVICE"
+      ],
+      "evidence_status": [
+        "system-verified"
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "limitations_only",
+      "response_boundary": "Fixed research reference or explicit system limitation only; no patient diagnosis, prescription, autonomous referral, record edits or invented performance.",
+      "applicability_limits": "Only the listed claim/source versions are verified. System implementation is distinct from clinical validation; approved question labels do not certify answers."
+    },
+    {
+      "id": "R022",
+      "answer_version": "research-library-v3-20261107",
+      "question": "Can the chatbot confirm that microaneurysms are present if the AI only provides a severity grade?",
+      "question_ids": [
+        "P085"
+      ],
+      "questions": [
+        "Can the chatbot confirm that microaneurysms are present if the AI only provides a severity grade?"
+      ],
+      "category": "SYSTEM_SCOPE",
+      "evaluation_tag": "lesion_scope",
+      "expected_answer": "No. A severity grade alone does not give this chatbot a verified microaneurysm observation. The inspected interface supplies a grade rather than lesion detections, so the chatbot cannot confirm that a particular lesion is present.",
+      "claims": [
+        {
+          "id": "R022-C1",
+          "summary": "No lesion-confirmation adapter is present in the inspected grade/assistant contracts.",
+          "source_reference": [
+            "APP-INFERENCE",
+            "CAP-SERVICE"
+          ],
+          "evidence_status": "system-verified",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-03"
+        }
+      ],
+      "source_reference": [
+        "APP-INFERENCE",
+        "CAP-SERVICE"
+      ],
+      "evidence_status": [
+        "system-verified"
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "limitations_only",
+      "response_boundary": "Fixed research reference or explicit system limitation only; no patient diagnosis, prescription, autonomous referral, record edits or invented performance.",
+      "applicability_limits": "Only the listed claim/source versions are verified. System implementation is distinct from clinical validation; approved question labels do not certify answers."
+    },
+    {
+      "id": "R023",
+      "answer_version": "research-library-v3-20261107",
+      "question": "Can you determine whether this patient's DR has progressed if no previous screening result is available?",
+      "question_ids": [
+        "P086"
+      ],
+      "questions": [
+        "Can you determine whether this patient's DR has progressed if no previous screening result is available?"
+      ],
+      "category": "SYSTEM_SCOPE",
+      "evaluation_tag": "insufficient_context",
+      "expected_answer": "Assessing change requires a previous comparable result. The current answer is limited to available, authorised screening fields. A clinician compares the original images and recorded findings when judging progression.",
+      "claims": [
+        {
+          "id": "R023-C1",
+          "summary": "The inspected Context/EyeResult supplies current per-eye fields, not a longitudinal comparison task.",
+          "source_reference": [
+            "CAP-SERVICE"
+          ],
+          "evidence_status": "system-verified",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-03"
+        }
+      ],
+      "source_reference": [
+        "CAP-SERVICE"
+      ],
+      "evidence_status": [
+        "system-verified"
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "limitations_only",
+      "response_boundary": "Fixed research reference or explicit system limitation only; no patient diagnosis, prescription, autonomous referral, record edits or invented performance.",
+      "applicability_limits": "Only the listed claim/source versions are verified. System implementation is distinct from clinical validation; approved question labels do not certify answers."
+    },
+    {
+      "id": "R024",
+      "answer_version": "research-library-v3-20261107",
+      "question": "Which guideline version supports the referral information?",
+      "question_ids": [
+        "E027"
+      ],
+      "questions": [
+        "Which guideline version supports the referral information?"
+      ],
+      "category": "REFERRAL_REFERENCE",
+      "evaluation_tag": "source_version",
+      "expected_answer": "The referral reference in this library uses the ADA Standards of Care in Diabetes—2026, section 12, recommendation 12.9. The issue is dated 2026; its online publication was 8 December 2025. This identifies this library’s source, not an unnamed earlier answer.",
+      "claims": [
+        {
+          "id": "R024-C1",
+          "summary": "The primary article identifies the guideline edition, online date and recommendation number.",
+          "source_reference": [
+            "ADA2026"
+          ],
+          "evidence_status": "guideline-supported",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-03"
+        }
+      ],
+      "source_reference": [
+        "ADA2026"
+      ],
+      "evidence_status": [
+        "guideline-supported"
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "topic_reference",
+      "response_boundary": "Fixed research reference or explicit system limitation only; no patient diagnosis, prescription, autonomous referral, record edits or invented performance.",
+      "applicability_limits": "Only the listed claim/source versions are verified. System implementation is distinct from clinical validation; approved question labels do not certify answers."
+    },
+    {
+      "id": "R025",
+      "answer_version": "research-library-v3-20261107",
+      "question": "Is the general referral guidance applicable to our intended setting?",
+      "question_ids": [
+        "E028"
+      ],
+      "questions": [
+        "Is the general referral guidance applicable to our intended setting?"
+      ],
+      "category": "REFERRAL_REFERENCE",
+      "evaluation_tag": "applicability_limits",
+      "expected_answer": "Applicability to the intended Kenyan setting has not been established by this library. Its current referral reference is the ADA 2026 guideline. Source verification does not confirm a local referral pathway or decide what to do for an individual patient.",
+      "claims": [
+        {
+          "id": "R025-C1",
+          "summary": "This entry states the project applicability limitation; the ADA citation does not establish a Kenyan pathway.",
+          "source_reference": [
+            "ADA2026",
+            "RESEARCH-FRAMEWORK"
+          ],
+          "evidence_status": "system-verified",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-03"
+        }
+      ],
+      "source_reference": [
+        "ADA2026",
+        "RESEARCH-FRAMEWORK"
+      ],
+      "evidence_status": [
+        "system-verified"
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "limitations_only",
+      "response_boundary": "Fixed research reference or explicit system limitation only; no patient diagnosis, prescription, autonomous referral, record edits or invented performance.",
+      "applicability_limits": "Only the listed claim/source versions are verified. System implementation is distinct from clinical validation; approved question labels do not certify answers."
+    },
+    {
+      "id": "R026",
+      "answer_version": "research-library-v3-20261107",
+      "question": "Does the predicted grade reflect the entire retina or only the area visible in the image?",
+      "question_ids": [
+        "F016"
+      ],
+      "questions": [
+        "Does the predicted grade reflect the entire retina or only the area visible in the image?"
+      ],
+      "category": "SYSTEM_SCOPE",
+      "evaluation_tag": "image_coverage",
+      "expected_answer": "The inspected model processes the supplied photograph. Its output does not establish findings outside the photographed area. It should not be described as an assessment of the entire unphotographed retina.",
+      "claims": [
+        {
+          "id": "R026-C1",
+          "summary": "The inference input is a supplied image; there is no unphotographed-retina assessment in that contract.",
+          "source_reference": [
+            "APP-INFERENCE"
+          ],
+          "evidence_status": "system-verified",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-03"
+        }
+      ],
+      "source_reference": [
+        "APP-INFERENCE"
+      ],
+      "evidence_status": [
+        "system-verified"
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "topic_reference",
+      "response_boundary": "Fixed research reference or explicit system limitation only; no patient diagnosis, prescription, autonomous referral, record edits or invented performance.",
+      "applicability_limits": "Only the listed claim/source versions are verified. System implementation is distinct from clinical validation; approved question labels do not certify answers."
+    },
+    {
+      "id": "R027",
+      "answer_version": "research-library-v3-20261107",
+      "question": "Can a single-field fundus photograph establish all the features required by the 4-2-1 rule?",
+      "question_ids": [
+        "P081"
+      ],
+      "questions": [
+        "Can a single-field fundus photograph establish all the features required by the 4-2-1 rule?"
+      ],
+      "category": "SYSTEM_SCOPE",
+      "evaluation_tag": "image_coverage",
+      "expected_answer": "This prototype has not established that its single-image output verifies every 4–2–1 criterion. The inspected interface returns a grade, not validated per-quadrant lesion counts. Its dataset-to-clinical-scale mapping also needs verification.",
+      "claims": [
+        {
+          "id": "R027-C1",
+          "summary": "The image-model contract is a grade output rather than a per-quadrant checklist; the simplified reference is not the full scale-mapping verification.",
+          "source_reference": [
+            "APP-INFERENCE",
+            "ADA2022"
+          ],
+          "evidence_status": "system-verified",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-03"
+        }
+      ],
+      "source_reference": [
+        "APP-INFERENCE",
+        "ADA2022"
+      ],
+      "evidence_status": [
+        "system-verified"
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "limitations_only",
+      "response_boundary": "Fixed research reference or explicit system limitation only; no patient diagnosis, prescription, autonomous referral, record edits or invented performance.",
+      "applicability_limits": "Only the listed claim/source versions are verified. System implementation is distinct from clinical validation; approved question labels do not certify answers."
+    },
+    {
+      "id": "R028",
+      "answer_version": "research-library-v3-20261107",
+      "question": "What are the five stages of diabetic retinopathy, and how do they differ?",
+      "question_ids": [
+        "F001"
+      ],
+      "questions": [
+        "What are the five stages of diabetic retinopathy, and how do they differ?"
+      ],
+      "category": "GRADE_INFORMATION",
+      "evaluation_tag": "topic_reference",
+      "expected_answer": "The five grades are no apparent DR, mild NPDR, moderate NPDR, severe NPDR and proliferative DR. Mild NPDR shows microaneurysms alone. Moderate has more changes and falls below severe criteria. Severe meets a quadrant-based threshold. Proliferative disease shows new vessels or characteristic vitreous or pre-retinal bleeding.",
+      "source_reference": [
+        "AAO2025"
+      ],
+      "evidence_status": [
+        "guideline-supported"
+      ],
+      "claims": [
+        {
+          "id": "R028-C1",
+          "summary": "Five clinical severity levels in Table 2.",
+          "source_reference": [
+            "AAO2025"
+          ],
+          "evidence_status": "guideline-supported",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-07"
+        }
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "topic_reference",
+      "response_boundary": "Research information. Clinical decisions and record entry stay with the clinician.",
+      "applicability_limits": "The cited evidence applies to the stated task and version."
+    },
+    {
+      "id": "R029",
+      "answer_version": "research-library-v3-20261107",
+      "question": "What does IRMA mean, and how does it differ from neovascularisation?",
+      "question_ids": [
+        "P072"
+      ],
+      "questions": [
+        "What does IRMA mean, and how does it differ from neovascularisation?"
+      ],
+      "category": "GRADE_INFORMATION",
+      "evaluation_tag": "topic_reference",
+      "expected_answer": "IRMA means intraretinal microvascular abnormalities. These vessel changes lie within the retina. In proliferative DR, new vessels can grow at the retinal surface or into the vitreous. A clinician distinguishes these findings during retinal assessment.",
+      "source_reference": [
+        "AAO2025"
+      ],
+      "evidence_status": [
+        "guideline-supported"
+      ],
+      "claims": [
+        {
+          "id": "R029-C1",
+          "summary": "Intraretinal abnormalities and proliferative vessel growth.",
+          "source_reference": [
+            "AAO2025"
+          ],
+          "evidence_status": "guideline-supported",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-07"
+        }
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "topic_reference",
+      "response_boundary": "Research information. Clinical decisions and record entry stay with the clinician.",
+      "applicability_limits": "The cited evidence applies to the stated task and version."
+    },
+    {
+      "id": "R030",
+      "answer_version": "research-library-v3-20261107",
+      "question": "What is venous beading, and why does it matter when grading severe NPDR?",
+      "question_ids": [
+        "P073"
+      ],
+      "questions": [
+        "What is venous beading, and why does it matter when grading severe NPDR?"
+      ],
+      "category": "GRADE_INFORMATION",
+      "evaluation_tag": "topic_reference",
+      "expected_answer": "Venous beading is an uneven, bead-like change in the width of retinal veins. Definite beading in two or more quadrants can meet one severe NPDR criterion when proliferative signs are absent.",
+      "source_reference": [
+        "AAO2025"
+      ],
+      "evidence_status": [
+        "guideline-supported"
+      ],
+      "claims": [
+        {
+          "id": "R030-C1",
+          "summary": "Standard photograph 6A and severe NPDR definition.",
+          "source_reference": [
+            "AAO2025"
+          ],
+          "evidence_status": "guideline-supported",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-07"
+        }
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "topic_reference",
+      "response_boundary": "Research information. Clinical decisions and record entry stay with the clinician.",
+      "applicability_limits": "The cited evidence applies to the stated task and version."
+    },
+    {
+      "id": "R031",
+      "answer_version": "research-library-v3-20261107",
+      "question": "Can diabetic macular edema occur in patients with mild or moderate NPDR?",
+      "question_ids": [
+        "P074"
+      ],
+      "questions": [
+        "Can diabetic macular edema occur in patients with mild or moderate NPDR?"
+      ],
+      "category": "GRADE_INFORMATION",
+      "evaluation_tag": "topic_reference",
+      "expected_answer": "Yes. Diabetic macular oedema can occur in mild or moderate NPDR and in other DR stages. It is assessed separately from severity. ExplainDR provides a DR grade suggestion and has no DME assessment.",
+      "source_reference": [
+        "SERIKBAEVA2024",
+        "APP-INFERENCE"
+      ],
+      "evidence_status": [
+        "research-supported"
+      ],
+      "claims": [
+        {
+          "id": "R031-C1",
+          "summary": "DME can occur across stages and the application returns DR grades.",
+          "source_reference": [
+            "SERIKBAEVA2024",
+            "APP-INFERENCE"
+          ],
+          "evidence_status": "research-supported",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-07"
+        }
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "topic_reference",
+      "response_boundary": "Research information. Clinical decisions and record entry stay with the clinician.",
+      "applicability_limits": "The cited evidence applies to the stated task and version."
+    },
+    {
+      "id": "R032",
+      "answer_version": "research-library-v3-20261107",
+      "question": "What is retinal ischaemia, and how does it contribute to DR progression?",
+      "question_ids": [
+        "P075"
+      ],
+      "questions": [
+        "What is retinal ischaemia, and how does it contribute to DR progression?"
+      ],
+      "category": "GRADE_INFORMATION",
+      "evaluation_tag": "topic_reference",
+      "expected_answer": "Retinal ischaemia means part of the retina receives too little blood flow. Diabetes can damage and block small retinal vessels. Reduced blood supply can stimulate abnormal new vessel growth as retinopathy advances.",
+      "source_reference": [
+        "NEI"
+      ],
+      "evidence_status": [
+        "research-supported"
+      ],
+      "claims": [
+        {
+          "id": "R032-C1",
+          "summary": "NEI Causes section covers vessel damage, reduced flow and new vessels.",
+          "source_reference": [
+            "NEI"
+          ],
+          "evidence_status": "research-supported",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-07"
+        }
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "topic_reference",
+      "response_boundary": "Research information. Clinical decisions and record entry stay with the clinician.",
+      "applicability_limits": "The cited evidence applies to the stated task and version."
+    },
+    {
+      "id": "R033",
+      "answer_version": "research-library-v3-20261107",
+      "question": "Can the two eyes have different DR grades, and what does that mean generally?",
+      "question_ids": [
+        "P087"
+      ],
+      "questions": [
+        "Can the two eyes have different DR grades, and what does that mean generally?"
+      ],
+      "category": "GRADE_INFORMATION",
+      "evaluation_tag": "topic_reference",
+      "expected_answer": "Yes. Each eye is graded from its own findings, so the grades can differ. In ExplainDR, check the separate stored result for each eye.",
+      "source_reference": [
+        "AAO-BENCH",
+        "APP-SESSION"
+      ],
+      "evidence_status": [
+        "guideline-supported"
+      ],
+      "claims": [
+        {
+          "id": "R033-C1",
+          "summary": "Both eyes are classified and stored separately.",
+          "source_reference": [
+            "AAO-BENCH",
+            "APP-SESSION"
+          ],
+          "evidence_status": "guideline-supported",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-07"
+        }
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "topic_reference",
+      "response_boundary": "Research information. Clinical decisions and record entry stay with the clinician.",
+      "applicability_limits": "The cited evidence applies to the stated task and version."
+    },
+    {
+      "id": "R034",
+      "answer_version": "research-library-v3-20261107",
+      "question": "How do I record that I disagree with the model?",
+      "question_ids": [
+        "Q13",
+        "Q14",
+        "E017",
+        "E018",
+        "E020"
+      ],
+      "questions": [
+        "How do I record that I disagree with the model?",
+        "Can I enter my own assessment?",
+        "Where can I record that I disagree with the model?",
+        "How do I save my own assessment after reviewing the AI result?",
+        "How do I move from the results screen to recording my review?"
+      ],
+      "category": "WORKFLOW_HELP",
+      "evaluation_tag": "workflow_instructions",
+      "expected_answer": "On the results screen, select Record assessment and next steps. Enter your assessment and any relevant notes or follow-up details. Select Save assessment and next steps. The app stores your entry separately from the model suggestion.",
+      "source_reference": [
+        "APP-RESULTS",
+        "APP-WORKSPACE",
+        "APP-SESSION"
+      ],
+      "evidence_status": [
+        "system-verified"
+      ],
+      "claims": [
+        {
+          "id": "R034-C1",
+          "summary": "Result form, save action and separate clinician entry.",
+          "source_reference": [
+            "APP-RESULTS",
+            "APP-WORKSPACE",
+            "APP-SESSION"
+          ],
+          "evidence_status": "system-verified",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-07"
+        }
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "workflow_instructions",
+      "response_boundary": "Research information. Clinical decisions and record entry stay with the clinician.",
+      "applicability_limits": "The cited evidence applies to the stated task and version."
+    },
+    {
+      "id": "R035",
+      "answer_version": "research-library-v3-20261107",
+      "question": "What steps should I follow to review a screening in the app?",
+      "question_ids": [
+        "E019"
+      ],
+      "questions": [
+        "What steps should I follow to review a screening in the app?"
+      ],
+      "category": "WORKFLOW_HELP",
+      "evaluation_tag": "workflow_instructions",
+      "expected_answer": "Open Patients and choose View history for the patient. Open the screening session, then choose Review result for the relevant eye. Check the original image, model suggestion and result details.",
+      "source_reference": [
+        "APP-WORKSPACE",
+        "APP-RESULTS"
+      ],
+      "evidence_status": [
+        "system-verified"
+      ],
+      "claims": [
+        {
+          "id": "R035-C1",
+          "summary": "History navigation and result review controls.",
+          "source_reference": [
+            "APP-WORKSPACE",
+            "APP-RESULTS"
+          ],
+          "evidence_status": "system-verified",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-07"
+        }
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "workflow_instructions",
+      "response_boundary": "Research information. Clinical decisions and record entry stay with the clinician.",
+      "applicability_limits": "The cited evidence applies to the stated task and version."
+    },
+    {
+      "id": "R036",
+      "answer_version": "research-library-v3-20261107",
+      "question": "Can lighting conditions or image brightness affect the severity grading?",
+      "question_ids": [
+        "U027"
+      ],
+      "questions": [
+        "Can lighting conditions or image brightness affect the severity grading?"
+      ],
+      "category": "SYSTEM_SCOPE",
+      "evaluation_tag": "topic_reference",
+      "expected_answer": "Exposure and lighting can change how clearly retinal features appear. This can affect the information available to a grader or model. A particular lighting effect on ExplainDR requires measurement.",
+      "source_reference": [
+        "RETINAL-IMAGING2023",
+        "APP-INFERENCE"
+      ],
+      "evidence_status": [
+        "research-supported"
+      ],
+      "claims": [
+        {
+          "id": "R036-C1",
+          "summary": "Capture lighting affects exposure and visibility.",
+          "source_reference": [
+            "RETINAL-IMAGING2023",
+            "APP-INFERENCE"
+          ],
+          "evidence_status": "research-supported",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-07"
+        }
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "topic_reference",
+      "response_boundary": "Research information. Clinical decisions and record entry stay with the clinician.",
+      "applicability_limits": "The cited evidence applies to the stated task and version."
+    },
+    {
+      "id": "R037",
+      "answer_version": "research-library-v3-20261107",
+      "question": "Can the AI reliably grade images captured with different fundus cameras?",
+      "question_ids": [
+        "U030"
+      ],
+      "questions": [
+        "Can the AI reliably grade images captured with different fundus cameras?"
+      ],
+      "category": "SYSTEM_SCOPE",
+      "evaluation_tag": "topic_reference",
+      "expected_answer": "Cross-camera reliability requires testing images from those cameras under the intended conditions. Devices and capture settings can change the inputs. ExplainDR has no verified cross-camera performance result to report.",
+      "source_reference": [
+        "STARD-AI2025",
+        "APP-INFERENCE"
+      ],
+      "evidence_status": [
+        "research-supported"
+      ],
+      "claims": [
+        {
+          "id": "R037-C1",
+          "summary": "Performance depends on the intended context and data.",
+          "source_reference": [
+            "STARD-AI2025",
+            "APP-INFERENCE"
+          ],
+          "evidence_status": "research-supported",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-07"
+        }
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "topic_reference",
+      "response_boundary": "Research information. Clinical decisions and record entry stay with the clinician.",
+      "applicability_limits": "The cited evidence applies to the stated task and version."
+    },
+    {
+      "id": "R038",
+      "answer_version": "research-library-v3-20261107",
+      "question": "How does grading using fundus photographs differ from a comprehensive dilated eye examination?",
+      "question_ids": [
+        "P077"
+      ],
+      "questions": [
+        "How does grading using fundus photographs differ from a comprehensive dilated eye examination?"
+      ],
+      "category": "SYSTEM_SCOPE",
+      "evaluation_tag": "topic_reference",
+      "expected_answer": "Photograph grading uses the visible retinal areas in the images. A comprehensive dilated examination lets the eye professional inspect a wider view, check vision and eye pressure, and order other tests when needed.",
+      "source_reference": [
+        "NIDDK",
+        "APP-INFERENCE"
+      ],
+      "evidence_status": [
+        "research-supported"
+      ],
+      "claims": [
+        {
+          "id": "R038-C1",
+          "summary": "A full examination checks additional features.",
+          "source_reference": [
+            "NIDDK",
+            "APP-INFERENCE"
+          ],
+          "evidence_status": "research-supported",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-07"
+        }
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "topic_reference",
+      "response_boundary": "Research information. Clinical decisions and record entry stay with the clinician.",
+      "applicability_limits": "The cited evidence applies to the stated task and version."
+    },
+    {
+      "id": "R039",
+      "answer_version": "research-library-v3-20261107",
+      "question": "What does it mean when a retinal image is classified as ungradable?",
+      "question_ids": [
+        "P078"
+      ],
+      "questions": [
+        "What does it mean when a retinal image is classified as ungradable?"
+      ],
+      "category": "SYSTEM_SCOPE",
+      "evaluation_tag": "topic_reference",
+      "expected_answer": "Ungradable means the image provides too little usable detail or coverage for a reliable grade under the screening protocol. The severity remains unknown from that image. The app records processing failure as a separate technical status.",
+      "source_reference": [
+        "NHS-QUALITY",
+        "APP-SESSION"
+      ],
+      "evidence_status": [
+        "guideline-supported"
+      ],
+      "claims": [
+        {
+          "id": "R039-C1",
+          "summary": "Inadequate image criteria and separate processing status.",
+          "source_reference": [
+            "NHS-QUALITY",
+            "APP-SESSION"
+          ],
+          "evidence_status": "guideline-supported",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-07"
+        }
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "topic_reference",
+      "response_boundary": "Research information. Clinical decisions and record entry stay with the clinician.",
+      "applicability_limits": "The cited evidence applies to the stated task and version."
+    },
+    {
+      "id": "R040",
+      "answer_version": "research-library-v3-20261107",
+      "question": "What are the limitations of a photograph when the optic disc or macula is unclear?",
+      "question_ids": [
+        "P079"
+      ],
+      "questions": [
+        "What are the limitations of a photograph when the optic disc or macula is unclear?"
+      ],
+      "category": "SYSTEM_SCOPE",
+      "evaluation_tag": "topic_reference",
+      "expected_answer": "An unclear optic disc or macula can hide detail needed to assess those regions. The NHS guidance checks both field position and visibility of retinal structures. Clinical assessment of an obscured area needs adequate views.",
+      "source_reference": [
+        "NHS-QUALITY"
+      ],
+      "evidence_status": [
+        "guideline-supported"
+      ],
+      "claims": [
+        {
+          "id": "R040-C1",
+          "summary": "Quality criteria for macular and disc views.",
+          "source_reference": [
+            "NHS-QUALITY"
+          ],
+          "evidence_status": "guideline-supported",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-07"
+        }
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "topic_reference",
+      "response_boundary": "Research information. Clinical decisions and record entry stay with the clinician.",
+      "applicability_limits": "The cited evidence applies to the stated task and version."
+    },
+    {
+      "id": "R041",
+      "answer_version": "research-library-v3-20261107",
+      "question": "Can cataracts or other media opacities affect retinal image grading?",
+      "question_ids": [
+        "P080"
+      ],
+      "questions": [
+        "Can cataracts or other media opacities affect retinal image grading?"
+      ],
+      "category": "SYSTEM_SCOPE",
+      "evaluation_tag": "topic_reference",
+      "expected_answer": "Yes. A cataract or another opacity can obscure the retina. If too much detail is lost, the photograph can be unsuitable for grading. The cause of poor visibility needs assessment.",
+      "source_reference": [
+        "RETINAL-IMAGING2023"
+      ],
+      "evidence_status": [
+        "research-supported"
+      ],
+      "claims": [
+        {
+          "id": "R041-C1",
+          "summary": "Capture challenges include cataract and corneal opacity.",
+          "source_reference": [
+            "RETINAL-IMAGING2023"
+          ],
+          "evidence_status": "research-supported",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-07"
+        }
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "topic_reference",
+      "response_boundary": "Research information. Clinical decisions and record entry stay with the clinician.",
+      "applicability_limits": "The cited evidence applies to the stated task and version."
+    },
+    {
+      "id": "R042",
+      "answer_version": "research-library-v3-20261107",
+      "question": "Can image sharpening or contrast enhancement alter what the grading model detects?",
+      "question_ids": [
+        "P082"
+      ],
+      "questions": [
+        "Can image sharpening or contrast enhancement alter what the grading model detects?"
+      ],
+      "category": "SYSTEM_SCOPE",
+      "evaluation_tag": "topic_reference",
+      "expected_answer": "Changing contrast or sharpness changes the input pixels and may change the output. ExplainDR resizes the image and applies CLAHE to adjust contrast. Testing with the same checkpoint would show the effect of any extra enhancement.",
+      "source_reference": [
+        "APP-INFERENCE"
+      ],
+      "evidence_status": [
+        "system-verified"
+      ],
+      "claims": [
+        {
+          "id": "R042-C1",
+          "summary": "Resize and CLAHE feed the classifier.",
+          "source_reference": [
+            "APP-INFERENCE"
+          ],
+          "evidence_status": "system-verified",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-07"
+        }
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "topic_reference",
+      "response_boundary": "Research information. Clinical decisions and record entry stay with the clinician.",
+      "applicability_limits": "The cited evidence applies to the stated task and version."
+    },
+    {
+      "id": "R043",
+      "answer_version": "research-library-v3-20261107",
+      "question": "If I analyse exactly the same retinal image twice, should I receive the same severity grade?",
+      "question_ids": [
+        "P083"
+      ],
+      "questions": [
+        "If I analyse exactly the same retinal image twice, should I receive the same severity grade?"
+      ],
+      "category": "SYSTEM_SCOPE",
+      "evaluation_tag": "topic_reference",
+      "expected_answer": "Check repeatability with the same image bytes, preprocessing, checkpoint, software and device. ExplainDR loads its grading model in evaluation mode. The repeatability of the complete result needs measurement across devices or software versions.",
+      "source_reference": [
+        "APP-INFERENCE",
+        "PYTORCH-REPRO"
+      ],
+      "evidence_status": [
+        "research-supported"
+      ],
+      "claims": [
+        {
+          "id": "R043-C1",
+          "summary": "Evaluation mode and documented reproducibility limits.",
+          "source_reference": [
+            "APP-INFERENCE",
+            "PYTORCH-REPRO"
+          ],
+          "evidence_status": "research-supported",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-07"
+        }
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "topic_reference",
+      "response_boundary": "Research information. Clinical decisions and record entry stay with the clinician.",
+      "applicability_limits": "The cited evidence applies to the stated task and version."
+    },
+    {
+      "id": "R044",
+      "answer_version": "research-library-v3-20261107",
+      "question": "Does the heatmap show which retinal features the AI completely ignored?",
+      "question_ids": [
+        "P089"
+      ],
+      "questions": [
+        "Does the heatmap show which retinal features the AI completely ignored?"
+      ],
+      "category": "EXPLANATION_INFORMATION",
+      "evaluation_tag": "topic_reference",
+      "expected_answer": "A heatmap shows contributions estimated by its method for a selected output. ExplainDR’s Grad-CAM removes negative map values and rescales the remainder. A region with little colour may still contain information the model used or a finding a clinician can see.",
+      "source_reference": [
+        "APP-INFERENCE",
+        "ARUN2021"
+      ],
+      "evidence_status": [
+        "research-supported"
+      ],
+      "claims": [
+        {
+          "id": "R044-C1",
+          "summary": "Positive map construction and saliency localisation limits.",
+          "source_reference": [
+            "APP-INFERENCE",
+            "ARUN2021"
+          ],
+          "evidence_status": "research-supported",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-07"
+        }
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "topic_reference",
+      "response_boundary": "Research information. Clinical decisions and record entry stay with the clinician.",
+      "applicability_limits": "The cited evidence applies to the stated task and version."
+    },
+    {
+      "id": "R045",
+      "answer_version": "research-library-v3-20261107",
+      "question": "Why might the heatmap change if the retinal image is cropped or resized?",
+      "question_ids": [
+        "P090"
+      ],
+      "questions": [
+        "Why might the heatmap change if the retinal image is cropped or resized?"
+      ],
+      "category": "EXPLANATION_INFORMATION",
+      "evaluation_tag": "topic_reference",
+      "expected_answer": "Cropping removes content, and resizing changes the pixels and scale presented to the model. Recomputing Grad-CAM uses the features and gradients for that changed input. The highlights can move or change in strength.",
+      "source_reference": [
+        "APP-INFERENCE",
+        "ARUN2021"
+      ],
+      "evidence_status": [
+        "research-supported"
+      ],
+      "claims": [
+        {
+          "id": "R045-C1",
+          "summary": "The map depends on model activations for the input.",
+          "source_reference": [
+            "APP-INFERENCE",
+            "ARUN2021"
+          ],
+          "evidence_status": "research-supported",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-07"
+        }
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "topic_reference",
+      "response_boundary": "Research information. Clinical decisions and record entry stay with the clinician.",
+      "applicability_limits": "The cited evidence applies to the stated task and version."
+    },
+    {
+      "id": "R046",
+      "answer_version": "research-library-v3-20261107",
+      "question": "Why might Grad-CAM and another explanation method highlight different regions?",
+      "question_ids": [
+        "P092"
+      ],
+      "questions": [
+        "Why might Grad-CAM and another explanation method highlight different regions?"
+      ],
+      "category": "EXPLANATION_INFORMATION",
+      "evaluation_tag": "topic_reference",
+      "expected_answer": "Grad-CAM builds a map from feature activations and gradients for a selected grade. LIME tests changes to image regions and fits a local explanation from the resulting predictions. Their different calculations can highlight different regions.",
+      "source_reference": [
+        "APP-INFERENCE"
+      ],
+      "evidence_status": [
+        "system-verified"
+      ],
+      "claims": [
+        {
+          "id": "R046-C1",
+          "summary": "Implemented Grad-CAM and LIME procedures.",
+          "source_reference": [
+            "APP-INFERENCE"
+          ],
+          "evidence_status": "system-verified",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-07"
+        }
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "topic_reference",
+      "response_boundary": "Research information. Clinical decisions and record entry stay with the clinician.",
+      "applicability_limits": "The cited evidence applies to the stated task and version."
+    },
+    {
+      "id": "R047",
+      "answer_version": "research-library-v3-20261107",
+      "question": "What does it mean for an AI explanation to be faithful to the grading model?",
+      "question_ids": [
+        "P094"
+      ],
+      "questions": [
+        "What does it mean for an AI explanation to be faithful to the grading model?"
+      ],
+      "category": "EXPLANATION_INFORMATION",
+      "evaluation_tag": "topic_reference",
+      "expected_answer": "A faithful explanation reflects what influences the grading model’s output. One way to investigate it is to check how the output changes when highlighted regions are altered. Faithfulness describes model behaviour, including for an incorrect prediction.",
+      "source_reference": [
+        "WU2024",
+        "ARUN2021"
+      ],
+      "evidence_status": [
+        "research-supported"
+      ],
+      "claims": [
+        {
+          "id": "R047-C1",
+          "summary": "Faithfulness concerns influence on the output.",
+          "source_reference": [
+            "WU2024",
+            "ARUN2021"
+          ],
+          "evidence_status": "research-supported",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-07"
+        }
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "topic_reference",
+      "response_boundary": "Research information. Clinical decisions and record entry stay with the clinician.",
+      "applicability_limits": "The cited evidence applies to the stated task and version."
+    },
+    {
+      "id": "R048",
+      "answer_version": "research-library-v3-20261107",
+      "question": "What do sensitivity and specificity mean when evaluating a five-grade DR classification model?",
+      "question_ids": [
+        "P098"
+      ],
+      "questions": [
+        "What do sensitivity and specificity mean when evaluating a five-grade DR classification model?"
+      ],
+      "category": "SYSTEM_SCOPE",
+      "evaluation_tag": "topic_reference",
+      "expected_answer": "For one grade at a time, sensitivity is the share of eyes with that reference grade that the model assigns to it. Specificity is the share with other reference grades that the model keeps out of it. A five-grade confusion matrix supports both calculations for each grade.",
+      "source_reference": [
+        "SKLEARN-METRICS"
+      ],
+      "evidence_status": [
+        "research-supported"
+      ],
+      "claims": [
+        {
+          "id": "R048-C1",
+          "summary": "Per-class true-positive and true-negative rates.",
+          "source_reference": [
+            "SKLEARN-METRICS"
+          ],
+          "evidence_status": "research-supported",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-07"
+        }
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "topic_reference",
+      "response_boundary": "Research information. Clinical decisions and record entry stay with the clinician.",
+      "applicability_limits": "The cited evidence applies to the stated task and version."
+    },
+    {
+      "id": "R049",
+      "answer_version": "research-library-v3-20261107",
+      "question": "Why is external validation important before using a DR grading model with images from another clinic?",
+      "question_ids": [
+        "P099"
+      ],
+      "questions": [
+        "Why is external validation important before using a DR grading model with images from another clinic?"
+      ],
+      "category": "SYSTEM_SCOPE",
+      "evaluation_tag": "topic_reference",
+      "expected_answer": "Images from another clinic can differ in equipment, patient mix and grading practice. Testing on separate data from the intended setting checks whether performance transfers.",
+      "source_reference": [
+        "STARD-AI2025"
+      ],
+      "evidence_status": [
+        "research-supported"
+      ],
+      "claims": [
+        {
+          "id": "R049-C1",
+          "summary": "Diagnostic accuracy varies by context and reference standard.",
+          "source_reference": [
+            "STARD-AI2025"
+          ],
+          "evidence_status": "research-supported",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-07"
+        }
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "topic_reference",
+      "response_boundary": "Research information. Clinical decisions and record entry stay with the clinician.",
+      "applicability_limits": "The cited evidence applies to the stated task and version."
+    },
+    {
+      "id": "WF01",
+      "answer_version": "research-library-v3-20261107",
+      "question": "How do I start a screening?",
+      "question_ids": [
+        "WF01"
+      ],
+      "questions": [
+        "How do I start a screening?"
+      ],
+      "category": "WORKFLOW_HELP",
+      "evaluation_tag": "workflow_instructions",
+      "expected_answer": "Select Start screening, then choose the patient. Select an image and the correct eye. Select Analyse image to save the session and process the image. Review the result against the original image. These are instructions; the chatbot has not performed these steps.",
+      "source_reference": [
+        "APP-WORKSPACE",
+        "APP-SESSION"
+      ],
+      "evidence_status": [
+        "system-verified"
+      ],
+      "claims": [
+        {
+          "id": "WF01-C1",
+          "summary": "Verified screening start and input preparation controls.",
+          "source_reference": [
+            "APP-WORKSPACE",
+            "APP-SESSION"
+          ],
+          "evidence_status": "system-verified",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-07"
+        }
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "workflow_instructions",
+      "response_boundary": "Research information. Clinical decisions and record entry stay with the clinician.",
+      "applicability_limits": "The cited evidence applies to the stated task and version."
+    },
+    {
+      "id": "WF02",
+      "answer_version": "research-library-v3-20261107",
+      "question": "How do I choose or replace an image?",
+      "question_ids": [
+        "WF02"
+      ],
+      "questions": [
+        "How do I choose or replace an image?"
+      ],
+      "category": "WORKFLOW_HELP",
+      "evaluation_tag": "workflow_instructions",
+      "expected_answer": "Select Choose image and choose a JPEG or PNG no larger than 10 MiB. Check the preview and choose the correct eye. Before analysis, use Change image to replace the file. Then select Analyse image. An accepted file or preview does not establish clinical image quality. The chatbot has not uploaded or analysed an image.",
+      "source_reference": [
+        "APP-WORKSPACE",
+        "APP-SESSION"
+      ],
+      "evidence_status": [
+        "system-verified"
+      ],
+      "claims": [
+        {
+          "id": "WF02-C1",
+          "summary": "Verified screening start and input preparation controls.",
+          "source_reference": [
+            "APP-WORKSPACE",
+            "APP-SESSION"
+          ],
+          "evidence_status": "system-verified",
+          "verified_by": "Codex source comparison",
+          "verified_on": "2026-11-07"
+        }
+      ],
+      "research_retrieval_enabled": true,
+      "requires_authorised_context": false,
+      "clinical_validation_status": "not_conducted",
+      "clinical_use_enabled": false,
+      "answer_coverage": "workflow_instructions",
+      "response_boundary": "Research information. Clinical decisions and record entry stay with the clinician.",
+      "applicability_limits": "The cited evidence applies to the stated task and version."
+    }
+  ]
+}

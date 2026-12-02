@@ -1,0 +1,14 @@
+.runtime/
+.runtime-tests/
+app/.runtime-tests/
+__pycache__/
+*.pyc
+*.db
+*.sqlite
+*.sqlite3
+.venv/
+venv/
+node_modules/
+.env
+.env.*
+!*.example
