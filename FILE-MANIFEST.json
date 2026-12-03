@@ -43,8 +43,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 11876,
-      "sha256": "e457300ae00f10ce0a5b3968a0e1d760f3f55020e53c4237fff04db841a3d995"
+      "bytes": 13265,
+      "sha256": "6e9ee5d3139871fca32b7a245a5dbb797ee99458a35c21c6e846ac612d91c7b0"
     },
     {
       "path": "SEVERITY-DATA-PREPARATION.md",
@@ -53,8 +53,8 @@
     },
     {
       "path": "SOURCE_MANIFEST.json",
-      "bytes": 23537,
-      "sha256": "41cd17319ed6f4ed27be1e739a0918211690815c1fbdc22bf84777e7f3f0d7d1"
+      "bytes": 24459,
+      "sha256": "74c00751d4f235fbbafad13c92157236dea4528664abbbf1ebaf9dc9b5c61633"
     },
     {
       "path": "VERIFICATION.md",
@@ -842,6 +842,16 @@
       "sha256": "c012e9430d3d2886cf997d8a01dea79151e36022e6c7aae22d1d2438d3c38f98"
     },
     {
+      "path": "figures/assistant-answers.png",
+      "bytes": 1867164,
+      "sha256": "36699d98139b649666688c0d47845317f0826560973091bf1e52770b4035c032"
+    },
+    {
+      "path": "figures/dataset-audit.png",
+      "bytes": 1876601,
+      "sha256": "edb20e8ca908fa5db1ddae76b354bf083f747247d6e94b2c699ab8030849d2cf"
+    },
+    {
       "path": "figures/explaindr-overview.png",
       "bytes": 2284295,
       "sha256": "6d4d46f506280d19b8454c08419da8eb2176005a86ae198f9aa5ddbcc66ee797"
@@ -855,6 +865,11 @@
       "path": "figures/proposed_workflow.png",
       "bytes": 2033575,
       "sha256": "514494d92567a21224447e6c62ff94498dc49717a4bcdb43c9a015351fd9fcc6"
+    },
+    {
+      "path": "figures/testing-overview.png",
+      "bytes": 2028616,
+      "sha256": "f5a03562fc32518d45a5f13d27d29a4a235f540d934328c79016c376bebe9ddc"
     },
     {
       "path": "figures/visual-explanations.png",

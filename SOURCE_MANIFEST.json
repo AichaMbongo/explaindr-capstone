@@ -554,6 +554,21 @@
       "path": "figures/visual-explanations.png",
       "sha256": "0c305b292c510083e12da126cb062b1d9b4ca17b5a74638b6269404249b45d70",
       "source": "User-supplied visual-explanations infographic"
+    },
+    {
+      "path": "figures/testing-overview.png",
+      "sha256": "f5a03562fc32518d45a5f13d27d29a4a235f540d934328c79016c376bebe9ddc",
+      "source": "User-supplied testing infographic; values checked against retained verification evidence"
+    },
+    {
+      "path": "figures/assistant-answers.png",
+      "sha256": "36699d98139b649666688c0d47845317f0826560973091bf1e52770b4035c032",
+      "source": "Built-in image-generation edit of the user-supplied assistant infographic; example answer, selected source and fallback wording checked against the implemented assistant"
+    },
+    {
+      "path": "figures/dataset-audit.png",
+      "sha256": "edb20e8ca908fa5db1ddae76b354bf083f747247d6e94b2c699ab8030849d2cf",
+      "source": "Built-in image-generation edit of the user-supplied APTOS audit infographic; counts checked against retained summary; text-only table used after bar-proportion review"
     }
   ]
 }

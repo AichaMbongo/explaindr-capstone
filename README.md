@@ -57,6 +57,15 @@ The assistant can provide supported information, ask for clarification or declin
 
 The working assistant uses conservative question matching, fixed answers and authorised record retrieval. It shows supporting sources or record details rather than generating new clinical advice.
 
+<details>
+<summary>See how the assistant answers</summary>
+
+![The screening assistant matches a supported question, retrieves a fixed answer or authorised stored result, and answers, asks for clarification or declines the request](figures/assistant-answers.png)
+
+*An illustration of the implemented flow. The Grad-CAM answer and its selected implementation source were checked against the answer library; the clarification and refusal examples match the current responses.*
+
+</details>
+
 We also explored **Gemma 3 1B with LoRA** for routing questions into eight categories, alongside a TF-IDF/logistic-regression baseline. Those models were studied separately from the working assistant.
 
 | Router | Development questions correct / 19 | Macro-F1 |
@@ -72,6 +81,15 @@ The [model card](MODEL-CARD.md) explains the configurations and findings. [Exper
 ## What we have tested
 
 The core workflow ran successfully on Windows 11 in a clean Python 3.12.14 environment, with the application's external network connections and DNS requests blocked.
+
+<details>
+<summary>View the testing overview</summary>
+
+![ExplainDR functional testing overview covering local inference, Grad-CAM and LIME, assistant behaviour, saved records and restart recovery, with 41 software checks and one 25.83-second CPU observation](figures/testing-overview.png)
+
+*A summary of functional checks. The timing comes from one image with explanations included; application networking was restricted while local HTTP remained available.*
+
+</details>
 
 | Check | Result |
 | --- | --- |
@@ -92,6 +110,15 @@ See the [verification report](VERIFICATION.md), [workflow results](evidence/offl
 ## Data and limitations
 
 The official **APTOS 2019** audit covered 3,662 images. Some identical images had conflicting grades, so a final split was not accepted. This fresh preparation work did not train the included checkpoint; see the [audit findings](APTOS-AUDIT-FINDINGS.md).
+
+<details>
+<summary>Explore the dataset audit</summary>
+
+![APTOS 2019 audit showing the five severity-class counts, identical-image groups, conflicting grades and preparation needed before a fresh split](figures/dataset-audit.png)
+
+*Counts come from the retained audit of all 3,662 labelled images. The 30 groups with conflicting grades are included within the 123 duplicate-image groups.*
+
+</details>
 
 The retinal checkpoint and earlier notebook results are historical work. Their training partitions, checkpoint lineage and prior test exposure still need reconciliation. The existing IDRiD copy also has provenance and overlap limitations. A new independent grading benchmark or completed external validation is not claimed.
 
