@@ -28,13 +28,13 @@
     },
     {
       "path": "DATA-CARD-SEVERITY.md",
-      "bytes": 7992,
-      "sha256": "ca8762d403a8db2a91dec5f85cfad1f859ec46c2724b8af624f0ce3bcd97857d"
+      "bytes": 8279,
+      "sha256": "3c6b6859b728eea5f364dd2040d11e5ea65c3141c20f0cfdaebc65cfb43660a5"
     },
     {
       "path": "MODEL-CARD.md",
-      "bytes": 7992,
-      "sha256": "ebb579e9bc75e56bd55aeaf19aea765af4d30bcb3d1fd3b31a9fd96ba7add25b"
+      "bytes": 8392,
+      "sha256": "cf48cb31a332e64988acd5b17a611cbd21d2933d30ee6ff6afe5e60d7c75f2ed"
     },
     {
       "path": "NOTICE.txt",
@@ -43,8 +43,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 13265,
-      "sha256": "6e9ee5d3139871fca32b7a245a5dbb797ee99458a35c21c6e846ac612d91c7b0"
+      "bytes": 14635,
+      "sha256": "631a2fe8152628c417021124e9b2e7d6e68f1bd456e7c756e43ad53c297c65d9"
     },
     {
       "path": "SEVERITY-DATA-PREPARATION.md",

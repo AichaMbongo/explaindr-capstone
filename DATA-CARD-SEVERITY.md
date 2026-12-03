@@ -8,6 +8,8 @@ Research on image-level diabetic retinopathy severity grading with visual explan
 
 Project partners: Aicha Zindamoyen and Dr. Vincent Mbandu. Clinical terminology/interpretation review is to be arranged with Dr. Alain Mbongo; no new review is claimed here. Data do not establish performance on Kenyan patients.
 
+An exploratory ophthalmologist interview was held on 20 October 2026 and informed early user/workflow requirements. The further terminology, data-label and prototype review mentioned above remains separate and outstanding; the initial interview did not validate the dataset or model.
+
 ## Sources and roles
 
 | Source | Current status and intended role |

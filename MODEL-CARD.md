@@ -8,6 +8,8 @@ ExplainDR runs a retinal-image classifier and visual explanation methods locally
 
 The intended research setting is screening support in Kenyan clinics with unreliable connectivity. The development datasets are from outside Kenya. Neither dataset scores nor a successful local demonstration establish performance in Kenyan clinics. Macular oedema assessment, treatment selection and autonomous diagnosis or referral are outside scope.
 
+Early requirements were informed by an exploratory ophthalmologist interview on 20 October 2026, covering the assessment workflow, trained-staff users and communication of AI limitations. This was input into the design, not validation of the completed classifier, explanations or assistant. The [README](README.md#clinical-input-into-the-design) summarises how the interview informed the project.
+
 ## Retinal model and inference
 
 | Item | Packaged implementation |

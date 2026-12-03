@@ -20,6 +20,18 @@ The project is motivated by challenges in Kenyan screening settings: limited acc
 
 ExplainDR brings image analysis, visual explanations, screening information and local records into one workflow. It is intended to help trained healthcare workers review results while retaining responsibility for their own assessment. Its clinical usefulness and effect on patient outcomes still need evaluation.
 
+## Clinical input into the design
+
+An exploratory interview with an ophthalmologist on 20 October 2026 helped guide the project's early requirements. We discussed the existing assessment process, potential users, specialist access and what staff would need to understand before using AI outputs.
+
+| What we learned | How it informed ExplainDR |
+| --- | --- |
+| Trained technicians and support healthcare workers could use image-based screening support where a specialist is unavailable. | We designed a workflow for trained staff to review fundus-image results, with clinical oversight. |
+| A retinal photograph is one part of a broader clinical assessment. | The application keeps the suggested AI grade separate from the user's recorded assessment and notes. |
+| Staff need to understand that AI can make mistakes and that its limitations must be communicated clearly. | The interface and documentation explain the prototype's boundaries and retain human responsibility for clinical decisions. |
+
+This was early input from one specialist, rather than a review of the finished application. It does not establish grading accuracy, explanation usefulness or clinical approval. The chatbot was added later; its answers and trained routing experiments were not validated through this interview. The private transcript is not included in the public repository.
+
 ## What it does
 
 | Feature | How it works |
