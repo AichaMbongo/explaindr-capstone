@@ -1,7 +1,7 @@
 {
   "passed": true,
-  "file_count_excluding_manifest_and_check": 181,
-  "bytes_excluding_manifest_and_check": 36011944,
+  "file_count_excluding_manifest_and_check": 182,
+  "bytes_excluding_manifest_and_check": 38118355,
   "checks": [
     "Python syntax",
     "Notebook outputs removed",

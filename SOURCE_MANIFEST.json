@@ -549,6 +549,11 @@
       "path": "figures/explaindr-overview.png",
       "sha256": "6d4d46f506280d19b8454c08419da8eb2176005a86ae198f9aa5ddbcc66ee797",
       "source": "User-supplied infographic selected for README, 3 December 2026"
+    },
+    {
+      "path": "figures/visual-explanations.png",
+      "sha256": "0c305b292c510083e12da126cb062b1d9b4ca17b5a74638b6269404249b45d70",
+      "source": "User-supplied visual-explanations infographic"
     }
   ]
 }

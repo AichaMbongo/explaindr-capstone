@@ -43,8 +43,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 11267,
-      "sha256": "9ea9e41d97d43cc7c65c2d5f3bf86254d4627ab3d25a9b8564efcb57e62a468f"
+      "bytes": 11876,
+      "sha256": "e457300ae00f10ce0a5b3968a0e1d760f3f55020e53c4237fff04db841a3d995"
     },
     {
       "path": "SEVERITY-DATA-PREPARATION.md",
@@ -53,8 +53,8 @@
     },
     {
       "path": "SOURCE_MANIFEST.json",
-      "bytes": 23322,
-      "sha256": "656b1e1d71f40b86d594b8fb5b782a25046a778f6fc25bebbc60e385ca21a7dd"
+      "bytes": 23537,
+      "sha256": "41cd17319ed6f4ed27be1e739a0918211690815c1fbdc22bf84777e7f3f0d7d1"
     },
     {
       "path": "VERIFICATION.md",
@@ -855,6 +855,11 @@
       "path": "figures/proposed_workflow.png",
       "bytes": 2033575,
       "sha256": "514494d92567a21224447e6c62ff94498dc49717a4bcdb43c9a015351fd9fcc6"
+    },
+    {
+      "path": "figures/visual-explanations.png",
+      "bytes": 2105587,
+      "sha256": "0c305b292c510083e12da126cb062b1d9b4ca17b5a74638b6269404249b45d70"
     },
     {
       "path": "notebooks/ExplainDR_Grouped_Gemma_Development_Pilot.ipynb",

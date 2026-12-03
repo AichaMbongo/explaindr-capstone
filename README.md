@@ -12,7 +12,7 @@ ExplainDR analyses retinal photographs locally, suggests a severity grade and sh
 
 *The infographic shows the project and its research plan. Completed checks and remaining evaluation are described below.*
 
-[Download the project](https://github.com/AichaMbongo/explaindr-capstone/releases/latest) · [Model card](MODEL-CARD.md) · [Retinal data card](DATA-CARD-SEVERITY.md) · [Assistant data card](DATA-CARD-ASSISTANT.md)
+[Download the project](https://github.com/AichaMbongo/explaindr-capstone/archive/refs/heads/main.zip) · [Model card](MODEL-CARD.md) · [Retinal data card](DATA-CARD-SEVERITY.md) · [Assistant data card](DATA-CARD-ASSISTANT.md)
 
 ## Why ExplainDR?
 
@@ -33,6 +33,14 @@ ExplainDR brings image analysis, visual explanations, screening information and 
 | **Reports** | A local report view brings together the stored result, clinician assessment and model identity. |
 
 The current application runs in a browser connected to a local Python service. After setup, the retinal checkpoint and answer collection are loaded from local files.
+
+## Understanding the visual explanations
+
+The original photograph stays available for comparison. Grad-CAM provides a heatmap, while LIME highlights small image regions called superpixels. The two methods offer independent views of model influence to support human review.
+
+![Illustrative comparison of the original fundus image, a Grad-CAM heatmap and LIME superpixel highlights, with guidance on interpreting model influence](figures/visual-explanations.png)
+
+*Illustrative comparison of the three views. Highlighted regions show model influence, not confirmed lesions or a diagnosis.*
 
 ## How it works
 
