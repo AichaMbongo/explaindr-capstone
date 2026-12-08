@@ -1,0 +1,5 @@
+_runtime/
+public/
+.vercel/
+.env*
+!.env.example

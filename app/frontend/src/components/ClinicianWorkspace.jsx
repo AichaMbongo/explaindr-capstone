@@ -95,7 +95,8 @@ export default function ClinicianWorkspace({ user, onLogout }) {
   function selectFile(event) {
     const next = event.target.files?.[0]
     if (!next) return
-    if (!["image/jpeg", "image/png"].includes(next.type) || next.size > 10 * 1024 * 1024) { setError("Choose a JPEG or PNG no larger than 10 MiB."); return }
+    const limit = user.hosted_mode ? 3 : 10
+    if (!["image/jpeg", "image/png"].includes(next.type) || next.size > limit * 1024 * 1024) { setError(`Choose a JPEG or PNG no larger than ${limit} MiB.`); return }
     setFile(next); setPacket(null); setError(""); replaceOriginal(URL.createObjectURL(next))
   }
   async function openResult(sid, assessment, selectedEye) {
@@ -134,15 +135,31 @@ export default function ClinicianWorkspace({ user, onLogout }) {
     setView("report")
   }
 
+  function saveReport() {
+    if (window.explaindrDesktop?.saveReport) {
+      void window.explaindrDesktop.saveReport().catch(() => setError("The report could not be saved. Please try again."))
+    } else if (user.hosted_mode) {
+      perform(async () => {
+        const response = await fetch(`${API_URL}/api/screening-sessions/${packet.session_id}/assessments/${packet.assessment_id}/report?eye=${packet.eye}&expected_revision=${packet.revision}`, { credentials: "include", cache: "no-store" })
+        if (!response.ok) throw new Error("The report could not be downloaded. Refresh the result and try again.")
+        const url = URL.createObjectURL(await response.blob())
+        const link = document.createElement("a")
+        link.href = url; link.download = `ExplainDR-Session-${packet.session_id}-Assessment-${packet.assessment_id}.pdf`
+        document.body.appendChild(link); link.click(); link.remove()
+        setTimeout(() => URL.revokeObjectURL(url), 30000)
+      })
+    } else window.print()
+  }
+
   return <div className="wf-app">
-    <aside className="wf-sidebar"><div className="wf-brand">Explain<span>DR</span><small>OFFLINE RETINAL SUPPORT</small></div><nav aria-label="Main navigation">
+    <aside className="wf-sidebar"><div className="wf-brand">Explain<span>DR</span><small>{user.hosted_mode ? "ONLINE RESEARCH WORKSPACE" : "OFFLINE RETINAL SUPPORT"}</small></div><nav aria-label="Main navigation">
       <button disabled={busy} aria-current={view === "dashboard" ? "page" : undefined} onClick={() => { setError(""); setView("dashboard") }}>Dashboard</button><button disabled={busy} aria-current={["patients", "history"].includes(view) ? "page" : undefined} onClick={showPatients}>Patients</button><button disabled={busy} aria-current={["screening", "results"].includes(view) ? "page" : undefined} onClick={() => patient ? choosePatient(patient) : showPatients()}>Start screening</button><button disabled={busy} aria-current={view === "report" ? "page" : undefined} onClick={() => packet ? perform(viewReport) : setView("reports")}>Reports</button>
-    </nav><div className="wf-local"><small>LOCAL WORKSPACE</small><p>Research prototype</p><p>Clinical decisions stay with the clinician.</p></div><button className="wf-signout" disabled={busy} onClick={onLogout}>Sign out</button></aside>
+    </nav><div className="wf-local"><small>{user.hosted_mode ? "PRIVATE RESEARCH WORKSPACE" : "LOCAL WORKSPACE"}</small><p>Research prototype</p><p>Clinical decisions stay with the clinician.</p></div><button className="wf-signout" disabled={busy} onClick={onLogout}>Sign out</button></aside>
     <div className="wf-body"><header className="wf-topbar"><span>Screening service / Clinician workspace</span><div>{user.demo_mode && <span className="wf-pill">Synthetic demo · No model inference</span>}<strong>{user.full_name}<small>Active clinician</small></strong></div></header>
       <main className="wf-content" aria-busy={busy}>
         {error && <p className="wf-error" role="alert">{error}</p>}
         {busy && <p role="status" className="wf-status">{status || "Loading…"}</p>}
-        {view === "dashboard" && <ClinicianDashboard demo={user.demo_mode} busy={busy} onStart={showPatients} onReview={row => perform(() => openDashboardScreening(row))} />}
+        {view === "dashboard" && <ClinicianDashboard hosted={user.hosted_mode} demo={user.demo_mode} busy={busy} onStart={showPatients} onReview={row => perform(() => openDashboardScreening(row))} />}
         {view === "patients" && <>
           <div className="wf-heading"><div><h1>Patients</h1><p>Find a patient, review previous screening or register a new record.</p></div><button className="wf-primary" disabled={busy} onClick={() => perform(async () => { const next = await workflowApi("/patients/next-id"); setRegistration({ patient_id: next.patient_id, name: "", age: "", sex: "" }) })}>Register patient</button></div>
           {registration && <form className="wf-card wf-register" onSubmit={register}><h2>Register patient</h2>{[["patient_id", "Patient number", "text"], ["name", "Full name", "text"], ["age", "Age", "number"]].map(([key, label, type]) => <label key={key}>{label}<input required={key !== "age"} readOnly={key === "patient_id"} min={type === "number" ? 0 : undefined} type={type} value={registration[key]} onChange={event => setRegistration({ ...registration, [key]: event.target.value })} /></label>)}<label>Sex<select value={registration.sex} onChange={event => setRegistration({ ...registration, sex: event.target.value })}><option value="">Not recorded</option>{["Female", "Male", "Other"].map(value => <option key={value}>{value}</option>)}</select></label><div><button className="wf-primary" disabled={busy}>Register and continue</button><button type="button" disabled={busy} onClick={() => setRegistration(null)}>Cancel</button></div></form>}
@@ -159,7 +176,7 @@ export default function ClinicianWorkspace({ user, onLogout }) {
         {view === "results" && packet && <WorkflowResults key={`${packet.assessment_id}-${packet.revision}`} patient={patient} packet={packet} session={session} original={original} onSave={saveAction} busy={busy} onHistory={() => perform(() => history())} onReport={() => perform(viewReport)} />}
         {view === "history" && <><div className="wf-heading"><div><h1>Screening history</h1><p>{patient.name} · {patient.patient_id}</p></div><button className="wf-primary" disabled={busy} onClick={() => choosePatient(patient)}>Start screening</button></div>{sessions.length === 0 && <section className="wf-card"><p>No screening sessions recorded.</p></section>}{sessions.map(row => <SessionHistory key={row.session_id} row={row} disabled={busy} onOpen={assessment => perform(() => openResult(row.session_id, assessment, assessment.eye))} />)}</>}
         {view === "reports" && <><h1>Reports</h1><section className="wf-card"><p>Open a screening result from patient history to view its report.</p><button onClick={showPatients}>Find patient</button></section></>}
-        {view === "report" && packet && <section className="wf-report wf-card"><h1>Screening report</h1>{user.demo_mode && <p className="wf-pill">Synthetic demonstration · Not model output</p>}<h2>{patient.name} · {patient.patient_id}</h2><p>{dateLabel(session.screening_date)} · {eyeName(packet.eye)} · Session {packet.session_id}</p><p>Suggested grade: {packet.result?.prediction?.label || (packet.result?.prediction ? `Grade ${packet.result.prediction.stage}` : "Unable to assess")}</p><h2>Clinician assessment and next steps</h2>{session.clinical_actions.filter(action => action.assessment_id === packet.assessment_id).map(action => <div key={action.action_id}><strong>{action.clinical_assessment}</strong><p>{action.notes}</p><p>{action.next_steps}</p><p>Recorded by clinician {action.clinician_id} · {dateLabel(action.recorded_at)}</p></div>)}{!session.clinical_actions.some(action => action.assessment_id === packet.assessment_id) && <p>Not yet recorded.</p>}<h2>Result details</h2><p>Assessment {packet.assessment_id} · Revision {packet.revision}</p><p className="wf-wrap">Model: {packet.model_version}<br />Checkpoint: {packet.checkpoint_hash}</p><p>Research prototype. Suggested grades and highlights require clinician review. No macular oedema assessment.</p><div className="wf-bottom-actions"><button onClick={() => { if (window.explaindrDesktop?.saveReport) { void window.explaindrDesktop.saveReport().catch(() => setError("The report could not be saved. Please try again.")) } else window.print() }}>Print / save PDF</button><button onClick={() => setView("results")}>Back to results</button></div></section>}
+        {view === "report" && packet && <section className="wf-report wf-card"><h1>Screening report</h1>{user.demo_mode && <p className="wf-pill">Synthetic demonstration · Not model output</p>}<h2>{patient.name} · {patient.patient_id}</h2><p>{dateLabel(session.screening_date)} · {eyeName(packet.eye)} · Session {packet.session_id}</p><p>Suggested grade: {packet.result?.prediction?.label || (packet.result?.prediction ? `Grade ${packet.result.prediction.stage}` : "Unable to assess")}</p><h2>Clinician assessment and next steps</h2>{session.clinical_actions.filter(action => action.assessment_id === packet.assessment_id).map(action => <div key={action.action_id}><strong>{action.clinical_assessment}</strong><p>{action.notes}</p><p>{action.next_steps}</p><p>Recorded by clinician {action.clinician_id} · {dateLabel(action.recorded_at)}</p></div>)}{!session.clinical_actions.some(action => action.assessment_id === packet.assessment_id) && <p>Not yet recorded.</p>}<h2>Result details</h2><p>Assessment {packet.assessment_id} · Revision {packet.revision}</p><p className="wf-wrap">Model: {packet.model_version}<br />Checkpoint: {packet.checkpoint_hash}</p><p>Research prototype. Suggested grades and highlights require clinician review. No macular oedema assessment.</p><div className="wf-bottom-actions"><button onClick={saveReport}>Print / save PDF</button><button onClick={() => setView("results")}>Back to results</button></div></section>}
         <footer className="wf-footer">Research prototype · {user.demo_mode ? "Synthetic demonstration data" : "Not for clinical use"}</footer>
       </main>
     </div>

@@ -38,7 +38,7 @@ const STAGE_COLORS = ["#2D8A4E", "#B8860B", "#E07C24", "#D32F2F", "#7B1FA2"]
 function App() {
   const [user, setUser] = useState(null)
   const [authChecked, setAuthChecked] = useState(false)
-  const [showLanding, setShowLanding] = useState(true)
+  const [showLanding, setShowLanding] = useState(import.meta.env.VITE_HOSTED_APP !== 'true')
   const [view, setView] = useState("patients")
   const [patients, setPatients] = useState([])
   const [searchQuery, setSearchQuery] = useState("")

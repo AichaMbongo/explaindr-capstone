@@ -2,7 +2,7 @@
   "checked_on": "2026-11-05",
   "purpose": "verified technical workflow help; no training-data change",
   "implementation_files": {
-    "frontend/src/components/ClinicianWorkspace.jsx": "84c133fdbcb457da2bce710983fb1bc61912a8546ecdacead07d4ef3c29ee33a",
+    "frontend/src/components/ClinicianWorkspace.jsx": "3d56b6bd78f0089017b0c69fa8508c211a61cdcbf24ad8acbef845e2fa21d025",
     "frontend/src/components/workflowApi.js": "d5c85db35ce9c8405f55b49aff3a410c9bd076476e8c4a5d1c24f9bda7f252b4",
     "backend/routers/screening_sessions.py": "908cdadb474cc0617819b0a707c7096ae616bf7d85d0f374de0e0a1aab544044",
     "backend/session_store.py": "a1daa513716250c3a0c934b29f86f48bb589d9df9eb4b2ed4007c3f11ac6a406"

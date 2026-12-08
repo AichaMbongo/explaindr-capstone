@@ -99,7 +99,7 @@
     {
       "path": "app/backend/chatbot/data/answer_library.json",
       "bytes": 109489,
-      "sha256": "8b1b33abf6c9e645f59128e9e9b56a906a78eaa2044cc87f6a395a930deb79c5"
+      "sha256": "6bcf8c5e6c329f3d6efcf50d9c49597c40c89a92e68ce25c6f015515a0318000"
     },
     {
       "path": "app/backend/chatbot/data/approved_questions.jsonl",
@@ -169,7 +169,7 @@
     {
       "path": "app/backend/knowledge/workflow_references.json",
       "bytes": 1801,
-      "sha256": "2769fb1fb473a4574cbc3d5b130dfe9f81ed941835f5b05e858cb48533331d5e"
+      "sha256": "bfb5a4e0c9f2da5fa8986e1de318c867731db6bc323d440f04d3f9444f08f369"
     },
     {
       "path": "app/backend/main.py",
@@ -313,13 +313,13 @@
     },
     {
       "path": "app/frontend/index.html",
-      "bytes": 360,
-      "sha256": "67b571f16b69fd5e27feab5053d062dfae38e97ddb820f26881f05374582d2d7"
+      "bytes": 384,
+      "sha256": "57299f9b6536d24e122c8590010fc9d7241e3fde63d5a3deb4ac5daf8c9f3032"
     },
     {
       "path": "app/frontend/package-lock.json",
-      "bytes": 99283,
-      "sha256": "0bfdfa7f8266ef80c04f26fac9acd4e63e9d0611944a3f5f0cd34a0e7a198e88"
+      "bytes": 101608,
+      "sha256": "b56558cae4bb41542f4202cc22f63557e9ac970b6a7ab824da89257172d3ce97"
     },
     {
       "path": "app/frontend/package.json",
@@ -353,8 +353,8 @@
     },
     {
       "path": "app/frontend/src/App.jsx",
-      "bytes": 22171,
-      "sha256": "4831baee97d522c5455d73c3f3348a8a404fc7195a89fc8a9bdb2728f9e3f4e4"
+      "bytes": 22208,
+      "sha256": "9e099a288620220475ef733bdacdd3ff78c3ede0810ae82dd62b6f9bcefb3f5e"
     },
     {
       "path": "app/frontend/src/assets/hero.png",
@@ -378,8 +378,8 @@
     },
     {
       "path": "app/frontend/src/components/ClinicianDashboard.jsx",
-      "bytes": 5471,
-      "sha256": "08ad238737110e73039d8b82bda30132a200e9536ca4bf45528b3da3ec39b48d"
+      "bytes": 5575,
+      "sha256": "67b63652018df228ba74c0c51d4631b6e4c280305a287e0c314f95f71ca3cf9b"
     },
     {
       "path": "app/frontend/src/components/ClinicianWorkspace.css",
@@ -388,8 +388,8 @@
     },
     {
       "path": "app/frontend/src/components/ClinicianWorkspace.jsx",
-      "bytes": 17476,
-      "sha256": "84c133fdbcb457da2bce710983fb1bc61912a8546ecdacead07d4ef3c29ee33a"
+      "bytes": 18495,
+      "sha256": "3d56b6bd78f0089017b0c69fa8508c211a61cdcbf24ad8acbef845e2fa21d025"
     },
     {
       "path": "app/frontend/src/components/DashboardScreen.jsx",
@@ -400,6 +400,16 @@
       "path": "app/frontend/src/components/Header.jsx",
       "bytes": 3180,
       "sha256": "ecd6dd6f72db7ad6afa756f17462983c571a2bb85cbd0f1d08b3448d964129c1"
+    },
+    {
+      "path": "app/frontend/src/components/HostedWorkspace.css",
+      "bytes": 1737,
+      "sha256": "b59a47acc9f8d2d3788205cfc7f072f85b53e649594edb403a70985c92619679"
+    },
+    {
+      "path": "app/frontend/src/components/HostedWorkspace.jsx",
+      "bytes": 4643,
+      "sha256": "2bf9a175ad22322135631c8969f6eadcbc1462426fc3c029b5bc89a8ecc38398"
     },
     {
       "path": "app/frontend/src/components/LandingPage.jsx",
@@ -448,8 +458,8 @@
     },
     {
       "path": "app/frontend/src/main.jsx",
-      "bytes": 416,
-      "sha256": "04c465eb04e03b528e24412a726c0aeaa7ef11e3670a3efd52aff05cb52810f5"
+      "bytes": 569,
+      "sha256": "f6ae26a06510483e58f009428c9657588411a8e7657463c88b39bc29b69c9dbf"
     },
     {
       "path": "app/frontend/vite.config.js",
@@ -567,6 +577,11 @@
       "sha256": "013087f3a8913f8aa58c09b1002493b5fdd2eb5206a80f6748da074d5d9e7b3d"
     },
     {
+      "path": "evidence/cloud-storage-verification.json",
+      "bytes": 307,
+      "sha256": "19b639da2c5352fc3180cba4c8d2e500da04ceccf1047db656f43fa7457f2fa5"
+    },
+    {
       "path": "evidence/environment.json",
       "bytes": 732,
       "sha256": "4e22d2d5028d975244ae4b7744d1971737a6535f1f4d558250f38401df70c3c2"
@@ -620,6 +635,11 @@
       "path": "evidence/offline-verification.json",
       "bytes": 6093,
       "sha256": "c049e7e43eb2fac8b41c57a195686c4fe205c5c9b8478e8e1bacc75c5fd0bbdf"
+    },
+    {
+      "path": "evidence/online-adapter-verification.json",
+      "bytes": 622,
+      "sha256": "02be563584eb801aa7deefa1bc2708e50faf9c90d35ddd919ffa846c4d609945"
     },
     {
       "path": "evidence/saved-experiment-verification.json",
@@ -950,6 +970,86 @@
       "path": "notebooks/Historical_ExplainDR_Training.ipynb",
       "bytes": 187154,
       "sha256": "fa0a500b37f220b9ac0133ec8d49703770630c71d7695b143ba52bb8fbff2604"
+    },
+    {
+      "path": "online/.gitignore",
+      "bytes": 47,
+      "sha256": "2f88c0b446cc656168ca0a9c29897c85ada409be183e5a2e7e4c1d4e4e40bb9d"
+    },
+    {
+      "path": "online/.python-version",
+      "bytes": 5,
+      "sha256": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d"
+    },
+    {
+      "path": "online/README.md",
+      "bytes": 7068,
+      "sha256": "4cd649caea1e7dcd3710df61a6f53e9ad591c05a28aff8c214a49367a91da66c"
+    },
+    {
+      "path": "online/api/index.py",
+      "bytes": 226,
+      "sha256": "b6b501c65a82c28faa3f7aa190896981937f0568da37d0b898c3cb73d3b5a48a"
+    },
+    {
+      "path": "online/blob_store.py",
+      "bytes": 2522,
+      "sha256": "0263f311fc5c38e659655449d71502d7f6b1028d58ba2778499108df1a9df5ca"
+    },
+    {
+      "path": "online/build.mjs",
+      "bytes": 1473,
+      "sha256": "b0a8248060c0b8cff320cb7e0f9cc8730dabb04a002cee612aa1e4fca73817b4"
+    },
+    {
+      "path": "online/conversations.py",
+      "bytes": 2723,
+      "sha256": "7436e9624fb2c702be7963fe675fc4424466276fd3bb843ead13e675d8232fdc"
+    },
+    {
+      "path": "online/dev_server.py",
+      "bytes": 1033,
+      "sha256": "6eb2d46e68c8743d7d074370b74df8617cfafa5618f45cab9d1268079cc8f6c4"
+    },
+    {
+      "path": "online/requirements.txt",
+      "bytes": 373,
+      "sha256": "0c39fa5732ac1c3f8ddcfcf10aff4cfab32eab1bca926d280f3073185c04c50c"
+    },
+    {
+      "path": "online/server.py",
+      "bytes": 5761,
+      "sha256": "77d039930ca154e4466087f5cfa30754a1ffd1b36764db0822c3870b1a0389a5"
+    },
+    {
+      "path": "online/tests/test_blob_store.py",
+      "bytes": 2514,
+      "sha256": "426b273059b38a87682d8a582e37dad4119c12c96223403f71381864621f42b1"
+    },
+    {
+      "path": "online/tests/test_workspaces.py",
+      "bytes": 9810,
+      "sha256": "7b7a0d3680edfb80d06301788323c32fd9378f752a193d89825448d35dd9f666"
+    },
+    {
+      "path": "online/vercel.json",
+      "bytes": 693,
+      "sha256": "818da19890b37b50047f0108727a479854006f7fc811b3b61f4eeb3add12a4fc"
+    },
+    {
+      "path": "online/verify_cloud_storage.py",
+      "bytes": 1916,
+      "sha256": "2266ec87b99ef9eda4fce8a2f936c9a94a593f8543dca82476a09890ed4f0073"
+    },
+    {
+      "path": "online/verify_online.py",
+      "bytes": 6394,
+      "sha256": "c700cd9231debee5ffe7d506ecf68410b35283d25d21f88f53d39ef8b378a7fc"
+    },
+    {
+      "path": "online/workspaces.py",
+      "bytes": 10034,
+      "sha256": "5539b327118884956f50deca26c8ece888d222e04ae740e4445c0754a26f3986"
     },
     {
       "path": "requirements-offline-tested.txt",

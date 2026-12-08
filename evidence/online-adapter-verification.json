@@ -1,0 +1,15 @@
+{
+  "scope": "Local online adapter with explicit filesystem verification store; real model, fictional records. Cloud storage and Vercel runtime not yet verified.",
+  "input_redistributed": false,
+  "clinical_validation": false,
+  "passed": true,
+  "checks": {
+    "assessment_wall_seconds": 31.016,
+    "checkpoint_hash": "02545eb8b106b3b1770f385e984b6b0262e14b4a79dae6fc5319cbc9ef06b5a3",
+    "real_model_inference": true,
+    "gradcam_and_lime_decoded": true,
+    "stored_answer_and_refusal": true,
+    "stored_review_and_pdf_download": true,
+    "result_and_review_survived_new_app_instance": true
+  }
+}

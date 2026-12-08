@@ -3,7 +3,7 @@ import { dateLabel, eyeName, workflowApi } from "./workflowApi"
 
 const GRADES = ["No apparent DR", "Mild DR", "Moderate DR", "Severe DR", "Proliferative DR"]
 
-export default function ClinicianDashboard({ onStart, onReview, busy, demo }) {
+export default function ClinicianDashboard({ onStart, onReview, busy, demo, hosted = false }) {
   const [data, setData] = useState(null)
   const [error, setError] = useState("")
   const [refresh, setRefresh] = useState(0)
@@ -23,7 +23,7 @@ export default function ClinicianDashboard({ onStart, onReview, busy, demo }) {
     ["Assessments failed", data.counts.assessments_failed, "Latest analysis recorded a failure"],
   ] : []
   return <>
-    <div className="wf-heading"><div><h1>A clear view of today’s screening</h1><p>{demo ? "Your local screening workspace. Counts below come from saved synthetic records." : "Your local screening workspace. Counts below come from saved records."}</p></div><button className="wf-primary" disabled={busy} onClick={onStart}>Start screening</button></div>
+    <div className="wf-heading"><div><h1>A clear view of today’s screening</h1><p>{hosted ? "Your online research workspace. Counts below come from your saved records." : demo ? "Your local screening workspace. Counts below come from saved synthetic records." : "Your local screening workspace. Counts below come from saved records."}</p></div><button className="wf-primary" disabled={busy} onClick={onStart}>Start screening</button></div>
     <div className="wf-dashboard-tabs" role="group" aria-label="Dashboard view"><button aria-pressed={tab === "overview"} onClick={() => setTab("overview")}>Overview</button><button aria-pressed={tab === "activity"} onClick={() => setTab("activity")}>Activity</button><button disabled={busy} onClick={() => setRefresh(value => value + 1)}>Refresh</button></div>
     {error && <p role="alert" className="wf-error">{error}</p>}
     {!data && !error && <p role="status">Loading today’s screening activity…</p>}
