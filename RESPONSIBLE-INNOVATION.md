@@ -6,6 +6,14 @@ This plan covers the current research prototype and the work needed before any w
 
 ## Purpose and intended impact
 
+### Online and offline access
+
+The Windows package provides the core workflow without internet after installation. The separate online application makes the same model and screening workflow available without installation where connectivity is available. Offering both does not remove hardware, electricity, language or local model-validity barriers. Neither route has been approved for patient care.
+
+Online visitors confirm that they will use fictional identities and permitted research images. Each browser receives a separate workspace with signed HTTP-only cookies and account roles; private snapshots are stored in Cape Town, South Africa, and expire 30 days after their last saved change. Images and records are not public website assets. Clearing cookies or switching browsers loses workspace access. This bounded research mechanism is not a production patient-record identity service, and online records do not automatically synchronise with Windows records.
+
+The team remains responsible for keeping credentials out of source and logs, checking release behaviour and explaining limits. Conditional storage writes reject stale updates rather than silently replacing acknowledged records; storage failures return an error. Research limits bound image size, analysis count and stored data. The plan has not been upgraded. Future institutional use would require a separate review of cross-border storage, identity, retention, security, support and costs with the relevant local stakeholders. The present permission covers fictional research workspaces, not real patient records.
+
 ExplainDR combines local image grading, Grad-CAM and LIME views, a bounded screening knowledge assistant, and a separate human assessment. The intended contribution is to make model outputs and their limitations easier to examine when connectivity is unreliable. Possible later benefits include more accessible screening support and better-informed review, but neither improved patient outcomes nor faster clinical referral has been demonstrated.
 
 The present evidence supports a narrower claim: the application can load its model locally, process a permitted image, show explanations, return supported information and retain a fictional assessment. The [verification report](VERIFICATION.md) records those functional checks. Independent grading performance, explanation usefulness and performance in Kenyan clinics remain open research questions.

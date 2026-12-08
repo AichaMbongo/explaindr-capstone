@@ -1,4 +1,6 @@
-# Offline workflow verification
+# Application verification
+
+This record preserves the original offline checks and the separate [hosted application checks](#hosted-application-checks). The Windows download has its own [desktop verification](desktop/VERIFICATION.md).
 
 **Result: the core local workflow passed on 2 December 2026 in a clean Python 3.12.14 environment on Windows 11.** The application's external socket connections and DNS lookups were blocked during the run; loopback HTTP remained available for the local interface. Wi-Fi was not physically disconnected, and the browser itself was not placed into network-offline mode.
 
@@ -52,3 +54,23 @@ python -m venv .venv
 ```
 
 The final command starts the real application with external `connect`, `connect_ex`, UDP `sendto` and DNS requests guarded, and runs blocked-network probes before loading it. It then exercises local HTTP against temporary fictional records and removes them afterwards. It does not turn off the computer's internet connection. `--browser-review` holds the service for a separate UI review using a local completion file; it is not required for the automatic API test.
+
+## Hosted application checks
+
+On 8 December 2026, the deployed Vercel Python application passed an end-to-end HTTP check with one permitted research fundus image and fictional identities. It used the actual historical checkpoint and connected private Cape Town Blob storage. The test did not substitute a fixture model or a local storage double. The [sanitised receipt](evidence/hosted-verification.json) identifies the tested preview and exact checkpoint.
+
+| Check | Observed result |
+| --- | --- |
+| Application entry and assets | React page, JavaScript and styles returned correctly; hosted CPU model loaded. |
+| Workspace and sign-in | Explicit research confirmation created a separate workspace; its cookie was Secure, HTTP-only and SameSite=Lax. The fictional clinician could sign in. |
+| Model and explanations | Actual image analysis completed; the Grad-CAM and LIME outputs decoded as images. One assessment request took 55.437 seconds, including the hosted workflow and save. This is not a speed or accuracy benchmark. |
+| Assistant | Retrieved the selected right-eye result, declined prescribing and correctly distinguished online connectivity from the Windows offline option. |
+| Review, history and PDF | Saved a separate fictional review, downloaded a PDF and reopened the identical stored result and review using a new HTTP client with the workspace cookies. The one-page PDF was rendered and inspected. |
+| Visitor and role boundaries | A different workspace could not read the first workspace's result or report. The administrator could list workspace users and was denied clinician-only patient access. |
+| Cloud update safety | A separate [connected-store probe](evidence/cloud-storage-verification.json) checked current writes, strong version tags for a compressible binary snapshot, stale-write rejection and preservation of the latest version. Its disposable object was deleted. |
+
+Eleven additional adapter/protocol tests passed, covering isolated records, new-worker recovery, concurrent writes, failed storage, cross-site mutation, upload bounds, report binding and assistant follow-ups. Production does not fall back to a test store when private storage is unavailable.
+
+Two deployment-specific defects were found and repaired before this successful check: missing scikit-image runtime stubs and compressed storage responses returning weak ETags. The package retains the exact licensed support files, and private origin reads request an uncompressed representation so conditional saves use the original strong version tag. Weak tags fail closed; unconditional overwrites are not used.
+
+The online application needs internet, has research resource limits and does not synchronise automatically with Windows records. These checks do not establish clinical validation, explanation usefulness, independent grading performance, security-audit approval or suitability for real patient data. The original offline and Windows observations above remain separate evidence.

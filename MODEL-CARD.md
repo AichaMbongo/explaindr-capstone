@@ -62,3 +62,9 @@ The frontend production build passed. The core real local workflow also passed i
 Outstanding research work includes checkpoint lineage reconciliation, duplicate adjudication and partition freeze, independent grading evaluation with per-grade metrics and uncertainty, independent assistant questions, target-hardware testing and structured expert review of explanation usefulness. No facility-based evaluation is claimed. Security checks in this package are functional checks, not a security audit or approval to retain real clinical data.
 
 The Windows portable release subsequently bundled the same model and fixed-answer workflow with its Python runtime. Desktop startup, persisted history and native PDF saving were checked separately on 8 December 2026; see [Windows verification](desktop/VERIFICATION.md). This changes distribution and report saving, not the retinal model or its clinical-evidence status.
+
+## Hosted application
+
+The [online application](https://explaindr-app.vercel.app) uses the same historical EfficientNet-B0 checkpoint, bias vector, preprocessing and Grad-CAM/LIME pipeline. The checkpoint SHA-256 remains `02545eb8b106b3b1770f385e984b6b0262e14b4a79dae6fc5319cbc9ef06b5a3`. It runs on a hosted CPU and saves fictional research records in separate private browser workspaces. The working assistant uses fixed answers and authorised stored-result retrieval; experimental Gemma/LoRA routing does not control its responses.
+
+Hosting changes how users access the prototype and where their research data are stored. It does not add independent grading evidence, resolve checkpoint lineage, establish calibration or demonstrate Kenyan clinical performance. The online upload limit is 3 MiB; no silent image resizing or model substitution is used to meet that limit. See the [online guide](online/README.md) and [functional verification](VERIFICATION.md) for deployment-specific checks and limits.

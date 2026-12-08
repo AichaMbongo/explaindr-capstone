@@ -1,5 +1,7 @@
 # ExplainDR online application
 
+[Open ExplainDR](https://explaindr-app.vercel.app)
+
 This application reuses the Windows prototype's retinal checkpoint, grading pipeline, Grad-CAM and LIME, fixed-answer assistant, screening history, clinician review and administrator functions. Images are actually processed by the model. A fictional name identifies the research record; its grade is not a prewritten demonstration result.
 
 The [interactive project demo](https://explaindr.vercel.app) is a separate introduction and fictional walkthrough. The [Windows download](https://github.com/AichaMbongo/explaindr-capstone/releases/tag/windows-v1.1.0) provides local offline processing.
@@ -62,6 +64,6 @@ The Python bundler strips dependency `.pyi` files, but scikit-image 0.26.0 uses 
 
 Run `python -B -m unittest discover -s online/tests -v` from the repository root for workspace isolation, restart recovery, concurrent writes, failed-storage behaviour, report binding, assistant follow-ups and Blob protocol controls.
 
-`verify_online.py` checks real local inference through the online adapter using an explicitly selected filesystem verification store. `verify_cloud_storage.py` separately checks the connected private Blob service with a disposable text-only object. `dev_server.py` serves a local browser review with isolated fictional records. **Production never falls back to either local test store when cloud storage is missing.**
+`verify_online.py` checks real local inference through the online adapter using an explicitly selected filesystem verification store. `verify_cloud_storage.py` separately checks the connected private Blob service with a disposable compressible binary object, including strong version tags and stale-write rejection. `verify_hosted.py` exercises the deployed model, explanations, assistant, saved review/history, PDF and visitor boundaries. `dev_server.py` serves a local browser review with isolated fictional records. **Production never falls back to either local test store when cloud storage is missing.**
 
-The connected storage and local online-adapter checks passed during development. Deployment, browser and hosted model checks are recorded separately when completed. No clinical validation, independent grading benchmark or Kenyan clinical performance claim follows from these functional checks. The [model card](../MODEL-CARD.md) applies to both deployment modes.
+The connected storage, local adapter and deployed end-to-end HTTP checks passed. The hosted check exercised real inference, decoded Grad-CAM/LIME, sourced/stored assistant behaviour, saved review/history, PDF download, new-client recovery and separate-visitor access boundaries. One hosted assessment request took 55.437 seconds for one image, including its save. The downloaded report was rendered and inspected. See the [verification record](../VERIFICATION.md#hosted-application-checks) and its receipts for scope. No clinical validation, independent grading benchmark or Kenyan clinical performance claim follows from these functional checks. The [model card](../MODEL-CARD.md) applies to both deployment modes.

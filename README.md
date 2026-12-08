@@ -4,11 +4,11 @@
 
 By **Aicha Zindamoyen and Dr. Vincent Mbandu** · AI Research Foundations, Kenya Cohort 1
 
-ExplainDR analyses retinal photographs locally, suggests a severity grade and shows the image regions that influenced the prediction. A built-in assistant helps users explore supported concepts and retrieve information from the selected screening record.
+ExplainDR analyses retinal photographs, suggests a severity grade and shows the image regions that influenced the prediction. A built-in assistant helps users explore supported concepts and retrieve information from the selected screening record. The Windows application runs locally without internet after installation; the online application offers the same core workflow through a hosted model and private research workspace.
 
 **Research prototype — not for clinical use.**
 
-[Interactive project demo](https://explaindr.vercel.app) · [Download for Windows](https://github.com/AichaMbongo/explaindr-capstone/releases/download/windows-v1.1.0/ExplainDR-Windows-1.1.0-x64.zip) · [Responsible development](RESPONSIBLE-INNOVATION.md)
+[Open the application](https://explaindr-app.vercel.app) · [Interactive project demo](https://explaindr.vercel.app) · [Download for Windows](https://github.com/AichaMbongo/explaindr-capstone/releases/download/windows-v1.1.0/ExplainDR-Windows-1.1.0-x64.zip) · [Responsible development](RESPONSIBLE-INNOVATION.md)
 
 ![ExplainDR overview showing the screening challenge, local image analysis, visual explanations, knowledge assistant and separate research activities](figures/explaindr-overview.png)
 
@@ -16,7 +16,17 @@ ExplainDR analyses retinal photographs locally, suggests a severity grade and sh
 
 [Source code and research files](https://github.com/AichaMbongo/explaindr-capstone/archive/refs/heads/main.zip) · [Model card](MODEL-CARD.md) · [Retinal data card](DATA-CARD-SEVERITY.md) · [Assistant data card](DATA-CARD-ASSISTANT.md)
 
-The online showcase includes a fictional walkthrough and two source-backed assistant examples. It uses illustrative grades and graphics; real image processing and local record storage run in the application described below.
+## Try ExplainDR
+
+| Option | What to expect |
+| --- | --- |
+| [Online application](https://explaindr-app.vercel.app) | Upload a permitted fundus image for actual model analysis, compare Grad-CAM and LIME, ask supported questions, record a fictional review, reopen history and download a report. No installation is needed; an internet connection is required. |
+| [Windows application](https://github.com/AichaMbongo/explaindr-capstone/releases/tag/windows-v1.1.0) | Extract the ZIP and open ExplainDR.exe. The model, answers, history and reports run on the computer without Python setup or commands. Core use works offline after installation. |
+| [Interactive project demo](https://explaindr.vercel.app) | A quick guided introduction with illustrative grades and graphics, a fictional walkthrough and two assistant examples. |
+
+For the online application, confirm that you will use fictional identities and permitted research images, then choose **Open research workspace**. It opens a fictional clinician account. **Workspace and research accounts** lets you switch to the administrator account. Patients have records, not login accounts.
+
+Each browser has its own private online workspace. Keep its cookies to reopen saved work; clearing them or using another browser loses access. Records expire 30 days after their last saved change. Online limits are 3 MiB per image, eight images and twelve analyses per workspace. The Windows application retains its 10 MiB image limit. Online and Windows records do not automatically synchronise. See the [online application guide](online/README.md) for accounts, storage and limits.
 
 ## Why ExplainDR?
 
@@ -24,7 +34,7 @@ The online showcase includes a fictional walkthrough and two source-backed assis
 
 ExplainDR addresses one practical part of this access problem: **its core workflow runs on the user’s computer after installation, without sending each retinal image to a cloud model or depending on a live internet connection.** Image grading, Grad-CAM and LIME, supported assistant answers, fictional patient history and report preparation can therefore remain available when the connection drops. Records are stored locally so a previous assessment can be reopened during a later visit.
 
-The Windows download removes another barrier: users can extract the application folder and open ExplainDR without writing code or setting up Python themselves. Initial download and later updates still need a way to obtain the package, and local use still requires a compatible computer, electricity and retinal images. The online website provides an accessible introduction; the downloadable application is the route to actual offline processing.
+The Windows download removes another barrier: users can extract the application folder and open ExplainDR without writing code or setting up Python themselves. Initial download and later updates still need a way to obtain the package, and local use still requires a compatible computer, electricity and retinal images. The online application allows access without installation where a connection is available; the downloadable application keeps the core workflow available when connectivity is unreliable.
 
 The project is shaped around Kenyan screening-support needs, with early input from an ophthalmologist. Making AI accessible also means making it appropriate for the people using it. The present retinal data were collected outside Kenya, the assistant is English-only, and local clinical suitability has not been established. Offline access is a concrete deployment capability; claims of better care, lower costs or wider adoption require further evaluation.
 
@@ -52,11 +62,11 @@ The [responsible innovation plan](RESPONSIBLE-INNOVATION.md) explains who could 
 | **Visual explanations** | Grad-CAM and LIME highlight regions that influenced the prediction. These highlights do not confirm lesions or prove that the grade is correct. |
 | **Screening knowledge assistant** | Supported questions are matched to fixed source-backed answers or authorised stored results. The answer library contains 51 research-enabled entries. |
 | **Traceable answers** | Stored-result answers identify the relevant screening, eye, assessment and revision, showing which information was used. |
-| **Local history** | Patient and eye records, model results and clinician notes can be saved and reopened. Patients do not need login accounts. |
+| **Screening history** | Patient and eye records, model results and clinician notes can be saved and reopened, locally on Windows or in the browser's private online workspace. Patients do not need login accounts. |
 | **User roles** | Clinicians use the screening workflow; administrators manage application users. |
-| **Reports** | A local report view brings together the stored result, clinician assessment and model identity. |
+| **Reports** | A report brings together the stored result, clinician assessment and model identity. Windows provides native PDF saving; the online application downloads a PDF from the authorised stored assessment. |
 
-The Windows application opens a desktop window connected to a bundled local Python service. The source version opens in a browser. Both load the retinal checkpoint and answer collection from local files.
+The Windows application opens a desktop window connected to a bundled local Python service. The source version opens in a browser. The online adapter reuses the same checkpoint, image pipeline and fixed-answer collection on the hosted server. The experimental Gemma router does not control answers in either version.
 
 ## Understanding the visual explanations
 

@@ -1,0 +1,20 @@
+{
+  "scope": "Deployed Vercel Python application and connected private Cape Town Blob storage; one permitted research image and fictional identities.",
+  "url": "https://explaindr-c15dk8ojr-aichas-projects-af8f1e8d.vercel.app",
+  "passed": true,
+  "clinical_validation": false,
+  "input_redistributed": false,
+  "checks": {
+    "frontend_and_assets": true,
+    "hosted_cpu_model_loaded": true,
+    "workspace_and_secure_sign_in": true,
+    "assessment_wall_seconds": 55.437,
+    "real_model_checkpoint": "02545eb8b106b3b1770f385e984b6b0262e14b4a79dae6fc5319cbc9ef06b5a3",
+    "gradcam_and_lime_decoded": true,
+    "stored_answer_refusal_and_online_context": true,
+    "stored_review_and_pdf_download": true,
+    "history_reopened_in_new_client": true,
+    "separate_visitor_isolation": true,
+    "administrator_role_and_clinician_boundary": true
+  }
+}

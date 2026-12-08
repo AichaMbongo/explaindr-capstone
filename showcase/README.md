@@ -2,6 +2,8 @@
 
 [Interactive project demo](https://explaindr.vercel.app)
 
+[Working online application](https://explaindr-app.vercel.app) · [Online application guide](../online/README.md)
+
 A static, browser-based introduction to the ExplainDR research prototype. The showcase explains the project, provides a six-step fictional walkthrough, displays the project infographics and links to implementation evidence and setup instructions.
 
 The medical-product layout uses consistent sans-serif typography, labelled workflow navigation and a compact resource list. [Design notes](DESIGN-NOTES.md) record the reference websites, choices and visual checks.

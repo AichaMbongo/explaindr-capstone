@@ -46,6 +46,7 @@ def main():
         response = call('GET', asset)
         assert 'text/html' not in response.headers.get('content-type', '')
     checks['frontend_and_assets'] = True
+    print('Frontend and static assets passed.', flush=True)
     health = call('GET', '/api/health').json()
     assert health['hosted_mode'] and health['model_loaded'] and health['device'] == 'cpu', health
     checks['hosted_cpu_model_loaded'] = True
@@ -55,6 +56,7 @@ def main():
     assert 'httponly' in cookie and 'secure' in cookie and 'samesite=lax' in cookie
     call('POST', '/api/auth/login', json={'username': 'clinician', 'password': 'DemoClinician123!'})
     checks['workspace_and_secure_sign_in'] = True
+    print('Hosted model startup and private workspace sign-in passed.', flush=True)
     patient = call('POST', '/api/patients', json={'patient_id': 'HOSTED-VERIFY', 'name': 'Fictional Hosted Verification', 'age': 58, 'sex': 'Female'}).json()
     pid = patient['id']
     sid = call('POST', f'/api/patients/{pid}/screening-sessions', expected=201).json()['session_id']
@@ -77,6 +79,7 @@ def main():
         with Image.open(BytesIO(base64.b64decode(encoded))) as decoded:
             decoded.verify()
     checks['gradcam_and_lime_decoded'] = True
+    print('Actual hosted inference and both visual explanations passed.', flush=True)
     selection = {'session_id': sid, 'assessment_id': aid, 'eye': 'OD', 'expected_revision': 1}
     answer = call('POST', '/api/assistant/chat', json={'question': 'What did the model predict for the right eye?', 'selection': selection}).json()
     assert answer['status'] == 'stored_record', answer
@@ -100,6 +103,7 @@ def main():
     detail = call('GET', f'/api/screening-sessions/{sid}').json()
     assert detail['clinical_actions'][0]['clinical_assessment'] == review['clinical_assessment']
     checks['history_reopened_in_new_client'] = True
+    print('Assistant, saved review, report download and reopened history passed.', flush=True)
     # An independent workspace cannot read the saved session or report.
     outsider = httpx.Client(base_url=origin, timeout=300, cookies={k: v for k, v in cookies.items() if k.startswith('_vercel')})
     assert outsider.post('/api/workspace', json={'fictional_only': True}).status_code == 201
