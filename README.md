@@ -8,11 +8,13 @@ ExplainDR analyses retinal photographs locally, suggests a severity grade and sh
 
 **Research prototype — not for clinical use.**
 
+[Live website](https://explaindr.vercel.app) · [Run the offline application](#getting-started) · [Responsible development](RESPONSIBLE-INNOVATION.md)
+
 ![ExplainDR overview showing the screening challenge, local image analysis, visual explanations, knowledge assistant and separate research activities](figures/explaindr-overview.png)
 
 *The infographic shows the project and its research plan. Completed checks and remaining evaluation are described below.*
 
-[Explore the online showcase](https://explaindr.vercel.app) · [Download the project](https://github.com/AichaMbongo/explaindr-capstone/archive/refs/heads/main.zip) · [Model card](MODEL-CARD.md) · [Retinal data card](DATA-CARD-SEVERITY.md) · [Assistant data card](DATA-CARD-ASSISTANT.md)
+[Download the project](https://github.com/AichaMbongo/explaindr-capstone/archive/refs/heads/main.zip) · [Model card](MODEL-CARD.md) · [Retinal data card](DATA-CARD-SEVERITY.md) · [Assistant data card](DATA-CARD-ASSISTANT.md)
 
 The online showcase includes a fictional walkthrough and two source-backed assistant examples. It uses illustrative grades and graphics; real image processing and local record storage run in the application described below.
 
@@ -33,6 +35,10 @@ An exploratory interview with an ophthalmologist on 20 October 2026 helped guide
 | Staff need to understand that AI can make mistakes and that its limitations must be communicated clearly. | The interface and documentation explain the prototype's boundaries and retain human responsibility for clinical decisions. |
 
 This was early input from one specialist, rather than a review of the finished application. It does not establish grading accuracy, explanation usefulness or clinical approval. The chatbot was added later; its answers and trained routing experiments were not validated through this interview. The private transcript is not included in the public repository.
+
+## Responsible development
+
+The [responsible innovation plan](RESPONSIBLE-INNOVATION.md) explains who could benefit or bear risks, how stakeholders can influence the design, and how the project should handle model errors, privacy, accountability and computing resources. It brings together the safeguards already in the prototype and the engagement, evaluation and oversight still needed. The plan includes a fictional use scenario, a governance brief and a sustainability plan; it does not imply completed user consultation or approval for clinical use.
 
 ## What it does
 
@@ -196,6 +202,7 @@ To rebuild the frontend, use a Node.js version supported by Vite 8, then run `np
 | [Figures](figures/) | Project overview and development illustrations |
 | [Online showcase source](showcase/) | Static website and illustrative browser walkthrough |
 | [Model card](MODEL-CARD.md) · [Retinal data card](DATA-CARD-SEVERITY.md) · [Assistant data card](DATA-CARD-ASSISTANT.md) | Methods, data and limitations |
+| [Responsible innovation plan](RESPONSIBLE-INNOVATION.md) | Stakeholders, benefits and risks, governance, privacy and sustainability |
 | [Assembly notes](ASSEMBLY-NOTES.md) · [File manifest](FILE-MANIFEST.json) | Package history and file checksums |
 
 Raw datasets, patient databases, private interviews, credentials, installed dependencies, the older installer and Gemma base weights are excluded. [Third-party notices](NOTICE.txt) accompany the research adapters. [SOURCE_MANIFEST.json](SOURCE_MANIFEST.json) records imported files; [FILE-MANIFEST.json](FILE-MANIFEST.json) records the packaged files.

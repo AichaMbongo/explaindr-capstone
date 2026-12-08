@@ -43,8 +43,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 15020,
-      "sha256": "acffa106827c558d649489e9e4afc56ce8162f80e46aa53f2cb8aebdc9409553"
+      "bytes": 15809,
+      "sha256": "03416eca51def98cb06e5b6a26592f6ff81fdca0a305ed0d216e529618bf9bb3"
+    },
+    {
+      "path": "RESPONSIBLE-INNOVATION.md",
+      "bytes": 24034,
+      "sha256": "0397fa51b2bdd9b823178a1123b08c236e1d4751e7cf01cc8ed45211034a3231"
     },
     {
       "path": "SEVERITY-DATA-PREPARATION.md",
