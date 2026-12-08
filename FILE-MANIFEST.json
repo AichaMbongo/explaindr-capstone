@@ -917,6 +917,51 @@
       "sha256": "d92b2aab4c8cf391aabea984ca010be8c5ef77913f11b74dde57e69b9a024099"
     },
     {
+      "path": "showcase/.gitignore",
+      "bytes": 15,
+      "sha256": "15bf994e0c57b361003edfe64cf55f66b928ae046dbc91b0e42f1a04d9992c36"
+    },
+    {
+      "path": "showcase/README.md",
+      "bytes": 2203,
+      "sha256": "c7e7b81c34cdc0221b08067c52b2b3773751fcf6c681ab51faef57519e31ccd6"
+    },
+    {
+      "path": "showcase/app.js",
+      "bytes": 11295,
+      "sha256": "734e8ca6b3f3c8b17be9f295fe85613bdce3db0a3695412f74b950b4d4839309"
+    },
+    {
+      "path": "showcase/build.mjs",
+      "bytes": 1624,
+      "sha256": "5b00617e8a49937fd020a51ec6b2abf99273dade7b582ab968bdf23bb726c499"
+    },
+    {
+      "path": "showcase/favicon.svg",
+      "bytes": 298,
+      "sha256": "6afb0af90b70c027ad27d0786f9cdda58fd00d8ce1177162d412b04d58ec17ce"
+    },
+    {
+      "path": "showcase/index.html",
+      "bytes": 17324,
+      "sha256": "424472e8d360b8d97c80a56a1266b843c840592631c717a3a07c2a8393186d80"
+    },
+    {
+      "path": "showcase/package.json",
+      "bytes": 140,
+      "sha256": "a57d80a758f07a0ec0034e8edacd5349bfb7995e87be6bf54a3d6450c39b7d65"
+    },
+    {
+      "path": "showcase/styles.css",
+      "bytes": 23817,
+      "sha256": "8c602341311972d054e5098fd15c0bd234061e30574ed0a71ddadee8c6192698"
+    },
+    {
+      "path": "showcase/vercel.json",
+      "bytes": 167,
+      "sha256": "1e57f1196f8203b23bed5d3e81685bf1373e54a538d465f48c53ea78ea12fb4f"
+    },
+    {
       "path": "third_party/GEMMA-PROHIBITED-USE.md",
       "bytes": 3891,
       "sha256": "d3ef3b21a7c5c291b15fcdbc1de75505d2e98ffd8b6f7fe191fcb0a9de4c4dfc"

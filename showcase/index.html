@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c2544">
+  <meta name="description" content="Explore ExplainDR: an offline research prototype for diabetic retinopathy severity grading, visual explanations and source-backed screening information.">
+  <meta property="og:title" content="ExplainDR — Screening support. Built to work offline.">
+  <meta property="og:description" content="An interactive project showcase. Explore the workflow, visual explanations, evidence and code.">
+  <title>ExplainDR — Offline screening support</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <radialGradient id="retina"><stop stop-color="#ac451e"/><stop offset=".68" stop-color="#cc6a2b"/><stop offset="1" stop-color="#742515"/></radialGradient>
+      <radialGradient id="hot"><stop stop-color="#fa5137" stop-opacity=".95"/><stop offset=".25" stop-color="#ffbd31" stop-opacity=".85"/><stop offset=".5" stop-color="#7cd078" stop-opacity=".65"/><stop offset=".75" stop-color="#26a7db" stop-opacity=".45"/><stop offset="1" stop-color="#33217b" stop-opacity=".2"/></radialGradient>
+      <radialGradient id="disc"><stop stop-color="#fff1ad"/><stop offset="1" stop-color="#e9aa52"/></radialGradient>
+      <clipPath id="retina-clip"><circle cx="160" cy="160" r="145"/></clipPath>
+      <symbol id="eye-icon" viewBox="0 0 48 32"><path d="M3 16Q24-8 45 16Q24 40 3 16Z" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="24" cy="16" r="7" fill="currentColor"/><circle cx="26" cy="14" r="2" fill="white"/></symbol>
+      <symbol id="fundus" viewBox="0 0 320 320">
+        <circle cx="160" cy="160" r="145" fill="url(#retina)"/>
+        <g clip-path="url(#retina-clip)" fill="none" stroke="#7b291e" stroke-width="3" opacity=".78" stroke-linecap="round">
+          <path d="M234 154C199 137 194 103 160 70S100 38 57 35M233 158C191 160 162 127 117 115S52 112 14 84M232 161C207 180 172 190 148 217S114 263 49 289M238 164C221 200 216 238 245 292M234 149C242 121 249 94 277 77M234 167C263 183 286 195 311 236"/>
+          <path stroke-width="1.6" d="M188 101L189 57M156 66L137 23M117 115L82 76M163 139L150 99M163 140L129 158M146 219L103 217L66 238M194 188L183 235L159 275M224 222L273 246M254 101L303 104M265 181L284 151M81 112L57 144M120 250L95 301"/>
+        </g>
+        <ellipse cx="235" cy="157" rx="16" ry="21" fill="url(#disc)" opacity=".9"/>
+        <circle cx="147" cy="169" r="18" fill="#733327" opacity=".3"/>
+      </symbol>
+    </defs>
+  </svg>
+  <header class="header">
+    <a class="brand" href="#" aria-label="ExplainDR home">Explain<span>DR</span><svg aria-hidden="true"><use href="#eye-icon"/></svg></a>
+    <nav aria-label="Main navigation">
+      <a href="#why">The project</a><a href="#walkthrough">Walkthrough</a><a href="#evidence">Evidence</a><a href="#resources">Resources</a>
+    </nav>
+    <a class="nav-code" href="https://github.com/AichaMbongo/explaindr-capstone">View code</a>
+  </header>
+  <main id="main">
+    <section class="hero section-wrap">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> A research project for screening support</p>
+        <h1>Screening support.<br><em>Built to work offline.</em></h1>
+        <p class="hero-description">Retinal image grading, visual explanations and source-backed information, brought together to support human review.</p>
+        <div class="hero-actions"><a class="button primary" href="#walkthrough">Explore the walkthrough</a><a class="text-link" href="https://github.com/AichaMbongo/explaindr-capstone">Discover the project</a></div>
+        <p class="hero-note">ExplainDR · AI Research Foundations · Kenya Cohort 1</p>
+        <div class="hero-facts"><div><strong>5</strong><span>severity grades</span></div><div><strong>2</strong><span>explanation methods</span></div><div><strong>Local</strong><span>processing after setup</span></div></div>
+      </div>
+      <div class="hero-visual">
+        <div class="window-bar"><span class="mini-brand">Explain<span>DR</span></span><span class="local-badge">Local research application</span></div>
+        <div class="mock-heading"><span>Assessment overview</span><span class="example-pill">Illustrative example</span></div>
+        <div class="hero-screen">
+          <div class="retina-panel"><svg role="img" aria-label="Illustrative retinal image with a simulated heatmap" viewBox="0 0 320 320"><use href="#fundus"/><circle cx="160" cy="160" r="145" fill="#3439b0" opacity=".24"/><ellipse cx="208" cy="149" rx="82" ry="88" fill="url(#hot)" clip-path="url(#retina-clip)"/></svg><span class="image-caption">Visual explanation · illustration</span></div>
+          <div class="mock-result"><span class="tiny-label">Suggested severity</span><strong>Moderate DR</strong><span class="review-tag">For human review</span><hr><span class="tiny-label">Screening knowledge assistant</span><p>“What does Grad-CAM show?”</p><div class="answer-teaser">Understand model influence.<br>See the supporting source.</div></div>
+        </div>
+        <div class="window-footer"><span class="check-icon">✓</span> The clinician retains responsibility for assessment.</div>
+      </div>
+    </section>
+    <div class="research-strip"><span class="strip-icon" aria-hidden="true">i</span><p><strong>Research prototype. Not for clinical use.</strong> This website is an interactive showcase; the working offline application is available in the repository.</p></div>
+
+    <section id="why" class="section-wrap context-section">
+      <div class="section-intro"><p class="eyebrow">The reason behind ExplainDR</p><h2>Designed around a real screening challenge.</h2></div>
+      <div class="context-body"><p class="lead">How can AI-assisted diabetic retinopathy screening be easier to examine and usable where connectivity is unreliable?</p><p>ExplainDR explores this question in the context of Kenyan diabetes clinics, where specialist access and connectivity can be constraints. It analyses fundus photographs locally and presents a suggested severity grade alongside visual explanations.</p><p>The goal is to help trained staff review the output with context. Clinical usefulness, improved screening access and patient outcomes remain questions for future evaluation.</p></div>
+      <div class="design-principles"><article><span class="principle-icon">◎</span><h3>A grade with context</h3><p>Keep the original image available beside Grad-CAM and LIME views of model influence.</p></article><article><span class="principle-icon">⌁</span><h3>Local by design</h3><p>Load the model and answer library from local files after installation. Keep records on the device.</p></article><article><span class="principle-icon">◈</span><h3>People in control</h3><p>Separate the AI suggestion from the user's own assessment, notes and next steps.</p></article></div>
+    </section>
+
+    <section id="walkthrough" class="walkthrough-section">
+      <div class="section-wrap">
+        <div class="section-heading"><div><p class="eyebrow">Explore the experience</p><h2>From image to informed review.</h2></div><p>Follow a fictional screening, inspect illustrative views and try two supported knowledge questions.</p></div>
+        <div class="demo-notice"><strong>Interactive illustration</strong><span>No image is uploaded or analysed. Grades and explanation graphics are illustrative, and this preview runs entirely in your browser.</span></div>
+        <noscript><p class="demo-notice">Enable JavaScript to use the walkthrough. All project information and repository links remain available below.</p></noscript>
+        <div class="demo-layout">
+          <nav class="demo-steps" aria-label="Walkthrough steps">
+            <button data-step="0" aria-current="step"><span>01</span><div>Select a record<small>A fictional participant</small></div></button>
+            <button data-step="1"><span>02</span><div>Choose the eye<small>Keep laterality explicit</small></div></button>
+            <button data-step="2"><span>03</span><div>Select an image<small>A built-in illustration</small></div></button>
+            <button data-step="3"><span>04</span><div>Review the result<small>Grade and visual views</small></div></button>
+            <button data-step="4"><span>05</span><div>Ask a question<small>Fixed answers with sources</small></div></button>
+            <button data-step="5"><span>06</span><div>Record and revisit<small>Keep review separate</small></div></button>
+          </nav>
+          <div class="demo-workspace">
+            <div class="demo-topbar"><span><span class="demo-avatar">D</span> Demo participant <b>DEMO-001</b></span><span id="eye-badge">Right eye (OD)</span></div>
+            <div id="demo-content" aria-live="polite" aria-atomic="true"></div>
+            <div class="demo-footer"><button class="button subtle" id="demo-back">Previous</button><span id="step-count">Step 1 of 6</span><button class="button primary" id="demo-next">Continue</button></div>
+          </div>
+        </div>
+        <p class="demo-footnote">The full local application performs real inference and stores records. This online walkthrough uses a separate fictional example and does not connect to that application.</p>
+      </div>
+    </section>
+
+    <section class="section-wrap interview-section">
+      <div><p class="eyebrow">Clinical input into the design</p><h2>Start with the people who understand the workflow.</h2><p>An exploratory interview with an ophthalmologist on 20 October 2026 informed the early requirements: who might use the tool, where image-based support could fit, and why limitations must be clear.</p><a class="text-link" href="https://github.com/AichaMbongo/explaindr-capstone#clinical-input-into-the-design">Read how the interview shaped the project</a></div>
+      <div class="interview-notes"><div><span>Users</span><p>Trained staff in settings where a specialist may be unavailable.</p></div><div><span>Workflow</span><p>AI suggestions remain separate from the user's assessment.</p></div><div><span>Responsibility</span><p>Communicate limitations and preserve clinical oversight.</p></div><small>Early input from one specialist; not validation or endorsement of the finished prototype.</small></div>
+    </section>
+
+    <section id="evidence" class="evidence-section">
+      <div class="section-wrap">
+        <div class="section-heading"><div><p class="eyebrow">Evidence, with its limits</p><h2>What we tested.<br>What remains open.</h2></div><p>A working demonstration is one step. Establishing accurate grading and useful clinical explanations requires further evaluation.</p></div>
+        <div class="evidence-grid"><article class="evidence-metric"><span class="metric-label">Software behaviour</span><strong>41</strong><h3>checks passed</h3><p>Record binding, source checks, refusals and equivalent left/right-eye questions.</p></article><article class="evidence-metric"><span class="metric-label">One CPU observation</span><strong>25.83<span>s</span></strong><h3>including explanations</h3><p>One image through the real local workflow. A functional observation, not a speed benchmark.</p></article><article class="evidence-metric"><span class="metric-label">Local workflow</span><strong class="word-metric">Verified</strong><h3>with application networking restricted</h3><p>Checkpoint loading, inference, explanations, assistant responses, saved review and restart recovery.</p></article></div>
+        <div class="limits-grid"><div><h3>How the offline check worked</h3><p>External application connections and DNS requests were blocked; local HTTP remained available. The browser and computer were not physically disconnected. Installation still requires connectivity.</p><a href="https://github.com/AichaMbongo/explaindr-capstone/blob/main/VERIFICATION.md" class="text-link">Read the verification report</a></div><div><h3>Research still to do</h3><p>Reconcile the historical checkpoint's training lineage, resolve dataset conflicts and establish independent grading performance. Explanation usefulness and performance in Kenyan clinics have not been established.</p><a href="https://github.com/AichaMbongo/explaindr-capstone/blob/main/MODEL-CARD.md" class="text-link">Explore the model card</a></div></div>
+        <details class="research-details"><summary>The NLP experiment and the working assistant</summary><div><p>Separate experiments fine-tuned Gemma 3 1B with LoRA to route questions into eight categories. On 19 repeatedly inspected development questions, the three configurations answered 7, 9 and 8 correctly. These are limited development findings, not independent final-test results.</p><p>Neither trained router controls live answers. The working application uses conservative question matching, fixed source-backed answers and authorised stored-result retrieval. The online preview demonstrates only two technical reference answers.</p><a href="https://github.com/AichaMbongo/explaindr-capstone/tree/main/experiments/gemma" class="text-link">View the saved experiments</a></div></details>
+      </div>
+    </section>
+
+    <section id="resources" class="section-wrap resources-section">
+      <div class="section-heading"><div><p class="eyebrow">Look closer</p><h2>The project, in pictures and code.</h2></div><p>Explore the explanations, assistant design and dataset audit, or run the local prototype yourself.</p></div>
+      <div class="figure-grid">
+        <button class="figure-card" data-figure="visual-explanations.png" data-title="Understanding the visual explanations"><span class="figure-image"><img src="assets/visual-explanations.png" alt="Illustrated comparison of the original retinal image, Grad-CAM and LIME" loading="lazy" width="1448" height="1086"></span><span class="figure-type">Visual guide</span><strong>Reading the explanations</strong><span>Model influence, not confirmed lesions.</span><span class="figure-open">Open infographic</span></button>
+        <button class="figure-card" data-figure="assistant-answers.png" data-title="How the screening assistant answers"><span class="figure-image"><img src="assets/assistant-answers.png" alt="The assistant's supported-question matching and fixed-answer flow" loading="lazy" width="1448" height="1086"></span><span class="figure-type">System guide</span><strong>How the assistant answers</strong><span>Supported questions and traceable sources.</span><span class="figure-open">Open infographic</span></button>
+        <button class="figure-card" data-figure="dataset-audit.png" data-title="What the dataset audit revealed"><span class="figure-image"><img src="assets/dataset-audit.png" alt="APTOS audit of 3,662 labelled images with duplicate and label conflicts" loading="lazy" width="1448" height="1086"></span><span class="figure-type">Data guide</span><strong>What the audit revealed</strong><span>Duplicates, conflicting grades and class imbalance.</span><span class="figure-open">Open infographic</span></button>
+      </div>
+      <div class="extra-figures"><button class="text-link" data-figure="explaindr-overview.png" data-title="ExplainDR project overview">Open the project overview</button><button class="text-link" data-figure="testing-overview.png" data-title="ExplainDR testing overview">Open the testing overview</button></div>
+      <div class="download-panel"><div><p class="eyebrow">Explore the implementation</p><h3>Run ExplainDR on your own computer.</h3><p>The repository includes the model, code, notebooks, cards and setup instructions. Use fictional records and images you have permission to use.</p></div><div class="download-actions"><a class="button primary" href="https://github.com/AichaMbongo/explaindr-capstone">View repository</a><a class="button outline" href="https://github.com/AichaMbongo/explaindr-capstone/archive/refs/heads/main.zip">Download project ZIP</a><a class="small-link" href="https://github.com/AichaMbongo/explaindr-capstone#getting-started">Python 3.12 · Windows setup instructions</a></div></div>
+    </section>
+  </main>
+  <footer class="footer section-wrap"><div><a class="brand" href="#">Explain<span>DR</span><svg aria-hidden="true"><use href="#eye-icon"/></svg></a><p>Aicha Zindamoyen · Dr. Vincent Mbandu</p><p>AI Research Foundations · Kenya Cohort 1</p></div><div class="footer-right"><p><strong>Research prototype. Not for clinical use.</strong></p><p>Clinical decisions remain with qualified healthcare professionals.</p><a href="https://github.com/AichaMbongo/explaindr-capstone/blob/main/DATA-CARD-ASSISTANT.md">Assistant data card</a><a href="https://github.com/AichaMbongo/explaindr-capstone/blob/main/DATA-CARD-SEVERITY.md">Retinal data card</a></div></footer>
+  <dialog id="figure-dialog" aria-labelledby="figure-title"><div class="dialog-heading"><h2 id="figure-title">Project infographic</h2><button id="close-figure" class="button subtle">Close</button></div><img id="dialog-image" alt=""><p>Project illustration. Consult the repository for recorded results and current limitations.</p></dialog>
+</body>
+</html>
