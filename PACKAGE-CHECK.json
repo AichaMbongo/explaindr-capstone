@@ -1,7 +1,7 @@
 {
   "passed": true,
-  "file_count_excluding_manifest_and_check": 196,
-  "bytes_excluding_manifest_and_check": 43986818,
+  "file_count_excluding_manifest_and_check": 207,
+  "bytes_excluding_manifest_and_check": 44214323,
   "checks": [
     "Python syntax",
     "Notebook outputs removed",
@@ -9,5 +9,5 @@
     "No identified token/private-key patterns",
     "Dependency/runtime folders excluded"
   ],
-  "limitation": "Packaging checks only; the separate core local workflow passed in Python 3.12 with application networking blocked. Browser printing and clinical performance remain unverified; see VERIFICATION.md."
+  "limitation": "Source packaging checks only; functional application and Windows download checks are recorded separately in VERIFICATION.md and desktop/VERIFICATION.md. Clinical performance remains unverified."
 }

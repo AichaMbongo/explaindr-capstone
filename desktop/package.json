@@ -1,0 +1,35 @@
+{
+  "name": "explaindr-desktop",
+  "version": "1.1.0",
+  "description": "Offline ExplainDR research prototype with local records and reports",
+  "author": "Aicha Zindamoyen and Dr. Vincent Mbandu",
+  "private": true,
+  "main": "main.cjs",
+  "devDependencies": {
+    "electron": "39.8.10",
+    "electron-builder": "26.15.3"
+  },
+  "build": {
+    "appId": "org.explaindr.desktop",
+    "productName": "ExplainDR",
+    "asar": false,
+    "files": [
+      "main.cjs",
+      "preload.cjs"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "dir",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": false,
+      "icon": "icon.ico"
+    },
+    "artifactName": "ExplainDR-Windows-${version}-${arch}.${ext}",
+    "publish": null
+  }
+}

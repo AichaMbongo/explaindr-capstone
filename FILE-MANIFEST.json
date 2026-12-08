@@ -1,5 +1,5 @@
 {
-  "snapshot_date": "2026-12-02",
+  "snapshot_date": "2026-12-08",
   "files": [
     {
       "path": ".gitattributes",
@@ -33,8 +33,8 @@
     },
     {
       "path": "MODEL-CARD.md",
-      "bytes": 8392,
-      "sha256": "cf48cb31a332e64988acd5b17a611cbd21d2933d30ee6ff6afe5e60d7c75f2ed"
+      "bytes": 8765,
+      "sha256": "ca8267532a53b8ed3d3f1682cdf970941539c853c3ffaace0b9415b56580ea14"
     },
     {
       "path": "NOTICE.txt",
@@ -43,8 +43,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 15809,
-      "sha256": "03416eca51def98cb06e5b6a26592f6ff81fdca0a305ed0d216e529618bf9bb3"
+      "bytes": 19065,
+      "sha256": "33f98d555a5368e87152a3c664a83d714421c6f0e6e89859d41fb60aa53f4d22"
     },
     {
       "path": "RESPONSIBLE-INNOVATION.md",
@@ -63,8 +63,8 @@
     },
     {
       "path": "VERIFICATION.md",
-      "bytes": 6069,
-      "sha256": "e82dd5277cc32fe08a6bad3d9c3c0f6f54e8625a49d489652105a090dc4d9654"
+      "bytes": 6280,
+      "sha256": "1f044b5c92dcf2e9c6ab10d44f635e293237d7bd341cc667d996914061d24b51"
     },
     {
       "path": "app/backend/access_control.py",
@@ -99,7 +99,7 @@
     {
       "path": "app/backend/chatbot/data/answer_library.json",
       "bytes": 109489,
-      "sha256": "3a3cc5c3558602c09d2766ea950a7d0610ebe8c59e30ded1ddeaaa17c92752b0"
+      "sha256": "8b1b33abf6c9e645f59128e9e9b56a906a78eaa2044cc87f6a395a930deb79c5"
     },
     {
       "path": "app/backend/chatbot/data/approved_questions.jsonl",
@@ -153,8 +153,8 @@
     },
     {
       "path": "app/backend/desktop_server.py",
-      "bytes": 293,
-      "sha256": "16323bd3d828e6d1113da4ae2e01ccef20aed846297b68da5c3b3883759f8be2"
+      "bytes": 3151,
+      "sha256": "835de8ab4faf90d115c3dfab70ec450276024f9aa1279a8ae0cbb1d1e3b89c08"
     },
     {
       "path": "app/backend/inference.py",
@@ -169,7 +169,7 @@
     {
       "path": "app/backend/knowledge/workflow_references.json",
       "bytes": 1801,
-      "sha256": "779540730c7177dd0514d2fa2a3e99c05845d643ffb31754278b2b4673190ad9"
+      "sha256": "2769fb1fb473a4574cbc3d5b130dfe9f81ed941835f5b05e858cb48533331d5e"
     },
     {
       "path": "app/backend/main.py",
@@ -272,14 +272,14 @@
       "sha256": "17e99040dc53c3eee0d4e207507bcb5e941b604af3fd6059aba1a2ff16db0b64"
     },
     {
-      "path": "app/frontend/dist/assets/index-CXqUZIcT.js",
-      "bytes": 678068,
-      "sha256": "54445e1accf2e039cf790117879318c6756e38de678a91387eb88f4b2b67794c"
-    },
-    {
       "path": "app/frontend/dist/assets/index-e2aFUzf_.css",
       "bytes": 53050,
       "sha256": "b639eda9313e5f038a224fd21ae67160f3828f71ce18113bf5fffaee58f10a1b"
+    },
+    {
+      "path": "app/frontend/dist/assets/index-w2RoRal9.js",
+      "bytes": 678208,
+      "sha256": "1cbcb238ce3721435f30275821236cd9436581df9834662c510fb525813ce3ce"
     },
     {
       "path": "app/frontend/dist/favicon.svg",
@@ -304,7 +304,7 @@
     {
       "path": "app/frontend/dist/index.html",
       "bytes": 458,
-      "sha256": "01647e7f618528c6943388c634e336ef34fad4e4e07a463a268ede64bcfd3ead"
+      "sha256": "b7bfd1c723ae84bae07283fbfea989641d41499de33a06865f2f1efa807968ad"
     },
     {
       "path": "app/frontend/eslint.config.js",
@@ -388,8 +388,8 @@
     },
     {
       "path": "app/frontend/src/components/ClinicianWorkspace.jsx",
-      "bytes": 17306,
-      "sha256": "45c60e2158cd43b0b9e605ba29bc83414131dd66f98d547c69b3691cce6623ac"
+      "bytes": 17476,
+      "sha256": "84c133fdbcb457da2bce710983fb1bc61912a8546ecdacead07d4ef3c29ee33a"
     },
     {
       "path": "app/frontend/src/components/DashboardScreen.jsx",
@@ -480,6 +480,56 @@
       "path": "app/tests/test_workflow_help.py",
       "bytes": 1363,
       "sha256": "e0565e06619c8ff12de78cd687a424644b610e772f4ed8f522df443810800b87"
+    },
+    {
+      "path": "desktop/README.md",
+      "bytes": 5550,
+      "sha256": "89ef4953464ec3ce01301570384f2a49d733204284c5c1ed829edd539aa374bb"
+    },
+    {
+      "path": "desktop/VERIFICATION.md",
+      "bytes": 4285,
+      "sha256": "65dc413516dc42208b5f6ef8fd293a83367bfb4265b4804f2c50fbf3e544be76"
+    },
+    {
+      "path": "desktop/build_runtime.py",
+      "bytes": 2969,
+      "sha256": "97d9ffe931857ea0fa0c0785bd3d61698d4df8622ebd72c549c4827aca6808a8"
+    },
+    {
+      "path": "desktop/icon.ico",
+      "bytes": 39567,
+      "sha256": "70013214a25269532c07aa542f808fad348dfd41a6824afd69852306f5853823"
+    },
+    {
+      "path": "desktop/main.cjs",
+      "bytes": 5404,
+      "sha256": "35a44e8822b8f3e91fa2d69f64c5f53e91b76a5a93fca3233a463a98180b0808"
+    },
+    {
+      "path": "desktop/package-lock.json",
+      "bytes": 143741,
+      "sha256": "4e69695b06f2d9418e355a1a842bd13043969fadd1ce4f3a8b3ef6124124e074"
+    },
+    {
+      "path": "desktop/package.json",
+      "bytes": 790,
+      "sha256": "5b05951834efb96d844ed90387ab5883e74eee4e151acc1626601a22a69b45bf"
+    },
+    {
+      "path": "desktop/package_portable.py",
+      "bytes": 2150,
+      "sha256": "51db65fa66eaf39eec82d259800463b9efd8716a2ad8a032a041130a50e4c5f2"
+    },
+    {
+      "path": "desktop/preload.cjs",
+      "bytes": 197,
+      "sha256": "bee9d4857340132ce9253f06f0e965243d3180d35143898de1a8364b2389033e"
+    },
+    {
+      "path": "desktop/verify_bundle.py",
+      "bytes": 13735,
+      "sha256": "19ac7317a72c5fea4a5c220a3e50330e6f5b35df58fff70a8d8c865e4457f271"
     },
     {
       "path": "evidence/application-tests.txt",
@@ -575,6 +625,11 @@
       "path": "evidence/saved-experiment-verification.json",
       "bytes": 642,
       "sha256": "e7fbef38e6bf20b61730cb81ed10aadb87f0139a9b1712f7cc2e354c9bb2084e"
+    },
+    {
+      "path": "evidence/windows-release-verification.json",
+      "bytes": 1709,
+      "sha256": "43962f867cd1e03d9b14bc70e9b6ce4c70a572ba349f99dd3d34c6647dc13bac"
     },
     {
       "path": "experiments/gemma/SEMANTIC_FAMILY_REGISTER_20261102.json",
@@ -953,8 +1008,8 @@
     },
     {
       "path": "showcase/index.html",
-      "bytes": 16838,
-      "sha256": "2e3a62bf6b521b0f88bb3fbd75f496a8e9c4cf367583ef67d5a82f56423d2fcf"
+      "bytes": 17238,
+      "sha256": "e1c5bbb4504ecb4508d1073c38907da18bc69514a67563dcf6df37e13cbcfb7a"
     },
     {
       "path": "showcase/package.json",

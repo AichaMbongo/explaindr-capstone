@@ -143,7 +143,7 @@
       "verification_method": "Current source and applicable synthetic workflow checks",
       "relative_path": "frontend/src/components/ClinicianWorkspace.jsx",
       "application_source": true,
-      "sha256": "45c60e2158cd43b0b9e605ba29bc83414131dd66f98d547c69b3691cce6623ac"
+      "sha256": "84c133fdbcb457da2bce710983fb1bc61912a8546ecdacead07d4ef3c29ee33a"
     },
     "APP-SESSION": {
       "kind": "implementation",

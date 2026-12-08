@@ -8,21 +8,25 @@ ExplainDR analyses retinal photographs locally, suggests a severity grade and sh
 
 **Research prototype — not for clinical use.**
 
-[Live website](https://explaindr.vercel.app) · [Run the offline application](#getting-started) · [Responsible development](RESPONSIBLE-INNOVATION.md)
+[Live website](https://explaindr.vercel.app) · [Download for Windows](https://github.com/AichaMbongo/explaindr-capstone/releases/download/windows-v1.1.0/ExplainDR-Windows-1.1.0-x64.zip) · [Responsible development](RESPONSIBLE-INNOVATION.md)
 
 ![ExplainDR overview showing the screening challenge, local image analysis, visual explanations, knowledge assistant and separate research activities](figures/explaindr-overview.png)
 
 *The infographic shows the project and its research plan. Completed checks and remaining evaluation are described below.*
 
-[Download the project](https://github.com/AichaMbongo/explaindr-capstone/archive/refs/heads/main.zip) · [Model card](MODEL-CARD.md) · [Retinal data card](DATA-CARD-SEVERITY.md) · [Assistant data card](DATA-CARD-ASSISTANT.md)
+[Source code and research files](https://github.com/AichaMbongo/explaindr-capstone/archive/refs/heads/main.zip) · [Model card](MODEL-CARD.md) · [Retinal data card](DATA-CARD-SEVERITY.md) · [Assistant data card](DATA-CARD-ASSISTANT.md)
 
 The online showcase includes a fictional walkthrough and two source-backed assistant examples. It uses illustrative grades and graphics; real image processing and local record storage run in the application described below.
 
 ## Why ExplainDR?
 
-The project is motivated by challenges in Kenyan screening settings: limited access to specialist eye care, unreliable connectivity and difficulty assessing an AI prediction without supporting information.
+**An AI tool is only useful if people can actually access and use it.** In under-resourced settings in Kenya and across Africa, a model available online may still be out of reach when internet access is unreliable, data is costly, suitable devices are limited or installation requires specialist support. The ITU’s [Global Connectivity Report 2025](https://www.itu.int/itu-d/reports/statistics/global-connectivity-report-2025/) describes connectivity as a combination of availability, quality, affordability, devices and skills. A cloud-only service assumes several of these conditions are already in place.
 
-ExplainDR brings image analysis, visual explanations, screening information and local records into one workflow. It is intended to help trained healthcare workers review results while retaining responsibility for their own assessment. Its clinical usefulness and effect on patient outcomes still need evaluation.
+ExplainDR addresses one practical part of this access problem: **its core workflow runs on the user’s computer after installation, without sending each retinal image to a cloud model or depending on a live internet connection.** Image grading, Grad-CAM and LIME, supported assistant answers, fictional patient history and report preparation can therefore remain available when the connection drops. Records are stored locally so a previous assessment can be reopened during a later visit.
+
+The Windows download removes another barrier: users can extract the application folder and open ExplainDR without writing code or setting up Python themselves. Initial download and later updates still need a way to obtain the package, and local use still requires a compatible computer, electricity and retinal images. The online website provides an accessible introduction; the downloadable application is the route to actual offline processing.
+
+The project is shaped around Kenyan screening-support needs, with early input from an ophthalmologist. Making AI accessible also means making it appropriate for the people using it. The present retinal data were collected outside Kenya, the assistant is English-only, and local clinical suitability has not been established. Offline access is a concrete deployment capability; claims of better care, lower costs or wider adoption require further evaluation.
 
 ## Clinical input into the design
 
@@ -52,7 +56,7 @@ The [responsible innovation plan](RESPONSIBLE-INNOVATION.md) explains who could 
 | **User roles** | Clinicians use the screening workflow; administrators manage application users. |
 | **Reports** | A local report view brings together the stored result, clinician assessment and model identity. |
 
-The current application runs in a browser connected to a local Python service. After setup, the retinal checkpoint and answer collection are loaded from local files.
+The Windows application opens a desktop window connected to a bundled local Python service. The source version opens in a browser. Both load the retinal checkpoint and answer collection from local files.
 
 ## Understanding the visual explanations
 
@@ -123,7 +127,9 @@ The core workflow ran successfully on Windows 11 in a clean Python 3.12.14 envir
 
 The test image took **25.83 seconds**, including explanation generation. This is one CPU observation, not a speed benchmark or evidence that the predicted grade was clinically correct.
 
-The test restricted application networking while allowing local HTTP; the computer and browser were not physically disconnected. The report view and separate PDF service worked, but the browser's **Print / save PDF** action timed out and remains unverified.
+The test restricted application networking while allowing local HTTP; the computer and browser were not physically disconnected. The original browser's **Print / save PDF** action timed out. The Windows application now uses a native Save PDF dialog, which passed a separate desktop check.
+
+The later [Windows download checks](desktop/VERIFICATION.md) also verified the bundled runtime, assistant, history after restart and native PDF saving. These are functional checks on the development computer, rather than a clean-machine or clinical evaluation.
 
 See the [verification report](VERIFICATION.md), [workflow results](evidence/offline-verification.json) and [test log](evidence/application-tests.txt) for the methods and evidence.
 
@@ -147,6 +153,19 @@ The development datasets were collected outside Kenya. Kenyan clinical performan
 Further details are in the [model card](MODEL-CARD.md), [retinal data card](DATA-CARD-SEVERITY.md) and [assistant data card](DATA-CARD-ASSISTANT.md). Software checks do not replace clinical validation.
 
 ## Getting started
+
+### Windows application
+
+1. [Download ExplainDR for Windows](https://github.com/AichaMbongo/explaindr-capstone/releases/download/windows-v1.1.0/ExplainDR-Windows-1.1.0-x64.zip) (64-bit ZIP).
+2. Choose **Extract all** and keep the whole extracted folder together. Use a short local folder such as `C:\ExplainDR` to avoid Windows path-length limits; do not run the app inside the ZIP preview.
+3. Open **ExplainDR.exe**. No separate Python installation or commands are needed.
+4. Sign in using a fictional account below, then select a permitted fundus image.
+
+The first download needs connectivity; the core workflow then runs locally. Records are kept in `%LOCALAPPDATA%\ExplainDR` and remain available after the app closes. The package does not include retinal datasets or existing patient records. Use fictional identities for the demonstration.
+
+This is a portable research build, rather than a Windows installer. It has no project code-signing certificate; follow your organisation's device policy. See the [Windows guide](desktop/README.md) for checksums, record storage, reports and updates.
+
+### Run from source
 
 Use **Python 3.12**. From the project root, run these Windows PowerShell commands:
 
@@ -173,7 +192,7 @@ Try asking:
 
 After a stored-result answer, ask “Which information from the screening result did you use to formulate your answer?” to see what it used.
 
-Local records are stored under `.runtime/`, which is excluded from version control. Use `--data-dir` to choose another demonstration folder or `--port` to change the local port. This setup is the tested local web application; the older desktop installer was not retested.
+Local records are stored under `.runtime/`, which is excluded from version control. Use `--data-dir` to choose another demonstration folder or `--port` to change the local port. This paragraph describes the source launcher. The downloadable Windows build keeps its records in the separate per-user folder described above. The older 1.0.0 installer is not the current download.
 
 ## Running the checks
 
@@ -200,6 +219,7 @@ To rebuild the frontend, use a Node.js version supported by Vite 8, then run `np
 | [Evidence](evidence/) | Audits, environment details, verification results and logs |
 | [Tests](app/tests/) · [Scripts](scripts/) | Software checks, launcher and verification routines |
 | [Figures](figures/) | Project overview and development illustrations |
+| [Windows application](desktop/) | Desktop launcher, packaging and download verification |
 | [Online showcase source](showcase/) | Static website and illustrative browser walkthrough |
 | [Model card](MODEL-CARD.md) · [Retinal data card](DATA-CARD-SEVERITY.md) · [Assistant data card](DATA-CARD-ASSISTANT.md) | Methods, data and limitations |
 | [Responsible innovation plan](RESPONSIBLE-INNOVATION.md) | Stakeholders, benefits and risks, governance, privacy and sustainability |

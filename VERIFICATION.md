@@ -4,6 +4,8 @@
 
 This verifies local functionality on one supplied image and fictional test records. It does not establish grading accuracy, explanation validity, clinical usefulness, clinical safety or performance in Kenyan clinics. Gemma routing was not enabled or tested as a live offline service.
 
+A later [Windows desktop verification](desktop/VERIFICATION.md) checked the bundled runtime and native PDF-save path on 8 December. The original browser observations below remain the record of the earlier test.
+
 ## What passed
 
 | Check | Observed result |
