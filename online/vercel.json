@@ -5,7 +5,7 @@
   "functions": {
     "api/index.py": {
       "maxDuration": 300,
-      "includeFiles": "{_runtime/**,server.py,blob_store.py,workspaces.py,conversations.py}",
+      "includeFiles": "{_runtime/**,_vendor/skimage/**/*.pyi,server.py,blob_store.py,workspaces.py,conversations.py}",
       "excludeFiles": "{tests/**,public/**,**/node_modules/**}"
     }
   },

@@ -1,4 +1,5 @@
 _runtime/
+_vendor/
 public/
 .vercel/
 .env*

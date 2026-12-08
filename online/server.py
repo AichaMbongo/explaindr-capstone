@@ -1,5 +1,6 @@
 """Online adapter for the same retinal model and authenticated research workflow."""
 from contextlib import asynccontextmanager
+import base64
 from io import BytesIO
 import os
 from pathlib import Path
@@ -75,7 +76,7 @@ def create_app(store=None, secret=None, secure=None, load_model=True):
         from reportlab.lib import colors
         from reportlab.lib.styles import getSampleStyleSheet
         from reportlab.lib.units import mm
-        from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer
+        from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Image as ReportImage, Table
         output = BytesIO()
         document = SimpleDocTemplate(output, pagesize=(210 * mm, 297 * mm),
             leftMargin=20 * mm, rightMargin=20 * mm, topMargin=18 * mm, bottomMargin=18 * mm)
@@ -94,6 +95,28 @@ def create_app(store=None, secret=None, secure=None, load_model=True):
         result = packet.get('result') or {}
         text('Suggested severity grade', 'Heading2')
         text(result.get('prediction', {}).get('label', 'Unable to assess'))
+        text('Image and visual explanations', 'Heading2')
+        visuals, captions = [], []
+        # Use the authorised original and the explanation images from this exact
+        # stored assessment, rather than accepting client-provided report images.
+        from PIL import Image as PILImage
+        original, _ = session_store.image_content(sid, packet['image_id'])
+        image_sources = [(original, 'Original fundus image')]
+        for field, caption in [('heatmap_overlay', 'Grad-CAM'), ('lime_overlay', 'LIME')]:
+            encoded = result.get('images', {}).get(field)
+            if encoded:
+                image_sources.append((base64.b64decode(encoded.split(',')[-1]), caption))
+        for contents, caption in image_sources:
+            with PILImage.open(BytesIO(contents)) as image:
+                width, height = image.size
+            size = 52 * mm
+            scale = min(size / width, size / height)
+            visuals.append(ReportImage(BytesIO(contents), width=width * scale, height=height * scale))
+            captions.append(Paragraph(escape(caption), styles['BodyText']))
+        if visuals:
+            story.append(Table([visuals, captions], colWidths=[56 * mm] * len(visuals)))
+            story.append(Spacer(1, 4 * mm))
+        text('Highlights show model influence; they do not confirm lesions or establish that the suggested grade is correct.')
         text('Clinician assessment and next steps', 'Heading2')
         actions = [a for a in selection['clinical_actions'] if a['assessment_id'] == aid]
         for action in actions:

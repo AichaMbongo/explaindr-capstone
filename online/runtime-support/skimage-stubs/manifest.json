@@ -1,0 +1,67 @@
+{
+  "package": "scikit-image",
+  "version": "0.26.0",
+  "reason": "lazy_loader.attach_stub uses these files at runtime; the Vercel Python bundler strips .pyi dependencies.",
+  "files": [
+    {
+      "path": "__init__.pyi",
+      "sha256": "efd71124779f1b9fe5980ce94751ba7ed6b3f30a6967ffd54f474bbce4b4a237"
+    },
+    {
+      "path": "color/__init__.pyi",
+      "sha256": "5fb2051daed6d7bd0828a01edf73b56fafb86004f27b44ee75fe5c59a5f4ade1"
+    },
+    {
+      "path": "data/__init__.pyi",
+      "sha256": "a02a4b1db52104b9cb09d5dfa4f52327a35107c7f4e9081436a8fdff4d1ee95b"
+    },
+    {
+      "path": "draw/__init__.pyi",
+      "sha256": "4527a5b0caed39247b3a889d7cb40e2e4b2f0b45fcfc592ed311bbae655e8898"
+    },
+    {
+      "path": "exposure/__init__.pyi",
+      "sha256": "441dd9738e55c6b2c64429de68853ba43029185661873e9a4ff67de2ae376bc6"
+    },
+    {
+      "path": "feature/__init__.pyi",
+      "sha256": "e854bfed9d5ef7439f7b2df5e2c66d8e00735cf68a49f0c42b87682bde2179a3"
+    },
+    {
+      "path": "filters/__init__.pyi",
+      "sha256": "2baab5779b26beab64581580344d3b5c1c9c39bfa7baff8f0b4e6d024ac54bdd"
+    },
+    {
+      "path": "future/__init__.pyi",
+      "sha256": "19fefe6f3513e9b1de22a743cd2a84f03ab482a45f2898c0f46f1435d8834384"
+    },
+    {
+      "path": "graph/__init__.pyi",
+      "sha256": "32c68cb034862e6df0230e2b24240fff813f5fbd6cbde492c28f39001467cd12"
+    },
+    {
+      "path": "measure/__init__.pyi",
+      "sha256": "24618b77a5579da69aaea060be48c60a45dc8f4cd341d1d85fc6aeaf1d24b60c"
+    },
+    {
+      "path": "metrics/__init__.pyi",
+      "sha256": "ac45948eef3624a39a523faf56c6f096717c8603fd27ff4b2ba346f228dfbc15"
+    },
+    {
+      "path": "registration/__init__.pyi",
+      "sha256": "83cb8634210eda3e9871a766da2c103130906e9bd44aff4656b4544b69b260bc"
+    },
+    {
+      "path": "restoration/__init__.pyi",
+      "sha256": "781b08874c3334d9aa1d19e70d4345db70d3a2b1a3480b39771143036e1603d4"
+    },
+    {
+      "path": "segmentation/__init__.pyi",
+      "sha256": "18939675a3033dd042ef55a05393b8d3900e833189c142bb5fb852d4b9214553"
+    },
+    {
+      "path": "transform/__init__.pyi",
+      "sha256": "a58eca71c154b44a1dc5fabfe435f26725c36e95d785df1dfd906dd4a980d27a"
+    }
+  ]
+}
