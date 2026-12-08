@@ -22,6 +22,10 @@ class PrivateBlobStore:
         async def controls(request):
             if request.method == 'GET' and request.url.host.endswith('.private.blob.vercel-storage.com'):
                 request.url = request.url.copy_set_param('cache', '0')
+                # CDN compression weakens the response ETag (W/...), which
+                # cannot authorise a conditional overwrite. Request the stored
+                # representation so reads retain its original strong ETag.
+                request.headers['accept-encoding'] = 'identity'
             if request.method == 'PUT':
                 if etag is not None:
                     request.headers['x-if-match'] = etag
@@ -40,6 +44,8 @@ class PrivateBlobStore:
                 return None
             if not result.metadata.etag:
                 raise RuntimeError('Storage did not provide a concurrency token.')
+            if result.metadata.etag.startswith('W/'):
+                raise RuntimeError('Storage returned a weak version tag; a safe conditional save is unavailable.')
             return result.body, result.metadata.etag
 
     async def write(self, key, contents, etag=None):

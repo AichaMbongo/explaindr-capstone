@@ -35,6 +35,7 @@ class BlobProtocolTests(unittest.TestCase):
                 contents, etag = await store.read('research.sqlite')
                 self.assertEqual(contents, b'snapshot')
                 self.assertEqual(observed[-1].url.params['cache'], '0')
+                self.assertEqual(observed[-1].headers['accept-encoding'], 'identity')
                 self.assertEqual(await store.write('research.sqlite', b'new snapshot', etag), '"version-2"')
                 put = observed[-1]
                 self.assertEqual(put.headers['x-if-match'], '"version-1"')

@@ -56,6 +56,8 @@ Required project configuration:
 
 The setup does not require a plan upgrade or a team-wide OIDC configuration change. Usage remains subject to the account's hosting and storage plan.
 
+The Python bundler strips dependency `.pyi` files, but scikit-image 0.26.0 uses fifteen of them at runtime through `lazy_loader.attach_stub`. The build restores those exact files into the private vendor bundle. Their licence, version and hashes are retained in `runtime-support/skimage-stubs`; the build rejects a version or hash mismatch. No scikit-image implementation or model behaviour is replaced by this packaging repair.
+
 ## Verification
 
 Run `python -B -m unittest discover -s online/tests -v` from the repository root for workspace isolation, restart recovery, concurrent writes, failed-storage behaviour, report binding, assistant follow-ups and Blob protocol controls.

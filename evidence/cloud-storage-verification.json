@@ -1,8 +1,9 @@
 {
   "passed": true,
-  "scope": "Connected private Vercel Blob store; artificial text only, no retinal image or patient record.",
+  "scope": "Connected private Vercel Blob store; artificial compressible binary only, no retinal image or patient record.",
   "checks": {
     "private_origin_read": true,
+    "compressible_binary_strong_etag": true,
     "stale_write_rejected": true,
     "latest_saved_version_preserved": true,
     "disposable_probe_removed": true

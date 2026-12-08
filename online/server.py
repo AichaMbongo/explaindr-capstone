@@ -82,11 +82,13 @@ def create_app(store=None, secret=None, secure=None, load_model=True):
             leftMargin=20 * mm, rightMargin=20 * mm, topMargin=18 * mm, bottomMargin=18 * mm)
         styles = getSampleStyleSheet()
         styles['Title'].textColor = colors.HexColor('#193b53')
+        styles['BodyText'].fontSize = 9.5
+        styles['BodyText'].leading = 12
         story = []
 
         def text(value, style='BodyText'):
             story.append(Paragraph(escape(str(value)).replace('\n', '<br/>'), styles[style]))
-            story.append(Spacer(1, 3 * mm))
+            story.append(Spacer(1, 2 * mm))
 
         text('ExplainDR screening report', 'Title')
         text('Research prototype - not for clinical use.')
@@ -109,12 +111,13 @@ def create_app(store=None, secret=None, secure=None, load_model=True):
         for contents, caption in image_sources:
             with PILImage.open(BytesIO(contents)) as image:
                 width, height = image.size
-            size = 52 * mm
+            size = 48 * mm
             scale = min(size / width, size / height)
             visuals.append(ReportImage(BytesIO(contents), width=width * scale, height=height * scale))
             captions.append(Paragraph(escape(caption), styles['BodyText']))
         if visuals:
-            story.append(Table([visuals, captions], colWidths=[56 * mm] * len(visuals)))
+            story.append(Table([visuals, captions], colWidths=[56 * mm] * len(visuals),
+                               style=[('VALIGN', (0, 0), (-1, 0), 'MIDDLE')]))
             story.append(Spacer(1, 4 * mm))
         text('Highlights show model influence; they do not confirm lesions or establish that the suggested grade is correct.')
         text('Clinician assessment and next steps', 'Heading2')
