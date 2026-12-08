@@ -1,5 +1,7 @@
 # ExplainDR public showcase
 
+[Visit the showcase](https://explaindr.vercel.app)
+
 A static, browser-based introduction to the ExplainDR research prototype. The showcase explains the project, provides a six-step fictional walkthrough, displays the project infographics and links to implementation evidence and setup instructions.
 
 The preview does not run retinal inference or connect to the local application's database. Retinal graphics, the Moderate DR suggestion and the sample record are illustrative. Sample history stays in memory until refresh. There are no uploads, patient registration, tracking scripts or third-party model calls.

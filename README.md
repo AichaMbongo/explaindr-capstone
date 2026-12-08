@@ -12,7 +12,9 @@ ExplainDR analyses retinal photographs locally, suggests a severity grade and sh
 
 *The infographic shows the project and its research plan. Completed checks and remaining evaluation are described below.*
 
-[Download the project](https://github.com/AichaMbongo/explaindr-capstone/archive/refs/heads/main.zip) · [Model card](MODEL-CARD.md) · [Retinal data card](DATA-CARD-SEVERITY.md) · [Assistant data card](DATA-CARD-ASSISTANT.md)
+[Explore the online showcase](https://explaindr.vercel.app) · [Download the project](https://github.com/AichaMbongo/explaindr-capstone/archive/refs/heads/main.zip) · [Model card](MODEL-CARD.md) · [Retinal data card](DATA-CARD-SEVERITY.md) · [Assistant data card](DATA-CARD-ASSISTANT.md)
+
+The online showcase includes a fictional walkthrough and two source-backed assistant examples. It uses illustrative grades and graphics; real image processing and local record storage run in the application described below.
 
 ## Why ExplainDR?
 
@@ -192,6 +194,7 @@ To rebuild the frontend, use a Node.js version supported by Vite 8, then run `np
 | [Evidence](evidence/) | Audits, environment details, verification results and logs |
 | [Tests](app/tests/) · [Scripts](scripts/) | Software checks, launcher and verification routines |
 | [Figures](figures/) | Project overview and development illustrations |
+| [Online showcase source](showcase/) | Static website and illustrative browser walkthrough |
 | [Model card](MODEL-CARD.md) · [Retinal data card](DATA-CARD-SEVERITY.md) · [Assistant data card](DATA-CARD-ASSISTANT.md) | Methods, data and limitations |
 | [Assembly notes](ASSEMBLY-NOTES.md) · [File manifest](FILE-MANIFEST.json) | Package history and file checksums |
 

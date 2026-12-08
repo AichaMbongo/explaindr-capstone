@@ -43,8 +43,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 14635,
-      "sha256": "631a2fe8152628c417021124e9b2e7d6e68f1bd456e7c756e43ad53c297c65d9"
+      "bytes": 15020,
+      "sha256": "acffa106827c558d649489e9e4afc56ce8162f80e46aa53f2cb8aebdc9409553"
     },
     {
       "path": "SEVERITY-DATA-PREPARATION.md",
@@ -923,8 +923,8 @@
     },
     {
       "path": "showcase/README.md",
-      "bytes": 2203,
-      "sha256": "c7e7b81c34cdc0221b08067c52b2b3773751fcf6c681ab51faef57519e31ccd6"
+      "bytes": 2255,
+      "sha256": "1f52bae05e814cb935057c41e221e06364870fdae2330f8dd6d4ac421a1f8f4a"
     },
     {
       "path": "showcase/app.js",
