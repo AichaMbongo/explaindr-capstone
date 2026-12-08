@@ -20,6 +20,7 @@ The reference sites were inspected for presentation principles. Their photograph
 - Present functional results in a table, and the supplied infographics as a compact resource list with an accessible image dialog.
 - Use a labelled horizontal workflow navigation on larger screens and a labelled three-column navigation on narrow screens.
 - Preserve the distinction between the illustrative web demo, working offline application and unvalidated research claims.
+- Offer an optional guided walkthrough. A small outlined hand draws attention to **Guide me** and, once started, the next relevant control. Keep instructions in the page layout, preserve normal navigation, provide pause/resume and end controls, and never automate visitor actions. Use two gentle nudges per new cue, hide off-screen cues and disable motion for reduced-motion preferences.
 
 ## Checks
 

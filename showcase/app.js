@@ -3,6 +3,14 @@ const state = { step: 0, eye: 'Right', imageSelected: false, view: 'original', s
 const content = document.querySelector('#demo-content');
 const back = document.querySelector('#demo-back');
 const next = document.querySelector('#demo-next');
+const guide = { active: false, paused: false, eyeChosen: false, viewed: new Set(), questionAnswered: false, target: null, cueKey: null, motionKey: null, frame: null };
+const guideToolbar = document.querySelector('#guide-toolbar');
+const guideStart = document.querySelector('#guide-start');
+const guideSession = document.querySelector('#guide-session');
+const guideInstruction = document.querySelector('#guide-instruction');
+const guidePositionNote = document.querySelector('#guide-position-note');
+const guidePause = document.querySelector('#guide-pause');
+const guidePointer = document.querySelector('#guide-pointer');
 const bankPromise = fetch('answers.json').then(response => {
   if (!response.ok) throw new Error('Preview answer library unavailable');
   return response.json();
@@ -33,16 +41,16 @@ function render() {
     `<h3>${state.reopened ? 'Revisit the sample assessment.' : 'Keep the human review separate.'}</h3><p class="panel-text">The local application saves the AI result alongside a separate assessment and notes. Here, you can save and reopen a fictional summary for this page visit.</p><div class="record-summary"><dl><dt>Record</dt><dd>DEMO-001 · fictional</dd><dt>Eye</dt><dd>${state.saved && state.reopened ? state.saved.eye : state.eye} eye</dd><dt>AI suggestion</dt><dd>Moderate DR · illustrative</dd><dt>Review status</dt><dd>Human review required</dd></dl></div><div class="history-controls"><button class="button primary" id="save-sample">Save sample assessment</button><button class="button outline" id="reopen-sample" ${state.saved ? '' : 'disabled'}>Reopen sample history</button></div><p id="save-status" class="inline-success" role="status">${state.reopened ? '✓ The saved fictional summary is displayed above.' : state.saved ? '✓ Sample saved for this page visit.' : ''}</p><p class="panel-note">No clinical decision is made. The sample stays in browser memory only and clears when the page is refreshed.</p>`
   ];
   content.innerHTML = panels[state.step];
-  content.querySelectorAll('[data-eye]').forEach(button => button.addEventListener('click', () => { state.eye = button.dataset.eye; state.saved = null; state.reopened = false; render(); }));
+  content.querySelectorAll('[data-eye]').forEach(button => button.addEventListener('click', () => { state.eye = button.dataset.eye; state.saved = null; state.reopened = false; guide.eyeChosen = true; render(); }));
   content.querySelector('#select-sample')?.addEventListener('click', () => { state.imageSelected = true; render(); });
-  content.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => { state.view = button.dataset.view; render(); content.querySelector(`[data-view="${state.view}"]`).focus(); }));
+  content.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => { state.view = button.dataset.view; guide.viewed.add(state.view); render(); content.querySelector(`[data-view="${state.view}"]`).focus(); }));
   content.querySelector('.view-tabs')?.addEventListener('keydown', event => {
     const modes = ['original','gradcam','lime'];
     if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
     event.preventDefault();
     let index = modes.indexOf(state.view);
     index = event.key === 'Home' ? 0 : event.key === 'End' ? 2 : (index + (event.key === 'ArrowRight' ? 1 : 2)) % 3;
-    state.view = modes[index]; render(); content.querySelector(`[data-view="${state.view}"]`).focus();
+    state.view = modes[index]; guide.viewed.add(state.view); render(); content.querySelector(`[data-view="${state.view}"]`).focus();
   });
   content.querySelectorAll('[data-question]').forEach(button => button.addEventListener('click', () => {
     content.querySelector('#question-input').value = button.dataset.question; answerQuestion(button.dataset.question);
@@ -50,6 +58,7 @@ function render() {
   content.querySelector('#ask-form')?.addEventListener('submit', event => { event.preventDefault(); answerQuestion(content.querySelector('#question-input').value); });
   content.querySelector('#save-sample')?.addEventListener('click', () => { state.saved = { eye: state.eye }; state.reopened = false; render(); });
   content.querySelector('#reopen-sample')?.addEventListener('click', () => { if (state.saved) { state.reopened = true; render(); } });
+  refreshGuide();
 }
 async function answerQuestion(question) {
   const output = content.querySelector('#answer-output');
@@ -68,11 +77,116 @@ async function answerQuestion(question) {
   for (const source of entry?.sources ?? []) {
     const link = document.createElement('a');link.textContent = `Source: ${source.title}`;link.href = source.url;output.append(link);
   }
+  if (entry) guide.questionAnswered = true;
+  refreshGuide();
 }
+function guideCue() {
+  if (state.step === 0) return { selector: '#demo-next', text: 'Choose Continue to begin with the fictional record.' };
+  if (state.step === 1) return guide.eyeChosen
+    ? { selector: '#demo-next', text: 'Continue to select the demonstration image.' }
+    : { selector: `[data-eye="${state.eye}"]`, anchor: '.eye-options', text: 'Choose the eye you want to review. Either eye works in this demo.' };
+  if (state.step === 2) return state.imageSelected
+    ? { selector: '#demo-next', text: 'Continue to explore the illustrative result.' }
+    : { selector: '#select-sample', text: 'Select the demonstration image. Nothing is uploaded.' };
+  if (state.step === 3) {
+    if (!guide.viewed.has('gradcam')) return { selector: '#tab-gradcam', anchor: '.view-tabs', text: 'Choose Grad-CAM to explore the illustrative heatmap.' };
+    if (!guide.viewed.has('lime')) return { selector: '#tab-lime', anchor: '.view-tabs', text: 'Choose LIME to compare the illustrative highlighted regions.' };
+    return { selector: '#demo-next', text: 'Continue to try a supported assistant question.' };
+  }
+  if (state.step === 4) return guide.questionAnswered
+    ? { selector: '#demo-next', text: 'After reading the answer and sources, continue to the sample assessment.' }
+    : { selector: '[data-question="What does Grad-CAM show?"]', anchor: '.question-examples', text: 'Try this example question to see a fixed answer with its sources.' };
+  if (!state.saved) return { selector: '#save-sample', text: 'Save the fictional assessment for this page visit.' };
+  if (!state.reopened) return { selector: '#reopen-sample', side: 'right', text: 'Reopen the sample history to see the saved summary.' };
+  return { text: 'Guide complete. You have explored the sample workflow. You can revisit any step or end the guide.' };
+}
+function clearGuideTarget() {
+  if (guide.target) {
+    guide.target.classList.remove('guide-target');
+    const descriptions = (guide.target.getAttribute('aria-describedby') || '').split(/\s+/).filter(id => id && id !== 'guide-instruction');
+    if (descriptions.length) guide.target.setAttribute('aria-describedby', descriptions.join(' '));
+    else guide.target.removeAttribute('aria-describedby');
+  }
+  guide.target = null;
+  guidePointer.hidden = true;
+}
+function refreshGuide() {
+  clearGuideTarget();
+  guideToolbar.hidden = false;
+  guideStart.hidden = guide.active;
+  document.querySelector('#guide-intro').hidden = guide.active;
+  guideSession.hidden = !guide.active;
+  guidePositionNote.textContent = '';
+  if (!guide.active) { queueGuidePosition(); return; }
+  guidePause.textContent = guide.paused ? 'Resume guide' : 'Pause guide';
+  if (guide.paused) {
+    guideInstruction.textContent = 'Guide paused. Explore freely, then resume whenever you are ready.';
+    guidePause.hidden = false;
+    return;
+  }
+  const cue = guideCue();
+  guideInstruction.textContent = cue.text;
+  guidePause.hidden = !cue.selector;
+  if (!cue.selector) return;
+  const target = document.querySelector(cue.selector);
+  if (!target || target.disabled) return;
+  guide.target = target;
+  target.classList.add('guide-target');
+  const descriptions = (target.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
+  target.setAttribute('aria-describedby', [...new Set([...descriptions, 'guide-instruction'])].join(' '));
+  const cueKey = `${state.step}:${cue.selector}`;
+  if (guide.cueKey !== cueKey) { guide.cueKey = cueKey; guide.motionKey = null; }
+  queueGuidePosition();
+}
+function queueGuidePosition() {
+  if (guide.frame !== null) return;
+  guide.frame = requestAnimationFrame(() => { guide.frame = null; positionGuide(); });
+}
+function positionGuide() {
+  guidePointer.hidden = true;
+  if (guide.paused || document.querySelector('dialog[open]')) return;
+  const target = guide.active ? guide.target : guideStart;
+  if (!target?.isConnected) return;
+  const rect = target.getBoundingClientRect();
+  const width = document.documentElement.clientWidth;
+  const height = window.innerHeight;
+  if (rect.width === 0 || rect.height === 0) return;
+  if (rect.top < 8 || rect.bottom > height - 8 || rect.left < 0 || rect.right > width) {
+    if (guide.active) guidePositionNote.textContent = rect.top < 8 ? 'Scroll up to see the highlighted control.' : 'Scroll down to see the highlighted control.';
+    return;
+  }
+  guidePositionNote.textContent = '';
+  const cue = guide.active ? guideCue() : {};
+  const anchor = cue.anchor ? document.querySelector(cue.anchor).getBoundingClientRect() : rect;
+  const useRight = cue.side === 'right' && rect.right + 44 <= width;
+  const left = useRight ? rect.right + 6 : Math.max(4, anchor.left - 40);
+  guidePointer.dataset.side = useRight ? 'right' : 'left';
+  guidePointer.style.left = `${Math.min(width - 40, left)}px`;
+  guidePointer.style.top = `${rect.top + rect.height / 2 - 14}px`;
+  guidePointer.hidden = false;
+  const motionKey = guide.active ? guide.cueKey : 'guide-invitation';
+  if (guide.motionKey !== motionKey) {
+    guidePointer.classList.remove('is-nudging');
+    void guidePointer.offsetWidth;
+    guidePointer.classList.add('is-nudging');
+    guide.motionKey = motionKey;
+  }
+}
+guideStart.addEventListener('click', () => { guide.active = true; guide.paused = false; guide.motionKey = null; refreshGuide(); });
+guidePause.addEventListener('click', () => { guide.paused = !guide.paused; guide.motionKey = null; refreshGuide(); });
+document.querySelector('#guide-end').addEventListener('click', () => { guide.active = false; guide.paused = false; refreshGuide(); guideStart.focus(); });
+window.addEventListener('scroll', queueGuidePosition, { passive: true });
+window.addEventListener('resize', queueGuidePosition, { passive: true });
+const guideResizeObserver = new ResizeObserver(queueGuidePosition);
+guideResizeObserver.observe(content);
+guideResizeObserver.observe(guideToolbar);
 document.querySelectorAll('[data-step]').forEach(button => button.addEventListener('click', () => { state.step = Number(button.dataset.step); render(); }));
 back.addEventListener('click', () => { if (state.step > 0) { state.step--; render(); } });
 next.addEventListener('click', () => {
-  if (state.step === 5) Object.assign(state,{step:0,eye:'Right',imageSelected:false,view:'original',saved:null,reopened:false});
+  if (state.step === 5) {
+    Object.assign(state,{step:0,eye:'Right',imageSelected:false,view:'original',saved:null,reopened:false});
+    guide.eyeChosen = false; guide.viewed.clear(); guide.questionAnswered = false; guide.cueKey = null;
+  }
   else if (state.step !== 2 || state.imageSelected) state.step++;
   render();
 });
@@ -81,7 +195,9 @@ document.querySelectorAll('[data-figure]').forEach(button => button.addEventList
   document.querySelector('#figure-title').textContent = button.dataset.title;
   const image = document.querySelector('#dialog-image');image.src = `assets/${button.dataset.figure}`;image.alt = button.dataset.title;
   dialog.showModal();
+  queueGuidePosition();
 }));
+dialog.addEventListener('close', queueGuidePosition);
 document.querySelector('#close-figure').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => { if (event.target === dialog) { const rect=dialog.getBoundingClientRect();if(event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close(); } });
 render();
