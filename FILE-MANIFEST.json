@@ -923,8 +923,8 @@
     },
     {
       "path": "showcase/DESIGN-NOTES.md",
-      "bytes": 3315,
-      "sha256": "76dbd07e18f10419bb940465c36255091149e92001c6db511d6547da2bedd732"
+      "bytes": 3355,
+      "sha256": "f42bd9296a9d204289c9c1526440e7dcb8347a71d326186d3dcfa796def1565a"
     },
     {
       "path": "showcase/README.md",
@@ -958,8 +958,8 @@
     },
     {
       "path": "showcase/styles.css",
-      "bytes": 22298,
-      "sha256": "113bf0a878538c1105f9f8653be24457fc7df6861a478f41c6453ca1c4637918"
+      "bytes": 22390,
+      "sha256": "0674200de9e10568f67dae7983919e8d2748fdd4ff5229cd3481fe919cc6ce1a"
     },
     {
       "path": "showcase/vercel.json",

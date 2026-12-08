@@ -206,9 +206,9 @@ body{font-size:16px}h1{font-size:36px;line-height:1.2}h2{font-size:27px;margin-b
 .guide-actions{display:flex;align-items:center;gap:18px;flex-shrink:0}
 .guide-actions .button,.guide-actions .text-link{font-size:14px}
 .guide-target:not(:focus-visible){outline:2px solid var(--blue);outline-offset:5px}
-.guide-pointer{position:fixed;width:36px;height:28px;z-index:50;color:var(--blue);pointer-events:none;--guide-nudge:4px}
+.guide-pointer{position:fixed;width:36px;height:28px;z-index:50;color:#102f51;pointer-events:none;--guide-nudge:4px}
 .guide-pointer[data-side="right"]{--guide-nudge:-4px}
-.guide-pointer svg{display:block;width:36px;height:28px}
+.guide-pointer svg{display:block;width:36px;height:28px;fill:#ffc247;stroke-width:2.4;filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 2px 2px #102f5140)}
 .guide-pointer[data-side="right"] svg{transform:scaleX(-1)}
 .hand-motion{display:block}
 .guide-pointer.is-nudging .hand-motion{animation:guide-point .75s ease-in-out 2}
