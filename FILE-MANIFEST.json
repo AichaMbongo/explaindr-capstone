@@ -43,8 +43,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 19065,
-      "sha256": "33f98d555a5368e87152a3c664a83d714421c6f0e6e89859d41fb60aa53f4d22"
+      "bytes": 19077,
+      "sha256": "3512490d28cbc508c562727623d34de14ff71792953f596f0f2d9e7543f33f5d"
     },
     {
       "path": "RESPONSIBLE-INNOVATION.md",
@@ -988,8 +988,8 @@
     },
     {
       "path": "showcase/README.md",
-      "bytes": 3407,
-      "sha256": "dc30e19c34d03a4039d2153cce40c2edd11c2a28c99b94beb9ca7030972c8118"
+      "bytes": 3454,
+      "sha256": "934e3ec5ad3ebf8a368969fc51aa9dd6db2270793c36a4fe8ecb3b71b93f1433"
     },
     {
       "path": "showcase/app.js",
@@ -1008,8 +1008,8 @@
     },
     {
       "path": "showcase/index.html",
-      "bytes": 17238,
-      "sha256": "e1c5bbb4504ecb4508d1073c38907da18bc69514a67563dcf6df37e13cbcfb7a"
+      "bytes": 17246,
+      "sha256": "c62a0d53f25249d2e7600ebe56635bd5b94ce5b94e0d97c1e6668a10c255f933"
     },
     {
       "path": "showcase/package.json",

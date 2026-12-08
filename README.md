@@ -8,7 +8,7 @@ ExplainDR analyses retinal photographs locally, suggests a severity grade and sh
 
 **Research prototype — not for clinical use.**
 
-[Live website](https://explaindr.vercel.app) · [Download for Windows](https://github.com/AichaMbongo/explaindr-capstone/releases/download/windows-v1.1.0/ExplainDR-Windows-1.1.0-x64.zip) · [Responsible development](RESPONSIBLE-INNOVATION.md)
+[Interactive project demo](https://explaindr.vercel.app) · [Download for Windows](https://github.com/AichaMbongo/explaindr-capstone/releases/download/windows-v1.1.0/ExplainDR-Windows-1.1.0-x64.zip) · [Responsible development](RESPONSIBLE-INNOVATION.md)
 
 ![ExplainDR overview showing the screening challenge, local image analysis, visual explanations, knowledge assistant and separate research activities](figures/explaindr-overview.png)
 

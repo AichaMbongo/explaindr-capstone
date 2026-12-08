@@ -1,6 +1,6 @@
 # ExplainDR public showcase
 
-[Visit the showcase](https://explaindr.vercel.app)
+[Interactive project demo](https://explaindr.vercel.app)
 
 A static, browser-based introduction to the ExplainDR research prototype. The showcase explains the project, provides a six-step fictional walkthrough, displays the project infographics and links to implementation evidence and setup instructions.
 
