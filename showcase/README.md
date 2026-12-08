@@ -4,6 +4,8 @@
 
 A static, browser-based introduction to the ExplainDR research prototype. The showcase explains the project, provides a six-step fictional walkthrough, displays the project infographics and links to implementation evidence and setup instructions.
 
+The medical-product layout uses consistent sans-serif typography, labelled workflow navigation and a compact resource list. [Design notes](DESIGN-NOTES.md) record the reference websites, choices and visual checks.
+
 The preview does not run retinal inference or connect to the local application's database. Retinal graphics, the Moderate DR suggestion and the sample record are illustrative. Sample history stays in memory until refresh. There are no uploads, patient registration, tracking scripts or third-party model calls.
 
 Two technical answers are copied at build time from the existing answer library: R013 (Grad-CAM) and R014 (LIME), with their source references. Other questions receive an explicit preview fallback. This small preview matcher is separate from the local application's 51-entry assistant and authorised record retrieval.

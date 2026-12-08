@@ -11,6 +11,7 @@ for (const file of ['index.html', 'styles.css', 'app.js', 'favicon.svg']) {
 for (const file of ['explaindr-overview.png', 'visual-explanations.png', 'assistant-answers.png', 'dataset-audit.png', 'testing-overview.png']) {
   await copyFile(path.join(root, '..', 'figures', file), path.join(out, 'assets', file));
 }
+await copyFile(path.join(root, '..', 'app', 'frontend', 'public', 'hero-eye.png'), path.join(out, 'assets', 'eye-examination.png'));
 const library = JSON.parse(await readFile(path.join(root, '..', 'app', 'backend', 'chatbot', 'data', 'answer_library.json'), 'utf8'));
 const answers = library.entries.filter(entry => ['R013', 'R014'].includes(entry.id)).map(entry => ({
   id: entry.id, question: entry.question, questions: entry.questions, answer: entry.expected_answer,

@@ -922,9 +922,14 @@
       "sha256": "15bf994e0c57b361003edfe64cf55f66b928ae046dbc91b0e42f1a04d9992c36"
     },
     {
+      "path": "showcase/DESIGN-NOTES.md",
+      "bytes": 2927,
+      "sha256": "9262c56cbc4c5f9e4f70f91f29e47e0ac54d124100a2bd97e6352f7a9cd01dff"
+    },
+    {
       "path": "showcase/README.md",
-      "bytes": 2255,
-      "sha256": "1f52bae05e814cb935057c41e221e06364870fdae2330f8dd6d4ac421a1f8f4a"
+      "bytes": 2470,
+      "sha256": "2aa3e4343cdda2daf52c4ac1774c86e5f20d2544ede8177333ce1af27e4b91f9"
     },
     {
       "path": "showcase/app.js",
@@ -933,8 +938,8 @@
     },
     {
       "path": "showcase/build.mjs",
-      "bytes": 1624,
-      "sha256": "5b00617e8a49937fd020a51ec6b2abf99273dade7b582ab968bdf23bb726c499"
+      "bytes": 1757,
+      "sha256": "d16851ca9b63323df094961eec9311fc4c6f3772c791a67706264431669a5926"
     },
     {
       "path": "showcase/favicon.svg",
@@ -943,8 +948,8 @@
     },
     {
       "path": "showcase/index.html",
-      "bytes": 17324,
-      "sha256": "424472e8d360b8d97c80a56a1266b843c840592631c717a3a07c2a8393186d80"
+      "bytes": 15731,
+      "sha256": "b375d969c4bc58624a600fcc31737fda661759ddcca35c26fdd7399b57606ab3"
     },
     {
       "path": "showcase/package.json",
@@ -953,8 +958,8 @@
     },
     {
       "path": "showcase/styles.css",
-      "bytes": 23817,
-      "sha256": "8c602341311972d054e5098fd15c0bd234061e30574ed0a71ddadee8c6192698"
+      "bytes": 20688,
+      "sha256": "9b7946e2fb52f40fb0df2aa11517399adb0d6bb63c27354ee02a73f6550ab417"
     },
     {
       "path": "showcase/vercel.json",
